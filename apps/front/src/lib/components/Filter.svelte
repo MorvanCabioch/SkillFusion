@@ -1,6 +1,5 @@
 <script>
     import { onMount } from "svelte";
-    import Markdown from "svelte-exmarkdown";
 </script>
 
 <!-- html -->
