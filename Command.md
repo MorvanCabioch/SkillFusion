@@ -1,9 +1,10 @@
 1. Création du projet
-   FRONT:
 
 création dossier Apotheose
 cd Apotheose 
 git clone git@github.com:O-clock-Helsinki/apo-skillfusion.git
+
+   FRONT:
 mkdir apps
 cd apps
 npx sv create front
