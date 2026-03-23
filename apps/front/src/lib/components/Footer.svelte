@@ -5,7 +5,7 @@
 
 <footer>
 
-    //logo
+    <!-- logo -->
     <div>
         <a href="/">
             <img src={logo} alt="Logo SkillFusion" />
@@ -13,7 +13,7 @@
         </a>
     </div>
 
-    // colonne Aide
+    <!-- colonne Aide -->
     <section>
         <h3>Aide</h3>
         <nav>
@@ -24,7 +24,7 @@
 		</nav>
     </section>
 
-    // colonne explorer
+    <!-- colonne explorer -->
     <section>
 		<h3>Explorer</h3>
 		<nav>
@@ -35,7 +35,7 @@
 		</nav>
 	</section>
 
-    // colonne mention légales
+    <!-- colonne mention légales -->
     <section>
 		<h3>Mentions légales</h3>
 		<nav>
@@ -45,5 +45,6 @@
 		</nav>
 	</section>
 </footer>
+<footer>
     <p>&copy; 2023 SkillFusion. Tous droits réservés.</p>
 </footer>

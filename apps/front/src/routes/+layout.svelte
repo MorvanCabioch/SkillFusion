@@ -12,15 +12,15 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-// Header visible sur toute les pages
+<!-- Header visible sur toute les pages -->
 <Header />
 
 <main>
 
-// Affichage du contenu de chaque page
+<!-- Affichage du contenu de chaque page -->
 
 {@render children()}
 </main>
 
-// Footer visible sur toute les pages
+<!-- Footer visible sur toute les pages -->
 <Footer />

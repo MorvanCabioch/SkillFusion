@@ -18,7 +18,7 @@
         <p>Des formations DIY en ligne pour apprendre, pratiquer et progresser à votre rythme.</p>
     </header>
 
-    // BENTO GRID
+    <!-- Grille en Bento pour les sections principales -->
     <section class="bento-grid">
         
         <div class="card logo">
@@ -44,13 +44,41 @@
         </div>
 
     </section>
-    // Liste des catégories
+    <!-- Liste des catégories -->
     <section class="categories">
         <ul>
-            {#each categories as category}
+            {#each categories as category (category)}
                 <li>
                     <a href="/cours">{category}</a>
+                </li>
             {/each}
         </ul>
     </section>
 </section>
+
+
+
+<style>
+/* CSS pour la mise en page et le style de la page d'accueil */
+
+    /*grille en Bento*/
+    .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    /* Style pour les cartes de la grille */
+    .card {
+        padding: 20px;
+        border: 1px solid black;
+    }
+
+    /*blocs larges*/
+    .course {
+        grid-column: span 2;
+    }
+    .explore {
+        grid-column: span 2;
+    }
+</style>
