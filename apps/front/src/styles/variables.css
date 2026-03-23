@@ -1,8 +1,9 @@
 :root{
     /* Couleurs de chartre graphique */
-    --color-primary: ;
-    --color-darker: ;
-    --color-light: ;
+    --color-primary: #FFB724;
+    --color-darker: #000;
+    --color-light: #EDEDED;
+    --color-lighter: #fff;
 
     /* Police et taille de police */
     --font-family: "Helvetica", Arial, sans-serif;
