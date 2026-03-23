@@ -1,5 +1,6 @@
 <script>
-    //logique a venir
+//Import de l'image depuis le dossier assets
+	import logo from '$lib/assets/favicon.svg';
 </script>
 
 <footer>
@@ -7,7 +8,7 @@
     //logo
     <div>
         <a href="/">
-            <img src="/src/lib/assets/favicon.svg" alt="Logo SkillFusion" />
+            <img src={logo} alt="Logo SkillFusion" />
             <span>SkillFusion</span>
         </a>
     </div>
