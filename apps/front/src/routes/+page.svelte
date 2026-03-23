@@ -12,8 +12,8 @@
 	];
 </script>
 
-<section>
-    <header>
+<section class="home-page">
+    <header class="hero">
         <h1>LANCEZ VOUS DANS LE <span>BRICOLAGE</span></h1>
         <p>Des formations DIY en ligne pour apprendre, pratiquer et progresser à votre rythme.</p>
     </header>
@@ -60,25 +60,166 @@
 
 <style>
 /* CSS pour la mise en page et le style de la page d'accueil */
+    .home-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem 4rem;
+        font-family: Helvetica, Arial, sans-serif;
+        background-color: #fbf8fa;
+    }
+    
+    .hero {
+        margin-bottom: 2.5rem;
+        text-align: center;
+    }
 
+    .hero h1 {
+        margin: 0 0 1rem;
+        color: #000000;
+        font-size: 4rem;
+        font-weight: 700;
+        line-height: 1.05;
+        text-transform: uppercase;
+    }
+
+    .hero span {
+        display: inline-block;
+        padding: 0.1rem 0.35rem;
+        border-radius: 0.4rem;
+        background-color: #ffb724;
+    }
+
+    .hero p {
+        margin: 0;
+        color: #000000;
+        font-size: 1.3rem;
+        font-weight: 400;
+    }
     /*grille en Bento*/
     .bento-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
+        grid-auto-rows: 180px;
+        gap: 1.25rem;
+        margin-bottom: 1.25rem;
     }
 
     /* Style pour les cartes de la grille */
     .card {
-        padding: 20px;
-        border: 1px solid black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 1.75rem;
+        text-decoration: none;
+        padding: 1.5rem;
+        box-sizing: border-box;
+        overflow: hidden;
     }
+
+    .card p,
+	.card h2 {
+		margin: 0;
+	}
+
+	.logo {
+		background-color: #efefef;
+		color: #000000;
+		font-size: 2rem;
+		font-weight: 700;
+	}
 
     /*blocs larges*/
     .course {
         grid-column: span 2;
+        background-color: #1d1d1d;
+        color: #fbf8fa;
+        font-size: 2.4rem;
+        font-weight: 700;
     }
+
+    .bricolage {
+        background-color: #000000;
+        color: #fbf8fa;
+    }
+
+    .bricolage h2,
+    .debutant h2,
+    .explore h2,
+    .forum h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .image {
+        background-color: #d9d9d9;
+        color: #000000;
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .debutant {
+        background-color: #ffb724;
+        color: #000000;
+    }
+
     .explore {
         grid-column: span 2;
+        background-color: #ffb724;
+        color: #000000;
     }
+
+    .forum {
+        background-color: #fbf8fa;
+        color: #000000;
+    }
+
+    .categories ul {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.categories a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 88px;
+		padding: 1rem;
+		border-radius: 1.1rem;
+		background-color: #000000;
+		color: #fbf8fa;
+		font-size: 1.1rem;
+		font-weight: 700;
+		text-decoration: none;
+		text-align: center;
+	}
+
+	.course:hover,
+	.explore:hover,
+	.forum:hover,
+	.categories a:hover {
+		transform: translateY(-2px);
+		transition: transform 0.2s ease;
+	}
+
+	@media (max-width: 1100px) {
+		.hero h1 {
+			font-size: 3.2rem;
+		}
+
+		.bricolage h2,
+		.debutant h2,
+		.explore h2,
+		.forum h2 {
+			font-size: 1.6rem;
+		}
+
+		.course {
+			font-size: 2rem;
+		}
+	}
 </style>

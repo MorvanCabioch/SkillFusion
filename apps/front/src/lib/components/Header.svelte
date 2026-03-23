@@ -31,8 +31,8 @@
 	}
 
 	.header-container {
-	    width: calc(100% - 80px);
-	    margin: 0 auto;
+		width: calc(100% - 80px);
+		margin: 0 auto;
 		padding: 1rem 1.5rem;
 		background-color: black;
 		border-radius: 999px;
@@ -49,11 +49,11 @@
 		font-weight: 700;
 		text-decoration: none;
 	}
-    .main-nav {
-	display: flex;
-	align-items: center;
-	gap: 3rem; 
-    }   
+	.main-nav {
+		display: flex;
+		align-items: center;
+		gap: 3rem;
+	}
 	.main-nav a {
 		color: #fbf8fa;
 		font-size: 1.1rem;
