@@ -1,0 +1,10 @@
+:root{
+    /* Couleurs de chartre graphique */
+    --color-primary: ;
+    --color-darker: ;
+    --color-light: ;
+
+    /* Police et taille de police */
+    --font-family: "Helvetica", Arial, sans-serif;
+    --font-size: 16px;
+}
