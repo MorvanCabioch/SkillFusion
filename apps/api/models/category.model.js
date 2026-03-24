@@ -5,7 +5,7 @@ import { sequelize } from "./sequelize.client.js";
 export class Category extends Model {}
 
 Category.init({
-  content: {
+  name: {
     type: DataTypes.STRING,
     allowNull: false,
     unique: true
