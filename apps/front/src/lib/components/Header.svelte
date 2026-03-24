@@ -1,15 +1,48 @@
 <script>
-	//logique a venir
+	//import du logo
+	import logo from '$lib/assets/logo.svg';
+
+	// Etat du menu mobile ouvert/fermé
+	let isMenuOpen = false;
+
+	// Liens de navigation pour le menu mobile
+	const navigationLinks = [
+		{ name: 'Accueil', href: '/' },
+		{ name: 'Mes cours', href: '/cours' },
+		{ name: 'Forum', href: '/forum' }
+	];
+
+	// Liens user
+	const accountLinks = [
+		{ name: 'Connexion', href: '/login' },
+		{ name: 'Inscription', href: '/signup' }
+	];
+
+	// ouvre /ferme le menu burger
+	function toggleMenu() {
+		isMenuOpen = !isMenuOpen;
+	}
+	// Ferme le menu (clic sur lien ou overlay)
+	function closeMenu() {
+		isMenuOpen = false;
+	}
 </script>
 
 <header class="site-header">
 	<div class="header-container">
 		<!-- logo/nom du site -->
 		<div class="logo-wrapper">
-			<a class="logo" href="/">SkillFusion</a>
+			<a class="logo desktop-logo" href="/" aria-label="Retour à l'accueil">
+				<img src={logo} alt="Logo SkillFusion" class="logo-image" />
+			</a>
+
+			<!-- logo mobile-->
+			<a class="logo mobile-logo" href="/" aria-label="Retour à l'accueil">
+				<img src={logo} alt="Logo SkillFusion" class="logo-image-mobile" />
+			</a>
 		</div>
 		<!-- navigation -->
-		<nav class="main-nav">
+		<nav class="main-nav" aria-label="Navigation principale">
 			<a href="/">Accueil</a>
 			<a href="/cours">Mes cours</a>
 			<a href="/forum">Forum</a>
@@ -20,7 +53,67 @@
 			<a class="login" href="/login">Connexion</a>
 			<a class="signup" href="/signup">Inscription</a>
 		</div>
+
+		<!-- bouton burger mobile -->
+		<button
+			class="burger-button"
+			class:is-open={isMenuOpen}
+			type="button"
+			aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+			aria-expanded={isMenuOpen}
+			on:click={toggleMenu}
+		>
+			<span class="burger-line top"></span>
+			<span class="burger-line middle"></span>
+			<span class="burger-line bottom"></span>
+		</button>
 	</div>
+
+	<!--Le menu mobile n'existe dans le DOM que si isMenuOpen vaut true-->
+
+	{#if isMenuOpen}
+		<button class="menu-overlay" type="button" aria-label="Fermer le menu" on:click={closeMenu}
+		></button>
+
+		<!-- Panneau mobile -->
+		<div class="mobile-panel">
+			<div class="mobile-panel__logo-box">
+				<a href="/" aria-label="Retour à l'acceuil" on:click={closeMenu}>
+					<img src={logo} alt="Logo SkillFusion" class="mobile-panel__logo" />
+				</a>
+			</div>
+
+			<!-- Section navigation-->
+			<section class="mobile-panel__section">
+				<h2>NAVIGATION</h2>
+
+				<ul>
+					{#each navigationLinks as link (link.href)}
+						<li>
+							<a href={link.href} on:click={closeMenu}>
+								{link.label}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</section>
+
+			<!-- Section compte -->
+			<section class="mobile-panel__section">
+				<h2>COMPTE</h2>
+
+				<ul>
+					{#each accountLinks as link (link.href)}
+						<li>
+							<a href={link.href} on:click={closeMenu}>
+								{link.label}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		</div>
+	{/if}
 </header>
 
 <style>
