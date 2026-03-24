@@ -7,6 +7,12 @@ import express from "express";
 // On importe cors
 import cors from "cors";
 
+// On importe les routers
+import authRouter from './app/routers/authRouter.js';
+import categoryRouter from './app/routers/categoryRouter.js';
+import courseRouter from './app/routers/courseRouter.js';
+import forumRouter from './app/routers/forumRouter.js';
+
 // On met ici on met en place l'application back
 
 const app = express();
@@ -25,6 +31,17 @@ app.use(express.json());
 app.get("/", (req, res) => {
     res.send(`Hello world`); 
   });
+
+  // Routes principales
+app.use('/auth', authRouter);
+app.use('/categories', categoryRouter);
+app.use('/courses', courseRouter);
+app.use('/forum', forumRouter);
+
+// Middleware 404
+app.use((req, res) => {
+	res.status(404).json({ error: 'Route not found' });
+});
 
 // on démarre l'app en le mettant sur le port prédéfini dans le fichier .env ou si il n'est pas renseigné il prendra le port 3000 
 app.listen(PORT, () => {
