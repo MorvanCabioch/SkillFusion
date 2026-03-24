@@ -1,5 +1,5 @@
 <script>
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '$lib/assets/logo.svg';
 
 	// import des composants
 	import Header from '$lib/components/Header.svelte';

@@ -1,6 +1,6 @@
 <script>
 	// Import de l'image depuis le dossier assets
-	import logo from '$lib/assets/favicon.svg';
+	import logo from '$lib/assets/logo.svg';
 </script>
 
 <footer class="site-footer">
@@ -9,7 +9,7 @@
 		<div class="footer-brand">
 			<a href="/" class="footer-logo">
 				<img src={logo} alt="Logo SkillFusion" />
-				<span>SkillFusion</span>
+				
 			</a>
 		</div>
 
@@ -111,7 +111,7 @@
 	}
 
 	.footer-column a {
-		color: #2b2b2b;
+		color: #000000;
 		font-size: 1rem;
 		font-weight: 400;
 		text-decoration: none;

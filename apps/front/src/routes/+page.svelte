@@ -1,4 +1,5 @@
 <script>
+    import logo from '$lib/assets/logo.svg';
     //Liste temporaire le temps d'avoir le back juste pour voir affichage
     const categories = [
 		'Électricité',
@@ -22,7 +23,7 @@
     <section class="bento-grid">
         
         <div class="card logo">
-            <p>SkillFusion</p>
+            <img src={logo} alt="Logo SkillFusion" />
         </div>
         <div class="card course">
             <p>Voir le cours</p>
@@ -122,16 +123,22 @@
 	}
 
 	.logo {
-		background-color: #efefef;
-		color: #000000;
-		font-size: 2rem;
-		font-weight: 700;
+	background-color: #efefef;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	}
+
+    .logo img {
+	width: 140px;
+	height: auto;
+	display: block;
+}
 
     /*blocs larges*/
     .course {
         grid-column: span 2;
-        background-color: #1d1d1d;
+        background-color: #000000;
         color: #fbf8fa;
         font-size: 2.4rem;
         font-weight: 700;
