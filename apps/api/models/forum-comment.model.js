@@ -9,11 +9,6 @@ ForumComment.init({
     type: DataTypes.TEXT,
     allowNull: false,
   },
-  timestamp: {
-    type: DataTypes.DATE,
-    allowNull: false,
-    unique: true,
-  },
 }, {
   sequelize,
   tableName: "forum_comment",

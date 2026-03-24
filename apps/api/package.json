@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon index.js",
-    "start": "node index.js"
+    "start": "node index.js",
+    "dbCreate": "node migration/createTables.js",
+    "dbSeed": "node migration/seedTables.js",
+    "dbReset": "npm run dbCreate && npm run dbSeed"
   },
   "keywords": [],
   "author": "",
