@@ -6,5 +6,5 @@ export const sequelize = new Sequelize(
     {
         dialect: 'postgres', // IMPORTANT → on utilise PostgreSQL
         logging: false, // ne pas afficher les requete sql en console
-      }
-  );
+    }
+);
