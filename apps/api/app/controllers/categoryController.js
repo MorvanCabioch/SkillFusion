@@ -3,7 +3,7 @@ Ici, on utilise le modèle Sequelize Category pour récupérer
 les données depuis la base de données */
 
 //import du modele Category
-import { Category } from '../../models/category.model.js';
+//import { Category } from '../../models/category.model.js';
 
 //fonction de récuperation de toutes les Categories
 export async function getAllCategories(req, res) {

@@ -10,7 +10,8 @@ import {
 	deleteCourse
 } from '../controllers/courseController.js';
 
-
+// on crée une instance du router
+const router = Router();
 // Route pour récupérer tous les cours
 router.get('/', getAllCourses);
 
