@@ -130,7 +130,7 @@
 	}
 
     .logo img {
-	width: 140px;
+	width: 300px;
 	height: auto;
 	display: block;
 }

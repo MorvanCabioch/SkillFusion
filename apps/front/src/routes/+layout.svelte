@@ -1,5 +1,5 @@
 <script>
-	import favicon from '$lib/assets/logo.svg';
+	
 
 	// import des composants
 	import Header from '$lib/components/Header.svelte';
@@ -12,7 +12,7 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" href="/favicon.svg" />
 </svelte:head>
 
 <!-- Header visible sur toute les pages -->
