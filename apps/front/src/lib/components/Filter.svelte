@@ -47,58 +47,61 @@
 
 <style>
     @import "../../styles/variables.css";
+    @media screen and (min-width: 850px){
+        .filter-zone{
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-light);
+            width: 20dvh;
+            padding:1rem;
+            border-radius: 0.5rem;
+        }
 
-    .filter-zone{
-        display: flex;
-        flex-direction: column;
-        background-color: var(--color-light);
-        width: 20dvh;
-        padding:1rem;
-        border-radius: 0.5rem;
+        .filter-form{
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .filter-type{
+            display: flex;
+            flex-direction: column;
+        }
+
+        .title{
+            margin:0;
+            background-color: var(--color-primary);
+            padding: 0 0.3rem;
+            border-radius: 0.5rem;
+        }
+
+        button{
+            background-color: var(--color-primary);
+            border: none;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer
+        }
+
+        /* Fait disparaitre select d'input (cercle et carré) */
+        input{
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+            outline:none;
+        }
+
+        label{
+            cursor: pointer;
+        }
+
+        input[id^="id-"]:checked+ label{
+            font-weight: 700;
+        }
     }
 
-    .filter-form{
-        display: flex;
-        flex-direction: column;
-    }
-    
-    .filter-type{
-        display: flex;
-        flex-direction: column;
-    }
 
-    .title{
-        margin:0;
-        background-color: var(--color-primary);
-        padding: 0 0.3rem;
-        border-radius: 0.5rem;
-    }
-
-    button{
-        background-color: var(--color-primary);
-        border: none;
-        font-weight: bold;
-        border-radius: 0.5rem;
-        font-size: 1rem;
-        cursor: pointer
-    }
-
-    /* Fait disparaitre select d'input (cercle et carré) */
-    input{
-        position: absolute;
-        opacity: 0;
-        width: 0;
-        height: 0;
-        outline:none;
-    }
-
-    label{
-        cursor: pointer;
-    }
-
-    input[id^="id-"]:checked+ label{
-        font-weight: 700;
-    }
 
 
 </style>
