@@ -83,7 +83,7 @@
 	}
 
 	.footer-logo img {
-		width: 90px;
+		width: 200px;
 		height: auto;
 	}
 
