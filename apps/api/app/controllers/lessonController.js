@@ -1,16 +1,14 @@
 // Ce fichier contient la logique métier liée aux cours
-// Pour le moment, on utilise des données temporaires
-// Plus tard, elles seront remplacées par les modèles Sequelize
+// Ici, on utilise le modèle Sequelize Lesson pour récupérer
+// les données depuis la base de données
+
+import { Lesson } from '../../models/lesson.model.js';
 
 // Fonction pour récupérer tous les cours
 export async function getAllLessons(req, res) {
 	try {
-		// Données temporaires
-		const lessons = [
-			{ id: 1, title: 'Construire une table', level: 'Débutant', category: 'Menuiserie' },
-			{ id: 2, title: 'Poser du carrelage', level: 'Intermédiaire', category: 'Carrelage' },
-			{ id: 3, title: 'Installer une étagère murale', level: 'Débutant', category: 'Bricolage' }
-		];
+		// Récupération de tous les cours via la base de données
+		const lessons = await Lesson.findAll();
 
 		// On renvoie la liste des cours
 		res.status(200).json(lessons);
@@ -29,17 +27,10 @@ export async function getLessonById(req, res) {
 		// On récupère l'id depuis les paramètres de l'URL
 		const id = Number(req.params.id);
 
-		// Données temporaires
-		const lessons = [
-			{ id: 1, title: 'Construire une table', level: 'Débutant', category: 'Menuiserie' },
-			{ id: 2, title: 'Poser du carrelage', level: 'Intermédiaire', category: 'Carrelage' },
-			{ id: 3, title: 'Installer une étagère murale', level: 'Débutant', category: 'Bricolage' }
-		];
+		// On cherche le cours correspondant dans la base
+		const lesson = await Lesson.findByPk(id);
 
-		// On cherche la leçon correspondante
-		const lesson = lessons.find((lesson) => lesson.id === id);
-
-		// Si la leçon n'existe pas, on renvoie une erreur 404
+		// Si le cours n'existe pas, on renvoie une erreur 404
 		if (!lesson) {
 			return res.status(404).json({
 				error: 'Cours introuvable'
@@ -61,22 +52,23 @@ export async function getLessonById(req, res) {
 export async function createLesson(req, res) {
 	try {
 		// On récupère les données envoyées dans le body
-		const { title, level, category } = req.body;
+		const { title, image, description, difficulty, video_link } = req.body;
 
 		// Vérification simple des champs obligatoires
-		if (!title || !level || !category) {
+		if (!title || !description || !difficulty || !video_link) {
 			return res.status(400).json({
-				error: 'Tous les champs title, level et category sont obligatoires'
+				error: 'Les champs title, description, difficulty et video_link sont obligatoires'
 			});
 		}
 
-		// Création d'un faux nouvel objet
-		const newLesson = {
-			id: 4,
+		// Création du nouveau cours dans la base
+		const newLesson = await Lesson.create({
 			title,
-			level,
-			category
-		};
+			image,
+			description,
+			difficulty,
+			video_link
+		});
 
 		// On renvoie le cours créé avec le statut 201
 		res.status(201).json(newLesson);
@@ -96,20 +88,31 @@ export async function updateLesson(req, res) {
 		const id = Number(req.params.id);
 
 		// On récupère les nouvelles données dans le body
-		const { title, level, category } = req.body;
+		const { title, image, description, difficulty, video_link } = req.body;
 
-		// On simule la mise à jour
-		const updatedLesson = {
-			id,
+		// On cherche d'abord le cours dans la base
+		const lesson = await Lesson.findByPk(id);
+
+		// Si le cours n'existe pas
+		if (!lesson) {
+			return res.status(404).json({
+				error: 'Cours introuvable'
+			});
+		}
+
+		// Mise à jour du cours
+		await lesson.update({
 			title,
-			level,
-			category
-		};
+			image,
+			description,
+			difficulty,
+			video_link
+		});
 
 		// On renvoie la réponse
 		res.status(200).json({
 			message: `Le cours ${id} a bien été mis à jour`,
-			data: updatedLesson
+			data: lesson
 		});
 	} catch (error) {
 		console.error(error);
@@ -126,6 +129,19 @@ export async function deleteLesson(req, res) {
 		// On récupère l'id du cours à supprimer
 		const id = Number(req.params.id);
 
+		// On cherche le cours dans la base
+		const lesson = await Lesson.findByPk(id);
+
+		// Si le cours n'existe pas
+		if (!lesson) {
+			return res.status(404).json({
+				error: 'Cours introuvable'
+			});
+		}
+
+		// Suppression du cours
+		await lesson.destroy();
+
 		// On renvoie un message de confirmation
 		res.status(200).json({
 			message: `Le cours ${id} a bien été supprimé`
@@ -138,4 +154,3 @@ export async function deleteLesson(req, res) {
 		});
 	}
 }
-
