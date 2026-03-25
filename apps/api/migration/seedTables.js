@@ -1,14 +1,17 @@
 import {Lesson, User, Category, ForumPost, ForumComment, sequelize } from "../models/index.js"
 
+seedDatabase();
 
 async function seedDatabase () {
+    
     // Création des catégories
-    const category1= await ForumPost.create({name:"Menuiserie"})
-    const category2= await ForumPost.create({name:"Plomberie"})
-    const category3= await ForumPost.create({name:"Jardinage"})
-    const category4= await ForumPost.create({name:"Peinture"})
-    const category5= await ForumPost.create({name:"Décoration"})
-    const category6= await ForumPost.create({name:"Mécanique"})
+    console.log("Creation des Catégories")
+    const category1= await Category.create({name:"Menuiserie"})
+    const category2= await Category.create({name:"Plomberie"})
+    const category3= await Category.create({name:"Jardinage"})
+    const category4= await Category.create({name:"Peinture"})
+    const category5= await Category.create({name:"Décoration"})
+    const category6= await Category.create({name:"Mécanique"})
 
     // Creation des User
     console.log("Création des users")
@@ -34,40 +37,43 @@ async function seedDatabase () {
         image:"#",
         description:"Prenez un marteau, un clou, tapez sur le clous avec le marteau",
         difficulty:"1",
-        video_link:"#",
-        user_id:user1.id,
+        video_link:"#1",
+        creator_id:user1.id,
         category_id: category1.id},
         {title:"Déboucher un évier",
         image:"#",
         description:"Dévisser le syphon, vider le syphon, revisser le syphon",
         difficulty:"1",
         video_link:"#",
-        user: user2.id,
+        creator_id: user2.id,
         category_id: category2.id}
     ]);
 
     // Creation des ForumPost
     console.log("Création des ForumPost")
-    const ForumPost1= await ForumPost.create({
+    const ForumPost1 = await ForumPost.create({
         message: "Quelqu'un a un tuto pour planter des clous ?",
         user_id: user2.id
     })
-    const ForumPost2= await ForumPost.create({
+    const ForumPost2 = await ForumPost.create({
         message: "Quelqu'un a un tuto pour boucher un évier ?",
         user_id: user1.id
     })
 
 
     // Création des ForumComment
-    console.log("Création des ForumPost")
+    console.log("Création des ForumComment")
 
     const ForumComment1= await ForumComment.create({
         message: "Va sur la page de menuiserie, il y a un tuto pour planter un clou",
-        user: user1.id, 
+        user_id: user1.id,
+        post_id: ForumPost1.id
     })
     const ForumComment2= await ForumComment.create({
         message: "Boucher un évier ? Mais pourquoi tu voudrais boucher un évier ?",
-        user: user2.id
+        user_id: user2.id,
+        post_id: ForumPost2.id
     })
+    await sequelize.close();
 }
 

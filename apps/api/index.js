@@ -30,7 +30,7 @@ app.use(express.json());
 // Route de test
 app.get("/", (req, res) => {
     res.send(`Hello world`); 
-  });
+});
 
   // Routes principales
 app.use('/auth', authRouter);
