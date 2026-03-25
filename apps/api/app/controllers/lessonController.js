@@ -3,17 +3,17 @@
 // Plus tard, elles seront remplacées par les modèles Sequelize
 
 // Fonction pour récupérer tous les cours
-export async function getAllCourses(req, res) {
+export async function getAllLessons(req, res) {
 	try {
 		// Données temporaires
-		const courses = [
+		const lessons = [
 			{ id: 1, title: 'Construire une table', level: 'Débutant', category: 'Menuiserie' },
 			{ id: 2, title: 'Poser du carrelage', level: 'Intermédiaire', category: 'Carrelage' },
 			{ id: 3, title: 'Installer une étagère murale', level: 'Débutant', category: 'Bricolage' }
 		];
 
 		// On renvoie la liste des cours
-		res.status(200).json(courses);
+		res.status(200).json(lessons);
 	} catch (error) {
 		console.error(error);
 
@@ -24,30 +24,30 @@ export async function getAllCourses(req, res) {
 }
 
 // Fonction pour récupérer un cours selon son id
-export async function getCourseById(req, res) {
+export async function getLessonById(req, res) {
 	try {
 		// On récupère l'id depuis les paramètres de l'URL
 		const id = Number(req.params.id);
 
 		// Données temporaires
-		const courses = [
+		const lessons = [
 			{ id: 1, title: 'Construire une table', level: 'Débutant', category: 'Menuiserie' },
 			{ id: 2, title: 'Poser du carrelage', level: 'Intermédiaire', category: 'Carrelage' },
 			{ id: 3, title: 'Installer une étagère murale', level: 'Débutant', category: 'Bricolage' }
 		];
 
-		// On cherche le cours correspondant
-		const course = courses.find((course) => course.id === id);
+		// On cherche la leçon correspondante
+		const lesson = lessons.find((lesson) => lesson.id === id);
 
-		// Si le cours n'existe pas, on renvoie une erreur 404
-		if (!course) {
+		// Si la leçon n'existe pas, on renvoie une erreur 404
+		if (!lesson) {
 			return res.status(404).json({
 				error: 'Cours introuvable'
 			});
 		}
 
 		// Sinon on renvoie le cours trouvé
-		res.status(200).json(course);
+		res.status(200).json(lesson);
 	} catch (error) {
 		console.error(error);
 
@@ -58,7 +58,7 @@ export async function getCourseById(req, res) {
 }
 
 // Fonction pour créer un nouveau cours
-export async function createCourse(req, res) {
+export async function createLesson(req, res) {
 	try {
 		// On récupère les données envoyées dans le body
 		const { title, level, category } = req.body;
@@ -71,7 +71,7 @@ export async function createCourse(req, res) {
 		}
 
 		// Création d'un faux nouvel objet
-		const newCourse = {
+		const newLesson = {
 			id: 4,
 			title,
 			level,
@@ -79,7 +79,7 @@ export async function createCourse(req, res) {
 		};
 
 		// On renvoie le cours créé avec le statut 201
-		res.status(201).json(newCourse);
+		res.status(201).json(newLesson);
 	} catch (error) {
 		console.error(error);
 
@@ -90,7 +90,7 @@ export async function createCourse(req, res) {
 }
 
 // Fonction pour modifier un cours existant
-export async function updateCourse(req, res) {
+export async function updateLesson(req, res) {
 	try {
 		// On récupère l'id dans l'URL
 		const id = Number(req.params.id);
@@ -99,7 +99,7 @@ export async function updateCourse(req, res) {
 		const { title, level, category } = req.body;
 
 		// On simule la mise à jour
-		const updatedCourse = {
+		const updatedLesson = {
 			id,
 			title,
 			level,
@@ -109,7 +109,7 @@ export async function updateCourse(req, res) {
 		// On renvoie la réponse
 		res.status(200).json({
 			message: `Le cours ${id} a bien été mis à jour`,
-			data: updatedCourse
+			data: updatedLesson
 		});
 	} catch (error) {
 		console.error(error);
@@ -121,7 +121,7 @@ export async function updateCourse(req, res) {
 }
 
 // Fonction pour supprimer un cours
-export async function deleteCourse(req, res) {
+export async function deleteLesson(req, res) {
 	try {
 		// On récupère l'id du cours à supprimer
 		const id = Number(req.params.id);
