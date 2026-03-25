@@ -52,7 +52,8 @@
 		<!-- logo/nom du site -->
 		<div class="logo-wrapper">
 			<a class="logo desktop-logo" href="/" aria-label="Retour à l'accueil">
-				<img src={logo} alt="Logo SkillFusion" class="logo-image" />
+				<span>SkillFusion</span>
+				<!-- <img src={logo} alt="Logo SkillFusion" class="logo-image" /> -->
 			</a>
 
 			<!-- logo mobile-->
@@ -298,19 +299,20 @@
 			align-items: center;
 			justify-content: center;
 			gap: 0.28rem;
-			width: 2.4rem;
-			height: 2.4rem;
+			width: 2.9rem;
+			height: 2.9rem;
 			padding: 0;
 			border: 0;
 			background: transparent;
 			transform: translateY(-50%);
 			cursor: pointer;
-			z-index: 100;
+			z-index: 110;
 		}
 
 		.burger-line {
 			display: block;
-			height: 0.16rem;
+			height: 0.18rem;
+			margin: 0 auto;
 			background: #fff;
 			border-radius: 999px;
 			transition:
@@ -328,7 +330,7 @@
 		}
 
 		.burger-button.is-open .burger-line--top {
-			transform: translateY(0.41rem) rotate(45deg);
+			transform: translateY(0.5rem) rotate(45deg);
 		}
 
 		.burger-button.is-open .burger-line--middle {
@@ -336,7 +338,7 @@
 		}
 
 		.burger-button.is-open .burger-line--bottom {
-			transform: translateY(-0.41rem) rotate(-45deg);
+			transform: translateY(-0.5rem) rotate(-45deg);
 		}
 
 		.menu-overlay {
@@ -344,23 +346,24 @@
 			inset: 0;
 			display: block;
 			border: 0;
-			background: rgba(0, 0, 0, 0.08);
-			z-index: 70;
+			background: rgba(0, 0, 0, 0.3);
+			z-index: 90;
+			backdrop-filter: blur(4px);
+			-webkit-backdrop-filter: blur(4px);
 		}
 
 		.mobile-panel {
 			position: absolute;
-			top: calc(100% - 0.6rem);
-			left: 0;
-			right: 0;
+			top: 100%;
+			left: 12px;
+			right: 12px;
 			display: block;
 			padding: 1.8rem 1.5rem 3.2rem;
 			background: #000;
 			color: #fff;
-			border-bottom-left-radius: 2.2rem;
-			border-bottom-right-radius: 2.2rem;
-			z-index: 90;
-			min-height: 78vh;
+			border-radius: 2.2rem;
+			z-index: 100;
+			min-height: 85vh;
 		}
 
 		.mobile-panel__logo-box {
@@ -368,15 +371,17 @@
 			align-items: center;
 			justify-content: center;
 			width: 100%;
-			margin-bottom: 2rem;
-			padding: 0.65rem 1rem;
+			margin-bottom: 2.2rem;
+			padding: 0.9rem 1rem;
 			border: 1.5px solid #ffb724;
-			border-radius: 2rem;
+			border-radius: 2.2rem;
+			box-sizing: border-box;
 		}
 		.mobile-panel__logo {
 			display: block;
-			height: 5rem;
+			height: 4.8rem;
 			width: auto;
+			margin: 0 auto;
 		}
 
 		.mobile-panel__section + .mobile-panel__section {
