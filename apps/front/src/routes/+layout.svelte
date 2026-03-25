@@ -4,7 +4,8 @@
 	// import des composants
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
-
+    import Card from '$lib/components/Card.svelte';
+    import Filter from '$lib/components/Filter.svelte';
 
 	let { children } = $props();
 </script>
