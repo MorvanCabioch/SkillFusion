@@ -3,21 +3,13 @@ Ici, on utilise le modèle Sequelize Category pour récupérer
 les données depuis la base de données */
 
 //import du modele Category
-//import { Category } from '../../models/category.model.js';
+import { Category } from '../../models/category.model.js';
 
 //fonction de récuperation de toutes les Categories
 export async function getAllCategories(req, res) {
     try {
         //recupération des categories via la base de donnée
-        //const categories = await Category.findAll();
-
-        	// Données temporaires en attendant le branchement avec la base
-		const categories = [
-			{ id: 1, name: 'Électricité' },
-			{ id: 2, name: 'Menuiserie' },
-			{ id: 3, name: 'Décoration' },
-			{ id: 4, name: 'Jardinage' }
-		];
+        const categories = await Category.findAll();
 
         //on renvoie les catégories au format JSON
         res.status(200).json(categories);
@@ -38,18 +30,10 @@ export async function getCategoryById(req, res) {
         const id = Number(req.params.id);
 
         // on cherche la catégorie correspondante dans la base
-        //const category = await Category.findByPk(id);
+        const category = await Category.findByPk(id);
 
 
-		// Données temporaires 
-		const categories = [
-			{ id: 1, name: 'Électricité' },
-			{ id: 2, name: 'Menuiserie' },
-			{ id: 3, name: 'Décoration' },
-			{ id: 4, name: 'Jardinage' }
-		];
-		// On cherche la catégorie correspondante
-		const category = categories.find((category) => category.id === id);
+		
         // si aucune catégorie trouvée, renvoie d'une 404
         if(!category) {
             return res.status(404).json({
