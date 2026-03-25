@@ -37,7 +37,7 @@ async function seedDatabase () {
         image:"#",
         description:"Prenez un marteau, un clou, tapez sur le clous avec le marteau",
         difficulty:"1",
-        video_link:"#1",
+        video_link:"https://vimeo.com/1176916731?share=copy&fl=sv&fe=ci",
         creator_id:user1.id,
         category_id: category1.id},
         {title:"Déboucher un évier",
