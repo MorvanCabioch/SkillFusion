@@ -24,7 +24,7 @@ app.use(express.json());
 // Route de test
 app.get("/", (req, res) => {
     res.send(`Hello world`); 
-  });
+});
 
 // on démarre l'app en le mettant sur le port prédéfini dans le fichier .env ou si il n'est pas renseigné il prendra le port 3000 
 app.listen(PORT, () => {
