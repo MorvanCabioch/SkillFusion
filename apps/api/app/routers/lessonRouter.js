@@ -3,29 +3,29 @@ import { Router } from 'express';
 
 // On importe les fonctions du controller liées aux cours
 import {
-	getAllCourses,
-	getCourseById,
-	createCourse,
-	updateCourse,
-	deleteCourse
-} from '../controllers/courseController.js';
+	getAllLessons,
+	getLessonById,
+	createLesson,
+	updateLesson,
+	deleteLesson
+} from '../controllers/lessonController.js';
 
 // on crée une instance du router
 const router = Router();
 // Route pour récupérer tous les cours
-router.get('/', getAllCourses);
+router.get('/', getAllLessons);
 
 // Route pour récupérer un cours selon son id
-router.get('/:id', getCourseById);
+router.get('/:id', getLessonById);
 
 // Route pour créer un nouveau cours
-router.post('/', createCourse);
+router.post('/', createLesson);
 
 // Route pour modifier un cours
-router.patch('/:id', updateCourse);
+router.patch('/:id', updateLesson);
 
 // Route pour supprimer un cours
-router.delete('/:id', deleteCourse);
+router.delete('/:id', deleteLesson);
 
 // On exporte le router
 export default router;

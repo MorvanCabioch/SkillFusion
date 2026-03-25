@@ -10,7 +10,7 @@ import cors from "cors";
 // On importe les routers
 import authRouter from './app/routers/authRouter.js';
 import categoryRouter from './app/routers/categoryRouter.js';
-import courseRouter from './app/routers/courseRouter.js';
+import lessonRouter from './app/routers/lessonRouter.js';
 import forumRouter from './app/routers/forumRouter.js';
 
 // On met ici on met en place l'application back
@@ -35,7 +35,7 @@ app.get("/", (req, res) => {
   // Routes principales
 app.use('/auth', authRouter);
 app.use('/categories', categoryRouter);
-app.use('/courses', courseRouter);
+app.use('/lessons', lessonRouter);
 app.use('/forum', forumRouter);
 
 // Middleware 404
