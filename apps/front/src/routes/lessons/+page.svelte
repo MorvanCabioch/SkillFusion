@@ -6,6 +6,7 @@
     import { onMount } from "svelte";
     import Filter from "$lib/components/Filter.svelte";
     import Card from "$lib/components/Card.svelte";
+    import VimeoPlayer from '../../lib/components/Player-vimeo.svelte';
     
     
 
@@ -13,9 +14,6 @@
 
 <!-- html -->
 
-<div style="padding:177.78% 0 0 0;position:relative;">
-<iframe title="vimeo-player" src="https://player.vimeo.com/video/1176916731?h=2a48582910" width="640" height="360" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"   allowfullscreen></iframe>
-</div>
 
 <div class="lesson-page">
     <div class="page-header">
@@ -31,6 +29,9 @@
         <section class="lessons">
             <Card />
         </section>
+        <div class="vimeo-player">
+                <VimeoPlayer id={1176916731} />
+        </div>
     </div>
 </div>
 
@@ -75,5 +76,10 @@
         .filter{
             position: fixed;
             top: 10rem;
+        }
+
+        .vimeo-player{
+            height: auto;
+            width: 50dvw;
         }
 </style>
