@@ -50,7 +50,7 @@
         <ul>
             {#each categories as category (category)}
                 <li>
-                    <a href="/cours">{category}</a>
+                    <a href="/lessons">{category}</a>
                 </li>
             {/each}
         </ul>
@@ -130,7 +130,7 @@
 	}
 
     .logo img {
-	width: 140px;
+	width: 300px;
 	height: auto;
 	display: block;
 }

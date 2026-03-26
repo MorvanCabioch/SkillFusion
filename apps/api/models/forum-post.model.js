@@ -5,16 +5,11 @@ import { sequelize } from "./sequelize.client.js";
 export class ForumPost extends Model {}
 
 ForumPost.init({
-  message: {
-    type: DataTypes.TEXT,
-    allowNull: false,
-  },
-  timestamp: {
-    type: DataTypes.DATE,
-    allowNull: false,
-    unique: true,
-  },
+    message: {
+        type: DataTypes.TEXT,
+        allowNull: false,
+    },
 }, {
-  sequelize,
-  tableName: "forum_post",
+    sequelize,
+    tableName: "forum_post",
 });

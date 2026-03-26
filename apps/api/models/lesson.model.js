@@ -20,7 +20,6 @@ Lesson.init({
   difficulty: {
     type: DataTypes.STRING,
     allowNull: false,
-    unique: true,
   },
   video_link: {
     type: DataTypes.STRING,
