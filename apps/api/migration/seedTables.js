@@ -37,14 +37,14 @@ async function seedDatabase () {
         image:"#",
         description:"Prenez un marteau, un clou, tapez sur le clous avec le marteau",
         difficulty:"1",
-        video_link:"https://vimeo.com/1176916731?share=copy&fl=sv&fe=ci",
+        video_link:"https://vimeo.com/1176916731",
         creator_id:user1.id,
         category_id: category1.id},
-        {title:"Déboucher un évier",
+        {title:"Caresser un pinceau",
         image:"#",
-        description:"Dévisser le syphon, vider le syphon, revisser le syphon",
+        description:"Toucher le pinceau pour savoir si il est plutôt doux ou plutôt rèche",
         difficulty:"1",
-        video_link:"#",
+        video_link:"https://vimeo.com/1177333672",
         creator_id: user2.id,
         category_id: category2.id}
     ]);

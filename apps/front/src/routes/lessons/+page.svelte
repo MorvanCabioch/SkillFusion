@@ -1,12 +1,7 @@
-<svelte:head>
-    <script src="https://player.vimeo.com/api/player.js"></script>
-</svelte:head>
-
 <script>
     import { onMount } from "svelte";
     import Filter from "$lib/components/Filter.svelte";
     import Card from "$lib/components/Card.svelte";
-    import VimeoPlayer from '../../lib/components/Player-vimeo.svelte';
     
     
 
@@ -29,9 +24,6 @@
         <section class="lessons">
             <Card />
         </section>
-        <div class="vimeo-player">
-                <VimeoPlayer id={1176916731} />
-        </div>
     </div>
 </div>
 
