@@ -1,20 +1,37 @@
-<svelte:head>
-    <script src="https://player.vimeo.com/api/player.js"></script>
-</svelte:head>
 <script>
+    import { onMount, onDestroy } from 'svelte';
+    import Player from '@vimeo/player';
 
-let url="";
+    const props = $props();
+    const id = props.id;          // ID Vimeo de la vidéo
 
+    let player;
+    let container;
+
+    onMount(() => {
+        const vimeoOptions = {
+            id,
+            background: false,
+            muted: false,
+            autoplay: false,
+            // controls:false,
+// Avec le type de compte que nous avons (gratuit), nous ne pouvons pas limiter le partage de la vidéo sans retirer complètement tout les contrôles de la vidéo (bouton play, reglage du son...). Avec un compte payant, il est possible choisir quel type d'interaction le user peut avoir (partager ou non, voir le profil, ou non...)
+        };
+        player = new Player(container, vimeoOptions);
+
+    });
+
+    onDestroy(() => {
+        if (player) player.destroy();
+    });
 </script>
 
+<div bind:this={container}></div>
 
-<!-- html -->
+<!-- Intégrer le code suivant dans la page ou le lecteur sera affiché :  -->
+<!-- 
+<script>
+    import VimeoPlayer from './VimeoPlayer.svelte';
+</script>
 
-<div style="padding:177.78% 0 0 0;position:relative;">
-    <iframe src="{url}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Test-video"></iframe>
-</div>
-
-<!-- Url de test https://player.vimeo.com/video/1176916731?h=2a48582910 -->
-<style>
-
-</style>
+<VimeoPlayer id={1176916731} /> -->
