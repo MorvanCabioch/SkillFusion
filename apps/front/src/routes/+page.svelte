@@ -104,7 +104,10 @@
 </section>
 
 <style>
-	/* CSS pour la mise en page et le style de la page d'accueil */
+/* =========================
+	PAGE
+========================= */
+
 	.home-page {
 		max-width: 1200px;
 		margin: 0 auto;
@@ -112,6 +115,10 @@
 		font-family: Helvetica, Arial, sans-serif;
 		background-color: #fbf8fa;
 	}
+
+/* =========================
+	HERO
+========================= */
 
 	.hero {
 		margin-bottom: 2.5rem;
@@ -140,7 +147,11 @@
 		font-size: 1.3rem;
 		font-weight: 400;
 	}
-	/*grille en Bento*/
+
+/* =========================
+	BENTO GRID
+========================= */
+
 	.bento-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
@@ -149,16 +160,15 @@
 		margin-bottom: 1.25rem;
 	}
 
-	/* Style pour les cartes de la grille */
 	.card {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border-radius: 1.75rem;
-		text-decoration: none;
 		padding: 1.5rem;
 		box-sizing: border-box;
 		overflow: hidden;
+		border-radius: 1.75rem;
+		text-decoration: none;
 	}
 
 	.card p,
@@ -166,20 +176,23 @@
 		margin: 0;
 	}
 
+/* =========================
+	CARTES
+========================= */
+
 	.logo {
-		background-color: #efefef;
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		background-color: #efefef;
 	}
 
 	.logo img {
+		display: block;
 		width: 300px;
 		height: auto;
-		display: block;
 	}
 
-	/*blocs larges*/
 	.course {
 		grid-column: span 2;
 		background-color: #000000;
@@ -191,15 +204,6 @@
 	.bricolage {
 		background-color: #000000;
 		color: #fbf8fa;
-	}
-
-	.bricolage h2,
-	.debutant h2,
-	.explore h2,
-	.forum h2 {
-		font-size: 2rem;
-		font-weight: 700;
-		text-align: center;
 	}
 
 	.image {
@@ -225,6 +229,19 @@
 		color: #000000;
 	}
 
+	.bricolage h2,
+	.debutant h2,
+	.explore h2,
+	.forum h2 {
+		font-size: 2rem;
+		font-weight: 700;
+		text-align: center;
+	}
+
+/* =========================
+	CATEGORIES
+========================= */
+
 	.categories ul {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
@@ -249,6 +266,10 @@
 		text-align: center;
 	}
 
+/* =========================
+	HOVER
+========================= */
+
 	.course:hover,
 	.explore:hover,
 	.forum:hover,
@@ -256,6 +277,7 @@
 		transform: translateY(-2px);
 		transition: transform 0.2s ease;
 	}
+
 /* =========================
 	TABLETTE / PETIT LAPTOP
 ========================= */
@@ -303,7 +325,7 @@
 		}
 	}
 
-	/* =========================
+/* =========================
 	TABLETTE
 ========================= */
 
@@ -322,9 +344,9 @@
 		}
 
 		.hero p {
-			font-size: 1rem;
 			max-width: 32ch;
 			margin: 0 auto;
+			font-size: 1rem;
 		}
 
 		.bento-grid {
@@ -344,8 +366,8 @@
 		}
 
 		.course {
-			font-size: 1.8rem;
 			min-height: 100px;
+			font-size: 1.8rem;
 		}
 
 		.bricolage h2,
@@ -361,184 +383,163 @@
 	}
 
 /* =========================
-    MOBILE
+	MOBILE
 ========================= */
 
-@media (max-width: 600px) {
-	.home-page {
-		padding: 0 0 2rem;
-		max-width: 100%;
-	}
+	@media (max-width: 600px) {
+		.home-page {
+			max-width: 100%;
+			padding: 0 0 2rem;
+		}
 
-	.hero {
-		text-align: center;
-		margin-bottom: 1.5rem;
-		padding: 0 1rem;
-	}
+		.hero {
+			margin-bottom: 1.5rem;
+			padding: 0 1rem;
+			text-align: center;
+		}
 
-	.hero h1 {
-		font-size: 1.9rem;
-		line-height: 1.05;
-		margin-bottom: 0.85rem;
-		letter-spacing: -1px;
-        padding-top: 0.6rem;
-	}
+		.hero h1 {
+			margin-bottom: 0.85rem;
+			padding-top: 0.6rem;
+			font-size: 1.9rem;
+			line-height: 1.05;
+			letter-spacing: -1px;
+		}
 
-	.hero span {
-		font-weight: 900;
-	}
+		.hero span {
+			font-weight: 900;
+		}
 
-	.hero p {
-		font-size: 0.9rem;
-		line-height: 1.35;
-		max-width: 50ch;
-		margin: 0 auto;
-	}
+		.hero p {
+			max-width: 50ch;
+			margin: 0 auto;
+			font-size: 0.9rem;
+			line-height: 1.35;
+		}
 
-	.bento-grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		grid-template-areas:
-			"course course"
-			"logo image"
-			"bricolage debutant"
-			"explore explore";
-		gap: 1rem;
-		padding: 0 1rem;
-		margin-bottom: 1.5rem;
-	}
+		.bento-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			grid-template-areas:
+				'course course'
+				'logo image'
+				'bricolage debutant'
+				'explore explore';
+			gap: 1rem;
+			margin-bottom: 1.5rem;
+			padding: 0 1rem;
+		}
 
-	.card {
-		padding: 1rem;
-		border-radius: 1.4rem;
-		min-height: unset;
-	}
+		.card {
+			min-height: unset;
+			padding: 1rem;
+			border-radius: 1.4rem;
+		}
 
-	.course {
-		grid-area: course;
-		min-height: 84px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		border-radius: 1.25rem;
-		background-color: #ffb724;
-		color: #000000;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-	}
+		.course {
+			grid-area: course;
+			min-height: 84px;
+			border-radius: 1.25rem;
+			background-color: #ffb724;
+			color: #000000;
+			text-align: center;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+		}
 
-	.course p,
-	.course h2 {
-		font-size: 1.4rem;
-		font-weight: 800;
-		margin: 0;
-	}
+		.course p {
+			margin: 0;
+			font-size: 1.4rem;
+			font-weight: 800;
+		}
 
-	.logo {
-		grid-area: logo;
-		min-height: 145px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background: #ededed;
-	}
+		.logo {
+			grid-area: logo;
+			min-height: 145px;
+			background: #ededed;
+		}
 
-	.logo img {
-		width: 110px;
-		height: auto;
-	}
+		.logo img {
+			width: 110px;
+		}
 
-	.image {
-		grid-area: image;
-		min-height: 145px;
-		overflow: hidden;
-		padding: 0;
-	}
+		.image {
+			grid-area: image;
+			min-height: 145px;
+			padding: 0;
+		}
 
-	.image img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		display: block;
-		border-radius: 1.4rem;
-	}
+		.image img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			border-radius: 1.4rem;
+		}
 
-	.bricolage {
-		grid-area: bricolage;
-		min-height: 110px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-	}
+		.bricolage,
+		.debutant {
+			min-height: 110px;
+			text-align: center;
+		}
 
-	.debutant {
-		grid-area: debutant;
-		min-height: 110px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-	}
+		.bricolage {
+			grid-area: bricolage;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+		}
 
-	.bricolage h2,
-	.debutant h2 {
-		font-size: 1.15rem;
-		font-weight: 800;
-		margin: 0;
-	}
+		.debutant {
+			grid-area: debutant;
+		}
 
-	.explore {
-		grid-area: explore;
-		min-height: 48px;
-		padding: 0.75rem 1rem;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		background-color: #e5e5e5;
-		border-radius: 999px;
-	}
+		.bricolage h2,
+		.debutant h2 {
+			margin: 0;
+			font-size: 1.15rem;
+			font-weight: 800;
+		}
 
-	.explore h2 {
-		font-size: 1.05rem;
-		font-weight: 900;
-		margin: 0;
-		text-transform: uppercase;
-		letter-spacing: 0.5px;
-	}
+		.explore {
+			grid-area: explore;
+			min-height: 48px;
+			padding: 0.75rem 1rem;
+			border-radius: 999px;
+			background-color: #e5e5e5;
+			text-align: center;
+		}
 
-	.forum {
-		display: none;
-	}
+		.explore h2 {
+			margin: 0;
+			font-size: 1.05rem;
+			font-weight: 900;
+			letter-spacing: 0.5px;
+			text-transform: uppercase;
+		}
 
-	.categories {
-		padding: 0 1rem;
-		margin-top: 0.5rem;
-	}
+		.forum {
+			display: none;
+		}
 
-	.categories ul {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1rem;
-	}
+		.categories {
+			margin-top: 0.5rem;
+			padding: 0 1rem;
+		}
 
-	.categories li {
-		list-style: none;
-	}
+		.categories ul {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
 
-	.categories a {
-		min-height: 72px;
-		border-radius: 1.4rem;
-		font-size: 1.05rem;
-		font-weight: 800;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		padding: 0 1rem;
-		box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+		.categories li {
+			list-style: none;
+		}
+
+		.categories a {
+			min-height: 72px;
+			padding: 0 1rem;
+			border-radius: 1.4rem;
+			font-size: 1.05rem;
+			font-weight: 800;
+			box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+		}
 	}
-}
 </style>
