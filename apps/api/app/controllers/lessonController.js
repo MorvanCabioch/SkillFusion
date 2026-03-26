@@ -2,13 +2,22 @@
 // Ici, on utilise le modèle Sequelize Lesson pour récupérer
 // les données depuis la base de données
 
-import { Lesson } from '../../models/lesson.model.js';
+import { Lesson, Category } from '../../models/index.js';
 
 // Fonction pour récupérer tous les cours
 export async function getAllLessons(req, res) {
 	try {
-		// Récupération de tous les cours via la base de données
-		const lessons = await Lesson.findAll();
+		// Récupération de tous les cours avec leur catégorie liée via la base de données
+		const lessons = await Lesson.findAll({
+			include: [
+				{
+					model: Category,
+					as: 'category',
+					attributes: ['name'] // on ne récupère que le nom de la catégorie
+				}
+			]
+		});
+		
 
 		// On renvoie la liste des cours
 		res.status(200).json(lessons);
