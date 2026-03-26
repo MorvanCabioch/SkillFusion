@@ -1,39 +1,59 @@
 <script>
 	import { onMount } from 'svelte';
+	import VimeoPlayer from '../../lib/components/Player-vimeo.svelte';
 	let creatorName = $state('Fabrice');
 	let creatorAvatar = $state('fabrice.jpg');
 	let videoTitle = $state('REALISER UN BUREAU EN BOIS');
 	let videoThumbnail = $state('builddesk.jpg');
-	let videoDescription = $state(
-		"Merci d'avoir regardé la vidéo hesite pas a laisser un commentaire si besoin d'aide, Récapitulatif des Matériaux, Bois Vis scie a bois perceuse"
-	);
+	let videoDescription = $state(`
+Dans cette vidéo, nous allons fabriquer un bureau en bois simple, solide et esthétique, idéal pour un espace de travail à la maison.
+
+Nous commencerons par la présentation du matériel nécessaire : planches de bois, vis à bois, équerres, colle à bois, perceuse-visseuse, scie, ponceuse, papier abrasif, mètre et serre-joints.
+
+La première étape consiste à prendre les mesures exactes du bureau en fonction de l’espace disponible. Une fois les dimensions validées, nous passons à la découpe des différentes pièces.
+
+Après la découpe, toutes les surfaces sont soigneusement poncées afin d’éliminer les échardes et d’obtenir un toucher lisse.
+
+L’assemblage du bureau se fait progressivement. Nous fixons d’abord les éléments de structure pour créer une base stable, puis nous renforçons l’ensemble avec des traverses ou des équerres si nécessaire.
+
+Matériaux et outils utilisés :
+- Plateau en bois
+- Tasseaux ou pieds en bois
+- Vis à bois
+- Colle à bois
+- Perceuse-visseuse
+- Scie
+- Ponceuse
+- Papier abrasif
+- Mètre
+- Niveau`);
 	let checkLogo = $state('checked.png');
 </script>
 
 <!-- Titre et info de vidéos -->
 <div class="lesson-page">
 	<article class="video-section">
-	<section class="video-infos">
-		<div class="user-info">
-			<img class="avatar-photo" src={creatorAvatar} alt="Photo de profil" />
-			<div class="creator-section">
-				<span>{creatorName}</span>
-				<img class="check-logo" src={checkLogo} alt="badge validé" />
+		<section class="video-infos">
+			<div class="user-info">
+				<img class="avatar-photo" src={creatorAvatar} alt="Photo de profil" />
+				<div class="creator-section">
+					<span>{creatorName}</span>
+					<img class="check-logo" src={checkLogo} alt="badge validé" />
+				</div>
 			</div>
-		</div>
-		<div class="video-title">
-			<h1>{videoTitle}</h1>
-		</div>
-	</section>
-	<!-- Vidéo player-->
-	<section class="video-player">
-		<img class="thumbnail" src={videoThumbnail} alt="Miniature vidéo" />
-	</section>
-</article>
+			<div class="video-title">
+				<h1>{videoTitle}</h1>
+			</div>
+		</section>
+		<!-- Vidéo player-->
+		<section class="video-player">
+			<VimeoPlayer id={1177327221} />
+		<!-- 	<img class="thumbnail" src={videoThumbnail} alt="Miniature vidéo" /> -->
+		</section>
+	</article>
 	<section class="description">
-		<span>DESCRIPTION:</span>
+		<span>Description:</span>
 		<p>{videoDescription}</p>
-	
 	</section>
 </div>
 
@@ -48,15 +68,17 @@
 		align-items: center;
 	}
 
-.video-section {
-	max-width: 60%;
-}
+	.video-section {
+		width: 60%;
+	}
 
 	.video-infos {
 		display: flex;
 		flex-direction: row;
 		justify-content: space-between;
 		padding-bottom: 1%;
+		max-width: 100%;
+		
 	}
 	.user-info {
 		display: flex;
@@ -76,32 +98,33 @@
 	.check-logo {
 		width: 12px;
 	}
-.video-title {
-    font-size: 12px;
-	font-weight: 300;
-}
-    .video-player {
+	.video-title {
+		font-size: 12px;
+		font-weight: 300;
+	}
+	.video-player {
 	width: 100%;
-	max-width: 100%;
 	aspect-ratio: 16 / 9;
 	border-radius: 10px;
 	overflow: hidden;
 }
 
-.thumbnail {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	display: block;
-}
-.description {
-	margin-top: 2rem;
-	background-color: rgba(237, 237, 237, 1);
-	padding: 1rem;
-	border-radius: 12px;
-}
-.description span{
-	font-weight: bold;
-	text-transform: uppercase;
+	.thumbnail {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	.description {
+		margin-top: 2rem;
+		background-color: rgba(237, 237, 237, 1);
+		padding: 1rem;
+		border-radius: 12px;
+	}
+	.description span {
+		font-weight: bold;
+	}
+	.description p {
+	white-space: pre-line;
 }
 </style>
