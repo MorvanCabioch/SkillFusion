@@ -9,9 +9,10 @@ let { lesson } =$props();
         <span>Image</span>
     </div>
 
-    <h3 class="card-name">
-        {lesson.title}
-    </h3>
+<div class="card-heading">
+	<p class="card-category">{lesson.category?.name}</p>
+	<h3 class="card-title">{lesson.title}</h3>
+</div>
 
     <p class="card-description">
         {lesson.description}
@@ -53,10 +54,30 @@ let { lesson } =$props();
         font-weight: bold;
     }
 
-    .card-name {
-        margin: 0;
-        font-size: 1.2rem;
-    }
+    .card-heading {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.card-category {
+	margin: 0;
+	padding: 0.25rem 0.8rem;
+	border-radius: 999px;
+	background-color: var(--color-primary);
+	font-weight: 700;
+	font-size: 0.95rem;
+	line-height: 1;
+}
+
+.card-title {
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+}
 
     .card-description {
         margin: 0;
