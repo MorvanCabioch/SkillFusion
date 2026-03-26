@@ -30,7 +30,7 @@
 			//stockage données dans state
 			categories = data;
 		} catch (error) {
-			//affichage dnas la console
+			//affichage dans la console
 			console.error('Erreur lors du Fetch des catégories:', error);
 			//affichage message d'erreur à l'utilisateur
 			errorMessage = 'Impossible de charger les catégories.';
