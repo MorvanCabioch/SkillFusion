@@ -1,22 +1,28 @@
 <script>
-    import { onMount } from "svelte";
+//le composant reçoit un seul cours
+let { lesson } =$props();
 
-    let { courses = [
-        { category: "Menuiserie", title: "Fabrique ta table",img: "#" },
-        { category: "Plomberie", title: "Réparer une fuite", img: "#" },
-        { category: "Plomberie", title: "Réparer une fuite", img: "#" },
-        { category: "Plomberie", title: "Réparer une fuite", img: "#" },
-        { category: "Plomberie", title: "Réparer une fuite", img: "#" }
-    ] } = $props();
 </script>
 
-    {#each courses as course (course)}
-        <article class="card-container">
-            <img class="card-img" src=# alt={course.title}/>
-            <h3 class="card-name">{course.category} : <span>{course.title}</span></h3>
-            <button class="card-btn">Voir le cours</button>
-        </article>
-    {/each}
+<article class="card-container">
+    <div class="card-img-placeholder">
+        <span>Image</span>
+    </div>
+
+    <h3 class="card-name">
+        {lesson.title}
+    </h3>
+
+    <p class="card-description">
+        {lesson.description}
+    </p>
+
+    <p class="card-difficulty">
+        Niveau : {lesson.difficulty}
+    </p>
+    <a class="card-btn" href={`/lessons/${lesson.id}`}>Voir le cours</a>
+</article>
+
 
 <style>
     @import "../../styles/variables.css";
@@ -32,7 +38,37 @@
         width: 30dvw;
         min-width: 15rem;
         max-width: 20rem;
+        gap: 1rem;
+        text-align:center;
     }
+
+    .card-img-placeholder {
+        width: 100%;
+        height: 10rem;
+        background-color: #d9d9d9;
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .card-name {
+        margin: 0;
+        font-size: 1.2rem;
+    }
+
+    .card-description {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    .card-difficulty {
+        margin: 0;
+        font-weight: bold;
+    }
+
     .card-btn{
         background-color: var(--color-primary);
         padding: 0.5rem 3rem;
@@ -41,15 +77,15 @@
         border-radius: 0.5rem;
         font-size: 1rem;
         cursor: pointer;
+        text-decoration: none;
+        color: black;
     }
-
-    .card-name{
-        display: flex;
-        flex-direction: column;
-            span{
-                font-weight: 400;
-            }
-    }
-
 
 </style>
+
+<!-- <img class="card-img" src={lesson.image} alt={lesson.title} /> .card-img {
+	width: 100%;
+	height: 10rem;
+	object-fit: cover;
+	border-radius: 1rem;
+} -->
