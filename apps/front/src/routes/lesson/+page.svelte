@@ -148,7 +148,9 @@ Matériaux et outils utilisés :
 
 	}
 	.video-infos{
-
+		display: flex;
+		flex-direction: column;
+		align-items: center;
 	}
 }
 
