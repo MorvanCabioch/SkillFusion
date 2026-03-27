@@ -2,12 +2,10 @@
     <script src="https://player.vimeo.com/api/player.js"></script>
 </svelte:head>
 
->>>>>>> main
 <script>
     import { onMount } from "svelte";
     import Filter from "$lib/components/Filter.svelte";
     import Card from "$lib/components/Card.svelte";
-    import VimeoPlayer from '../../lib/components/Player-vimeo.svelte';
     
     //contient les cours récupérés via API
     let lessons = $state([]);
@@ -48,28 +46,6 @@
 </script>
 
 <!-- html -->
-<<<<<<< HEAD
-<!-- Header -->
-
-<h2>Explorez nos Cours</h2>
-<p>Des formations DIY pour tous niveaux et accessible à tout moment.</p>
-
-<section>
-    <Filter />
-</section>
-
-
-<section>
-    <Card />
-</section>
-
-
-<!-- Footer -->
-
-<style>
-
-
-=======
 
 
 <div class="lesson-page">
@@ -99,9 +75,6 @@
 				{/each}
 			{/if}
         </section>
-        <div class="vimeo-player">
-                <VimeoPlayer id={1176916731} />
-        </div>
     </div>
 </div>
 
@@ -147,7 +120,6 @@
             position: fixed;
             top: 10rem;
         }
->>>>>>> main
 
         .vimeo-player{
             height: auto;

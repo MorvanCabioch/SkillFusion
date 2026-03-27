@@ -8,13 +8,16 @@
     let player;
     let container;
 
+
+    //Option du lecteur, la liste complète peut être trouvé ici https://developer.vimeo.com/player/sdk/embed
     onMount(() => {
-        const vimeoOptions = {
-            id,
+        const vimeoOptions = { 
+            id,    
             background: false,
             muted: false,
             autoplay: false,
             // controls:false,
+            
 // Avec le type de compte que nous avons (gratuit), nous ne pouvons pas limiter le partage de la vidéo sans retirer complètement tout les contrôles de la vidéo (bouton play, reglage du son...). Avec un compte payant, il est possible choisir quel type d'interaction le user peut avoir (partager ou non, voir le profil, ou non...)
         };
         player = new Player(container, vimeoOptions);
