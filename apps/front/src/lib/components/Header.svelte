@@ -3,19 +3,38 @@
 	import logo from '$lib/assets/logo.svg';
 
 	// Etat du menu mobile ouvert/fermé
-	let isMenuOpen = false;
+	let isMenuOpen = $state(false);
+
+	// Etat utilisateur connecté ou non
+	let isLoggedIn = $state(false);
 
 	// Liens de navigation pour le menu mobile
 	const navigationLinks = [
 		{ name: 'Accueil', href: '/' },
 		{ name: 'Mes cours', href: '/cours' },
-		{ name: 'Forum', href: '/forum' }
+		{ name: 'Forum', href: '/forum' },
+		{ name: 'Catégories', href: '/categories' }
 	];
 
 	// Liens user
-	const accountLinks = [
-		{ name: 'Connexion', href: '/login' },
-		{ name: 'Inscription', href: '/signup' }
+	const accountLinks = $derived(
+		isLoggedIn
+			? [
+					{ name: 'Mon compte', href: '/compte' },
+					{ name: 'Mes cours', href: '/mes-cours' },
+					{ name: 'Déconnexion', href: '/logout' }
+				]
+			: [
+					{ name: 'Connexion', href: '/login' },
+					{ name: 'Inscription', href: '/signup' }
+				]
+	);
+
+	// Liens divers
+	const otherLinks = [
+		{ name: 'FAQ', href: '/faq' },
+		{ name: 'Contact', href: '/contact' },
+		{ name: 'Mentions légales', href: '/mentions-legales' }
 	];
 
 	// ouvre /ferme le menu burger
@@ -33,7 +52,8 @@
 		<!-- logo/nom du site -->
 		<div class="logo-wrapper">
 			<a class="logo desktop-logo" href="/" aria-label="Retour à l'accueil">
-				<img src={logo} alt="Logo SkillFusion" class="logo-image" />
+				<span>SkillFusion</span>
+				<!-- <img src={logo} alt="Logo SkillFusion" class="logo-image" /> -->
 			</a>
 
 			<!-- logo mobile-->
@@ -50,8 +70,13 @@
 
 		<!-- profil utilisateur -->
 		<div class="user-actions">
-			<a class="login" href="/login">Connexion</a>
-			<a class="signup" href="/signup">Inscription</a>
+			{#if isLoggedIn}
+				<a class="login" href="/compte">Mon compte</a>
+				<a class="signup" href="/logout">Déconnexion</a>
+			{:else}
+				<a class="login" href="/login">Connexion</a>
+				<a class="signup" href="/signup">Inscription</a>
+			{/if}
 		</div>
 
 		<!-- bouton burger mobile -->
@@ -61,24 +86,24 @@
 			type="button"
 			aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
 			aria-expanded={isMenuOpen}
-			on:click={toggleMenu}
+			onclick={toggleMenu}
 		>
-			<span class="burger-line top"></span>
-			<span class="burger-line middle"></span>
-			<span class="burger-line bottom"></span>
+			<span class="burger-line burger-line--top"></span>
+			<span class="burger-line burger-line--middle"></span>
+			<span class="burger-line burger-line--bottom"></span>
 		</button>
 	</div>
 
 	<!--Le menu mobile n'existe dans le DOM que si isMenuOpen vaut true-->
 
 	{#if isMenuOpen}
-		<button class="menu-overlay" type="button" aria-label="Fermer le menu" on:click={closeMenu}
+		<button class="menu-overlay" type="button" aria-label="Fermer le menu" onclick={closeMenu}
 		></button>
 
 		<!-- Panneau mobile -->
 		<div class="mobile-panel">
 			<div class="mobile-panel__logo-box">
-				<a href="/" aria-label="Retour à l'acceuil" on:click={closeMenu}>
+				<a href="/" aria-label="Retour à l'acceuil" onclick={closeMenu}>
 					<img src={logo} alt="Logo SkillFusion" class="mobile-panel__logo" />
 				</a>
 			</div>
@@ -90,8 +115,8 @@
 				<ul>
 					{#each navigationLinks as link (link.href)}
 						<li>
-							<a href={link.href} on:click={closeMenu}>
-								{link.label}
+							<a href={link.href} onclick={closeMenu}>
+								{link.name}
 							</a>
 						</li>
 					{/each}
@@ -100,13 +125,27 @@
 
 			<!-- Section compte -->
 			<section class="mobile-panel__section">
-				<h2>COMPTE</h2>
+				<h2>UTILISATEUR</h2>
 
 				<ul>
 					{#each accountLinks as link (link.href)}
 						<li>
-							<a href={link.href} on:click={closeMenu}>
-								{link.label}
+							<a href={link.href} onclick={closeMenu}>
+								{link.name}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</section>
+
+			<section class="mobile-panel__section">
+				<h2>AUTRES</h2>
+
+				<ul>
+					{#each otherLinks as link (link.href)}
+						<li>
+							<a href={link.href} onclick={closeMenu}>
+								{link.name}
 							</a>
 						</li>
 					{/each}
@@ -119,6 +158,7 @@
 <style>
 	/* CSS pour le header */
 	.site-header {
+		position: relative;
 		padding: 2rem 2rem 1.5rem;
 		font-family: Helvetica, Arial, sans-serif;
 	}
@@ -158,7 +198,7 @@
 
 	.logo-image-mobile {
 		display: block;
-		height: 3rem;
+		height: 9rem;
 		width: auto;
 	}
 
@@ -221,17 +261,16 @@
 
 	@media (max-width: 767px) {
 		.site-header {
-			padding: 0;
+			padding: 0.3rem 0;
 		}
 
-		
 		.header-container {
-			width: 100%;
-			margin: 0;
-			padding: 1rem 1.2rem;
+			width: calc(100% - 32px);
+			margin: 0 auto;
+			padding: 0.1rem 0.8rem;
+			min-height: 0;
+			border-radius: 2rem;
 			justify-content: center;
-			border-radius: 0;
-			min-height: 5rem;
 		}
 
 		.desktop-logo,
@@ -241,28 +280,39 @@
 		}
 
 		.mobile-logo {
-			display: inline-flex;
+			display: flex;
+			align-items: center;
+		}
+
+		.logo-image-mobile {
+			height: 5rem;
+			width: auto;
+			display: block;
 		}
 
 		.burger-button {
 			position: absolute;
 			top: 50%;
-			right: 1.2rem;
+			right: 1rem;
 			display: flex;
 			flex-direction: column;
+			align-items: center;
 			justify-content: center;
-			gap: 0.34rem;
-			width: 2.8rem;
-			height: 2.8rem;
+			gap: 0.28rem;
+			width: 2.9rem;
+			height: 2.9rem;
 			padding: 0;
 			border: 0;
 			background: transparent;
 			transform: translateY(-50%);
 			cursor: pointer;
+			z-index: 110;
 		}
+
 		.burger-line {
 			display: block;
-			height: 0.2rem;
+			height: 0.18rem;
+			margin: 0 auto;
 			background: #fff;
 			border-radius: 999px;
 			transition:
@@ -272,15 +322,15 @@
 
 		.burger-line--top,
 		.burger-line--bottom {
-			width: 1.9rem;
+			width: 1.5rem;
 		}
 
 		.burger-line--middle {
-			width: 1.45rem;
+			width: 1.15rem;
 		}
 
 		.burger-button.is-open .burger-line--top {
-			transform: translateY(0.54rem) rotate(45deg);
+			transform: translateY(0.5rem) rotate(45deg);
 		}
 
 		.burger-button.is-open .burger-line--middle {
@@ -288,7 +338,7 @@
 		}
 
 		.burger-button.is-open .burger-line--bottom {
-			transform: translateY(-0.54rem) rotate(-45deg);
+			transform: translateY(-0.5rem) rotate(-45deg);
 		}
 
 		.menu-overlay {
@@ -296,48 +346,54 @@
 			inset: 0;
 			display: block;
 			border: 0;
-			background: rgba(120, 120, 120, 0.45);
+			background: rgba(0, 0, 0, 0.3);
+			z-index: 90;
+			backdrop-filter: blur(4px);
+			-webkit-backdrop-filter: blur(4px);
 		}
 
 		.mobile-panel {
 			position: absolute;
 			top: 100%;
-			left: 0;
-			right: 0;
+			left: 12px;
+			right: 12px;
 			display: block;
-			padding: 1.4rem 1.5rem 2.3rem;
+			padding: 1.8rem 1.5rem 3.2rem;
 			background: #000;
 			color: #fff;
-			border-bottom-left-radius: 2rem;
-			border-bottom-right-radius: 2rem;
+			border-radius: 2.2rem;
+			z-index: 100;
+			min-height: 85vh;
 		}
 
 		.mobile-panel__logo-box {
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			margin-bottom: 2rem;
-			padding: 1.25rem 1rem;
+			width: 100%;
+			margin-bottom: 2.2rem;
+			padding: 0.9rem 1rem;
 			border: 1.5px solid #ffb724;
-			border-radius: 2rem;
+			border-radius: 2.2rem;
+			box-sizing: border-box;
 		}
-
 		.mobile-panel__logo {
 			display: block;
-			height: 3.3rem;
+			height: 4.8rem;
 			width: auto;
+			margin: 0 auto;
 		}
 
 		.mobile-panel__section + .mobile-panel__section {
-			margin-top: 2.2rem;
+			margin-top: 3rem;
 		}
 
 		.mobile-panel__section h2 {
-			margin: 0 0 1.1rem;
-			padding-bottom: 0.75rem;
+			margin: 0 0 1.35rem;
+			padding-bottom: 0.9rem;
 			border-bottom: 3px solid #ffb724;
-			font-size: 1rem;
-			font-weight: 800;
+			font-size: 1.1rem;
+			font-weight: 900;
 		}
 
 		.mobile-panel__section ul {

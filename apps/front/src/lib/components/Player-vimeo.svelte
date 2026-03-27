@@ -29,12 +29,27 @@
     });
 </script>
 
-<div bind:this={container}></div>
+<div class="video" bind:this={container}></div>
 
-<!-- Intégrer le code suivant dans la page ou le lecteur sera affiché :  -->
+<!-- Intégrer le code suivant dans la pplage ou le lecteur sera affiché :  -->
 <!-- 
 <script>
     import VimeoPlayer from './VimeoPlayer.svelte';
 </script>
 
 <VimeoPlayer id={1176916731} /> -->
+
+
+<style>
+.video {
+		width: 100%;
+		height: 100%;
+}
+
+.video :global(iframe) {
+		width: 100%;
+		height: 100%;
+		display: block;
+		border: 0;
+}
+</style>

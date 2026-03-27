@@ -1,9 +1,47 @@
+<svelte:head>
+    <script src="https://player.vimeo.com/api/player.js"></script>
+</svelte:head>
+
 <script>
     import { onMount } from "svelte";
     import Filter from "$lib/components/Filter.svelte";
     import Card from "$lib/components/Card.svelte";
     
-    
+    //contient les cours récupérés via API
+    let lessons = $state([]);
+
+    //état de chargement
+    let isLoading = $state(true);
+    //erreur
+    let errorMessage = $state('');
+    	//Fetch
+	onMount(async () => {
+		try {
+			//initialisation
+			isLoading = true;
+			errorMessage = '';
+
+			//Appel API
+			const response = await fetch('http://localhost:3000/lessons');
+
+			//si pas Ok => erreur
+			if (!response.ok) {
+				throw new Error(`Erreur HTTP: ${response.status}`);
+			}
+			//transformation de la réponse en json
+			const data = await response.json();
+			//stockage données dans state
+            
+			lessons = data;
+		} catch (error) {
+			//affichage dans la console
+			console.error('Erreur lors du Fetch des lessons:', error);
+			//affichage message d'erreur à l'utilisateur
+			errorMessage = 'Impossible de charger les cours.';
+		} finally {
+			isLoading = false;
+		}
+	});
 
 </script>
 
@@ -22,7 +60,20 @@
 
 
         <section class="lessons">
-            <Card />
+			{#if isLoading}
+				<p class="status-message">Chargement des cours...</p>
+
+			{:else if errorMessage}
+				<p class="error-message">{errorMessage}</p>
+
+			{:else if lessons.length === 0}
+				<p class="status-message">Aucun cours disponible pour le moment.</p>
+
+			{:else}
+				{#each lessons as lesson (lesson.id)}
+					<Card lesson={lesson} />
+				{/each}
+			{/if}
         </section>
     </div>
 </div>

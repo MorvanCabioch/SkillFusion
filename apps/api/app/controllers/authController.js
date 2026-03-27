@@ -1,88 +1,126 @@
-/* Ce fichier contient la logique métier liée à l'authentification
-Ici, on utilise des réponses temporaires en attendant la vraie auth
-*/
+// Import du modèle User Sequelize
+import { User } from '../../models/user.model.js';
 
-// Fonction pour inscrire un user
+// Fonction pour inscrire un utilisateur
 export async function register(req, res) {
-    try {
-        //on récup les données du body
-        const { firstname, lastname, email, password } = req.body;
+	try {
+		// Récupération des données envoyées dans le body
+		const { username, mail, password, image, role } = req.body;
 
-        //verif basique
-        if (!firstname || !lastname || !email || !password)  {
-            return res.status(400).json({
-                error: 'Tous les champs firstname, lastname, email et password sont obligatoires'
-            });
-        }
-        // On simule la création d'un user
-        const newUser = {
-            id: 1,
-            firstname,
-            lastname,
-            email
-        };
-        // renvoie d'un réponse de succès
-        res.status(201).json({
-            message: 'Utilisateur inscrit avec succès',
-            data: newUser
-        });
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({
-            error: "Erreur serveur lors de l'inscritpion"
-        });
-    }
+		// Vérification des champs obligatoires
+		if (!username || !mail || !password) {
+			return res.status(400).json({
+				error: 'username, mail et password sont obligatoires'
+			});
+		}
+
+		// Vérification si un utilisateur existe déjà avec cet email
+		const existingUser = await User.findOne({
+			where: { mail }
+		});
+
+		if (existingUser) {
+			return res.status(409).json({
+				error: 'Utilisateur déjà existant'
+			});
+		}
+
+		// Création du nouvel utilisateur en base de données
+		const newUser = await User.create({
+			username,
+			mail,
+			password,
+			image: image || "#", // valeur par défaut si non fournie
+			role: role || "user" // rôle par défaut
+		});
+
+		// Réponse de succès
+		res.status(201).json({
+			message: 'Utilisateur inscrit avec succès',
+			data: newUser
+		});
+
+	} catch (error) {
+		// Gestion des erreurs serveur
+		console.error(error);
+		res.status(500).json({
+			error: "Erreur serveur lors de l'inscription"
+		});
+	}
 }
 
 // Fonction pour connecter un utilisateur
 export async function login(req, res) {
-    try {
-        // on récup les données du body
-        const { email, password } = req.body;
+	try {
+		// Récupération des données envoyées
+		const { mail, password } = req.body;
 
-        // verif simple
-        if (!email || !password) {
-            return res.status(400).json({
-                error: 'Les champs email et password sont obligatoires'
-            });
-        }
+		// Vérification des champs obligatoires
+		if (!mail || !password) {
+			return res.status(400).json({
+				error: 'mail et password sont obligatoires'
+			});
+		}
 
-        // Simulation de connexion réussie
-        res.status(200).json({
-            message: 'Connexion réussie',
-            data: {
-                id: 1,
-                email,
-                role: 'student',
-                token: 'fake-jwt-token'
-            }
-        });
+		// Recherche de l'utilisateur en base
+		const user = await User.findOne({
+			where: { mail }
+		});
 
-    } catch (error) {
-        console.error(error);
+		// Si l'utilisateur n'existe pas
+		if (!user) {
+			return res.status(404).json({
+				error: 'Utilisateur introuvable'
+			});
+		}
 
-        res.status(500).json({
-            error: 'Erreur serveur lors de la connexion'
-        });
-    }
+		// Vérification simple du mot de passe 
+		if (user.password !== password) {
+			return res.status(401).json({
+				error: 'Mot de passe incorrect'
+			});
+		}
+
+		// Réponse de succès
+		res.status(200).json({
+			message: 'Connexion réussie',
+			data: user
+		});
+
+	} catch (error) {
+		// Gestion des erreurs serveur
+		console.error(error);
+		res.status(500).json({
+			error: 'Erreur serveur lors de la connexion'
+		});
+	}
 }
 
-// Fonction pour récupérer les infos de l'utilisateur connecté
+// Fonction pour récupérer les informations d'un utilisateur
+// Version provisoire en attendant une vraie authentification (JWT / middleware)
 export async function getMe(req, res) {
-    try {
-        // Réponse temporaire
-        res.status(200).json({
-            id: 1,
-            firstname: 'Arthur',
-            lastname: 'Duke',
-            email: 'arthur.duke@test.com',
-            role: 'student'
-        });
-    } catch (error) {
-        console.error(error);
+	try {
+		// Récupération de l'id depuis les paramètres
+		const id = Number(req.params.id);
 
-        res.status(500).json({
-            error: 'Erreur serveur lors de la récupération du profil'
-        });
-    }
+		// Recherche de l'utilisateur en base
+		const user = await User.findByPk(id);
+
+		// Si l'utilisateur n'existe pas
+		if (!user) {
+			return res.status(404).json({
+				error: 'Utilisateur introuvable'
+			});
+		}
+
+		// Retour des données utilisateur
+		res.status(200).json(user);
+
+	} catch (error) {
+		// Gestion des erreurs serveur
+		console.error(error);
+		res.status(500).json({
+			error: 'Erreur serveur lors de la récupération du profil'
+		});
+	}
 }
