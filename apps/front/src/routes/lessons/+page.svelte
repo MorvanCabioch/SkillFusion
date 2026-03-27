@@ -2,6 +2,7 @@
     <script src="https://player.vimeo.com/api/player.js"></script>
 </svelte:head>
 
+>>>>>>> main
 <script>
     import { onMount } from "svelte";
     import Filter from "$lib/components/Filter.svelte";
@@ -47,6 +48,28 @@
 </script>
 
 <!-- html -->
+<<<<<<< HEAD
+<!-- Header -->
+
+<h2>Explorez nos Cours</h2>
+<p>Des formations DIY pour tous niveaux et accessible à tout moment.</p>
+
+<section>
+    <Filter />
+</section>
+
+
+<section>
+    <Card />
+</section>
+
+
+<!-- Footer -->
+
+<style>
+
+
+=======
 
 
 <div class="lesson-page">
@@ -124,6 +147,7 @@
             position: fixed;
             top: 10rem;
         }
+>>>>>>> main
 
         .vimeo-player{
             height: auto;
