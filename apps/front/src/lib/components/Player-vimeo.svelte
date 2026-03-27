@@ -12,7 +12,7 @@
     //Option du lecteur, la liste complète peut être trouvé ici https://developer.vimeo.com/player/sdk/embed
     onMount(() => {
         const vimeoOptions = { 
-            id,    
+            id,
             background: false,
             muted: false,
             autoplay: false,

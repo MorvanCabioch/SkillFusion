@@ -1,37 +1,49 @@
 <script>
 	import { onMount } from 'svelte';
-	import VimeoPlayer from '../../lib/components/Player-vimeo.svelte';
-	let creatorName = $state('Fabrice');
+	import VimeoPlayer from '$lib/components/Player-vimeo.svelte';
+    import {error} from '@sveltejs/kit'
+	import { page } from '$app/stores';
+    let creatorName = $state('Fabrice');
 	let creatorAvatar = $state('fabrice.jpg');
-	let videoTitle = $state('REALISER UN BUREAU EN BOIS');
-	let videoThumbnail = $state('builddesk.jpg');
-	let videoDescription = $state(`
-Dans cette vidéo, nous allons fabriquer un bureau en bois simple, solide et esthétique, idéal pour un espace de travail à la maison.
+    let videoId = $state('');
 
-Nous commencerons par la présentation du matériel nécessaire : planches de bois, vis à bois, équerres, colle à bois, perceuse-visseuse, scie, ponceuse, papier abrasif, mètre et serre-joints.
-
-La première étape consiste à prendre les mesures exactes du bureau en fonction de l’espace disponible. Une fois les dimensions validées, nous passons à la découpe des différentes pièces.
-
-Après la découpe, toutes les surfaces sont soigneusement poncées afin d’éliminer les échardes et d’obtenir un toucher lisse.
-
-L’assemblage du bureau se fait progressivement. Nous fixons d’abord les éléments de structure pour créer une base stable, puis nous renforçons l’ensemble avec des traverses ou des équerres si nécessaire.
-
-Matériaux et outils utilisés :
-- Plateau en bois
-- Tasseaux ou pieds en bois
-- Vis à bois
-- Colle à bois
-- Perceuse-visseuse
-- Scie
-- Ponceuse
-- Papier abrasif
-- Mètre
-- Niveau`);
 	let checkLogo = $state('checked.png');
 	let showMore = $state(false);
 	let shortDescriptionSize = $state(250);
 	let displayedDescription = $derived((showMore === false) ? videoDescription.slice(0, shortDescriptionSize) : videoDescription);
 	let showMoreButton = $derived((showMore === false) ? "Afficher plus..." : "Afficher moins...");
+
+// Initialisation des variables
+let lesson = $state([]);
+let isLoading = $state(true);
+let errorMessage = $state('');
+
+// Récupération des infos du cours
+onMount(
+    async function getLessonInfo(){
+        const id = $page.params.id;
+
+    // Appel API pour récupérer les infos d'un cours
+        try{
+            const response = await fetch(`http://localhost:3000/lessons/${id}`)
+        if(!response.ok){
+            throw new Error(`Erreur HTTP: ${response.status} `);
+        }
+        const data = await response.json();
+
+        lesson=data;
+
+    }
+    catch (error){
+        console.log(error);
+        errorMessage = 'Impossible de charger le cours';
+    }
+    finally{
+        isLoading = false;
+        // return url
+    };
+});
+
 </script>
 
 <!-- Titre et info de vidéos -->
@@ -46,18 +58,19 @@ Matériaux et outils utilisés :
 				</div>
 			</div>
 			<div class="video-title">
-				<h1>{videoTitle}</h1>
+				<h1>{lesson?.title}</h1>
 			</div>
 		</section>
 		<!-- Vidéo player-->
+        {console.log(lesson.video_link)}
 		<section class="video-player">
-			<VimeoPlayer id={1177327221} />
+			<VimeoPlayer id={lesson.video_link}/>
 			<!-- 	<img class="thumbnail" src={videoThumbnail} alt="Miniature vidéo" /> -->
 		</section>
 	</article>
 	<section class="description">
 		<span>Description:</span>
-		<p>{displayedDescription}</p>
+		<p>{lesson?.description}</p>
 		<span class="show-more" on:click={() => showMore = !showMore}>
 			{showMoreButton}
 		</span>
