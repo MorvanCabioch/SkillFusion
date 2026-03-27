@@ -1,5 +1,29 @@
 <script>
+// const createList = async (list) => api("/lists", "POST", list);
 
+// const addList = async (e) => {
+//     e.preventDefault();
+//     const formData = new FormData(e.target);
+//     const text = formData.get("text");
+
+//     try {
+//       const list = await createList({
+//         title: text,
+//         position: lists.length + 1,
+//       });
+
+//       lists.push({ ...list, cards: [] });
+
+//       e.target.reset();
+
+//       const modal = document.getElementById(`add-list`);
+//       modal.close(); // Close the modal after adding the list
+//     } catch (e) {
+//       form.error = "Une erreur s'est produite lors de la création de la liste.";
+//     }
+//   };
+
+//  <form onsubmit={addList}>
 </script>
 
 <!-- html -->
@@ -28,7 +52,7 @@
 
         <!-- formulaire de création d'un cours -->
 
-        <section class="form">
+        <form method="POST" class="form">
             <div class="part-one">
                 <!-- Titre -->
                 <div>   
@@ -67,7 +91,7 @@
             <div class="button-zone">
                 <button>Ajouter</button>
             </div>
-        </section>
+        </form>
     </div>
 </main>
 
@@ -167,6 +191,4 @@
             }
         }
     }
-
-
 </style>
