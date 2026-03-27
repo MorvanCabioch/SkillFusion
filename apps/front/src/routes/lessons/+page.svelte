@@ -115,10 +115,12 @@
 		padding: 1.5rem 2rem 3rem;
 		font-family: Helvetica, Arial, sans-serif;
 		background-color: #fbf8fa;
+		box-sizing: border-box;
+		overflow-x: hidden;
 	}
 
 	/* =========================
-	   HERO
+	HERO
 	========================= */
 
 	.hero {
@@ -152,16 +154,16 @@
 	/* =========================
 	FILTRE MOBILE
 	========================= */
-
 	.mobile-filters {
 		display: none;
-		align-items: center;
-		gap: 0.75rem;
-		flex-wrap: wrap;
+		width: 100%;
+		min-width: 0;
 		margin-bottom: 1.5rem;
+		box-sizing: border-box;
 	}
 
 	.pill {
+		flex: 0 0 auto;
 		padding: 0.75rem 1.2rem;
 		border: none;
 		border-radius: 0.45rem;
@@ -170,6 +172,8 @@
 		font-size: 0.95rem;
 		font-weight: 500;
 		cursor: pointer;
+		white-space: nowrap;
+		box-sizing: border-box;
 	}
 
 	.pill.active {
@@ -177,8 +181,11 @@
 		font-weight: 700;
 	}
 
-	.sort-select {
-		margin-left: auto;
+		.sort-select {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
 		padding: 0.75rem 1rem;
 		border: none;
 		border-radius: 0.45rem;
@@ -186,6 +193,9 @@
 		color: #000000;
 		font-size: 0.95rem;
 		font-weight: 500;
+		box-sizing: border-box;
+		appearance: none;
+		-webkit-appearance: none;
 	}
 
 	/* =========================
@@ -197,10 +207,12 @@
 		grid-template-columns: 240px 1fr;
 		gap: 1.5rem;
 		align-items: start;
+		min-width: 0;
 	}
 
 	.sidebar {
 		width: 100%;
+		min-width: 0;
 	}
 
 	/* =========================
@@ -212,6 +224,7 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1rem;
 		align-items: start;
+		min-width: 0;
 	}
 
 	/* =========================
@@ -234,19 +247,32 @@
 	}
 
 	/* =========================
-	   RESPONSIVE
+	RESPONSIVE
 	========================= */
+
 	.mobile-categories {
 		display: flex;
 		gap: 0.5rem;
+		width: 100%;
+		min-width: 0;
 		overflow-x: auto;
+		overflow-y: hidden;
 		padding-bottom: 0.5rem;
+		box-sizing: border-box;
+		-webkit-overflow-scrolling: touch;
 	}
-
 	.mobile-sort {
 		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
 	}
-
+	
+	.lesson-page *,
+	.lesson-page *::before,
+	.lesson-page *::after {
+		box-sizing: border-box;
+	}
+	
 	@media (max-width: 1100px) {
 		.hero h1 {
 			font-size: 3.2rem;
@@ -257,7 +283,46 @@
 		}
 	}
 
-		@media (max-width: 800px) {
+	
+	@media (max-width: 900px) {
+		
+		.lesson-page {
+			padding: 1rem;
+			overflow-x: hidden;
+		}
+
+		.sidebar {
+			display: none;
+		}
+
+		.mobile-filters {
+			display: flex;
+			flex-direction: column;
+			gap: 0.75rem;
+			width: 100%;
+			min-width: 0;
+		}
+
+		.content-layout {
+			grid-template-columns: 1fr;
+			min-width: 0;
+		}
+
+		.lessons {
+			grid-template-columns: 1fr;
+			min-width: 0;
+		}
+
+		.sort-select {
+			width: 100%;
+			max-width: 100%;
+			min-width: 0;
+			margin-left: 0;
+		}
+	}
+
+
+	@media (max-width: 800px) {
 		.hero {
 			margin-bottom: 2rem;
 		}
@@ -274,67 +339,8 @@
 		}
 	}
 
-	@media (max-width: 900px) {
-		.hero {
-			margin-bottom: 1.5rem;
-			padding: 0 1rem;
-			text-align: center;
-		}
 
-		.hero h1 {
-			margin-bottom: 0.85rem;
-			padding-top: 0.6rem;
-			font-size: 1.9rem;
-			line-height: 1.05;
-			letter-spacing: -1px;
-		}
-
-		.hero span {
-			font-weight: 900;
-		}
-
-		.hero p {
-			max-width: 50ch;
-			margin: 0 auto;
-			font-size: 0.9rem;
-			line-height: 1.35;
-		}
-		.lesson-page {
-			padding: 1rem;
-		}
-
-		.sidebar {
-			display: none;
-		}
-
-		.mobile-filters {
-			display: flex;
-			flex-direction: column;
-			gap: 0.75rem;
-		}
-
-		.pill {
-			white-space: nowrap;
-		}
-
-		.content-layout {
-			grid-template-columns: 1fr;
-		}
-
-		.sort-select {
-			width: 100%;
-		}
-
-		.lessons {
-			grid-template-columns: 1fr;
-		}
-
-		.sort-select {
-			margin-left: 0;
-		}
-	}
-
-		@media (max-width: 600px) {
+	@media (max-width: 600px) {
 		.hero {
 			margin-bottom: 1.5rem;
 			padding: 0 1rem;
