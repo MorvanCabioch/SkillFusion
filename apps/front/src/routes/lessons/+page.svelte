@@ -49,32 +49,33 @@
 
 <div class="lesson-page">
 	<!-- =========================
-	     HEADER
+	     HERO
 	========================= -->
-	<header class="page-header">
-		<h1 class="page-title">
-			Explorez nos <strong>cours</strong>
-		</h1>
 
-		<p class="page-description">
-			Des formations DIY pour tous niveaux et accessible à tout moment.
-		</p>
-	</header>
+	<section class="hero">
+		<h1>EXPLOREZ NOS <span>COURS</span></h1>
+		<p>Des formations DIY en ligne pour apprendre, pratiquer et progresser à votre rythme.</p>
+	</section>
 
 	<!-- =========================
-	     FILTRES RAPIDES EN HAUT
+	FILTRES MOBILE
 	========================= -->
-	<section class="top-pills">
-		<button class="pill active" type="button">Tous</button>
-		<button class="pill" type="button">Bricolage</button>
-		<button class="pill" type="button">Électricité</button>
-		<button class="pill" type="button">Plomberie</button>
-		<button class="pill" type="button">Jardinage</button>
+	<section class="mobile-filters">
+		<!-- ligne catégories -->
+		<div class="mobile-categories">
+			<button class="pill active" type="button">Tous</button>
+			<button class="pill" type="button">Bricolage</button>
+			<button class="pill" type="button">Électricité</button>
+			<button class="pill" type="button">Plomberie</button>
+			<button class="pill" type="button">Jardinage</button>
+		</div>
 
-		<!-- Le select est poussé à droite -->
-		<select class="sort-select">
-			<option>Trier par : Popularité</option>
-		</select>
+		<!-- ligne tri -->
+		<div class="mobile-sort">
+			<select class="sort-select">
+				<option>Trier par : Popularité</option>
+			</select>
+		</div>
 	</section>
 
 	<!-- =========================
@@ -84,19 +85,16 @@
 	========================= -->
 	<div class="content-layout">
 		<aside class="sidebar">
+			<!-- Filtres desktop uniquement -->
 			<Filter />
 		</aside>
-
 		<section class="lessons">
 			{#if isLoading}
 				<p class="status-message">Chargement des cours...</p>
-
 			{:else if errorMessage}
 				<p class="error-message">{errorMessage}</p>
-
 			{:else if lessons.length === 0}
 				<p class="status-message">Aucun cours disponible.</p>
-
 			{:else}
 				{#each lessons as lesson (lesson.id)}
 					<Card {lesson} />
@@ -120,43 +118,43 @@
 	}
 
 	/* =========================
-	   HEADER
+	   HERO
 	========================= */
 
-	.page-header {
-		margin-bottom: 1.5rem;
+	.hero {
+		margin-bottom: 2.5rem;
 		text-align: center;
 	}
 
-	.page-title {
-		margin: 0;
+	.hero h1 {
+		margin: 0 0 1rem;
 		color: #000000;
-		font-size: 3.4rem;
-		font-weight: 800;
+		font-size: 4rem;
+		font-weight: 700;
 		line-height: 1.05;
 		text-transform: uppercase;
 	}
 
-	.page-title strong {
-		padding: 0.05rem 0.3rem;
+	.hero span {
+		display: inline-block;
+		padding: 0.1rem 0.35rem;
+		border-radius: 0.4rem;
 		background-color: #ffb724;
 	}
 
-	.page-description {
-		max-width: 34ch;
-		margin: 0.5rem auto 0;
+	.hero p {
+		margin: 0;
 		color: #000000;
-		font-size: 1.1rem;
-		line-height: 1.3;
-		text-align: center;
+		font-size: 1.3rem;
+		font-weight: 400;
 	}
 
 	/* =========================
-	   FILTRES RAPIDES
+	FILTRE MOBILE
 	========================= */
 
-	.top-pills {
-		display: flex;
+	.mobile-filters {
+		display: none;
 		align-items: center;
 		gap: 0.75rem;
 		flex-wrap: wrap;
@@ -238,14 +236,93 @@
 	/* =========================
 	   RESPONSIVE
 	========================= */
+	.mobile-categories {
+		display: flex;
+		gap: 0.5rem;
+		overflow-x: auto;
+		padding-bottom: 0.5rem;
+	}
+
+	.mobile-sort {
+		width: 100%;
+	}
+
+	@media (max-width: 1100px) {
+		.hero h1 {
+			font-size: 3.2rem;
+		}
+
+		.hero p {
+			font-size: 1.15rem;
+		}
+	}
+
+		@media (max-width: 800px) {
+		.hero {
+			margin-bottom: 2rem;
+		}
+
+		.hero h1 {
+			font-size: 2.6rem;
+			line-height: 1.08;
+		}
+
+		.hero p {
+			max-width: 32ch;
+			margin: 0 auto;
+			font-size: 1rem;
+		}
+	}
 
 	@media (max-width: 900px) {
+		.hero {
+			margin-bottom: 1.5rem;
+			padding: 0 1rem;
+			text-align: center;
+		}
+
+		.hero h1 {
+			margin-bottom: 0.85rem;
+			padding-top: 0.6rem;
+			font-size: 1.9rem;
+			line-height: 1.05;
+			letter-spacing: -1px;
+		}
+
+		.hero span {
+			font-weight: 900;
+		}
+
+		.hero p {
+			max-width: 50ch;
+			margin: 0 auto;
+			font-size: 0.9rem;
+			line-height: 1.35;
+		}
 		.lesson-page {
 			padding: 1rem;
 		}
 
+		.sidebar {
+			display: none;
+		}
+
+		.mobile-filters {
+			display: flex;
+			flex-direction: column;
+			gap: 0.75rem;
+		}
+
+		.pill {
+			white-space: nowrap;
+		}
+
 		.content-layout {
 			grid-template-columns: 1fr;
+		}
+
+		.sort-select {
+			width: 100%;
 		}
 
 		.lessons {
@@ -254,6 +331,33 @@
 
 		.sort-select {
 			margin-left: 0;
+		}
+	}
+
+		@media (max-width: 600px) {
+		.hero {
+			margin-bottom: 1.5rem;
+			padding: 0 1rem;
+			text-align: center;
+		}
+
+		.hero h1 {
+			margin-bottom: 0.85rem;
+			padding-top: 0.6rem;
+			font-size: 1.9rem;
+			line-height: 1.05;
+			letter-spacing: -1px;
+		}
+
+		.hero span {
+			font-weight: 900;
+		}
+
+		.hero p {
+			max-width: 50ch;
+			margin: 0 auto;
+			font-size: 0.9rem;
+			line-height: 1.35;
 		}
 	}
 </style>

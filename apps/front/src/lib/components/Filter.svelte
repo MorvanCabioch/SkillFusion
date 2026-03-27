@@ -13,11 +13,7 @@
 			{ name: 'Peinture' },
 			{ name: 'Décoration' }
 		],
-		levels = [
-			{ name: 'Débutant' },
-			{ name: 'Intermédiaire' },
-			{ name: 'Avancé' }
-		]
+		levels = [{ name: 'Débutant' }, { name: 'Intermédiaire' }, { name: 'Avancé' }]
 	} = $props();
 </script>
 
@@ -27,8 +23,7 @@
 	========================= -->
 	<div class="filter-group">
 		<div class="filter-group-title">
-			<span>Bricolage</span>
-			<span>▾</span>
+			<span>Catégories</span>
 		</div>
 
 		<ul class="filter-list">
@@ -37,7 +32,7 @@
 				on affiche donc category.name
 			-->
 			{#each categories as category (category.name)}
-				<li>{category.name}</li>
+				<li class="filter-item">{category.name}</li>
 			{/each}
 		</ul>
 	</div>
@@ -58,7 +53,7 @@
 				on affiche donc level.name
 			-->
 			{#each levels as level, index (level.name)}
-				<li class:active={index === 0}>
+				<li class="filter-item" class:active={index === 0}>
 					{level.name}
 				</li>
 			{/each}
@@ -67,13 +62,13 @@
 </section>
 
 <style>
-	@import "../../styles/variables.css";
+	@import '../../styles/variables.css';
 
 	/* Bloc principal du filtre à gauche */
 	.filter-box {
 		padding: 1rem;
-		border-radius: 0.4rem;
-		background-color: #dcdcdc;
+		border-radius: 0.6rem;
+		background-color: #ececec;
 	}
 
 	/* Titre de chaque groupe */
@@ -82,13 +77,18 @@
 		align-items: center;
 		justify-content: space-between;
 		margin-bottom: 0.75rem;
-		padding: 0.45rem 0.75rem;
-		border-radius: 0.35rem;
+		padding: 0.55rem 0.75rem;
+		border-radius: 0.4rem;
 		background-color: #ffb724;
-		font-size: 1.1rem;
+		font-size: 1.05rem;
 		font-weight: 700;
 	}
 
+	.filter-group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
 	/* Reset de liste */
 	.filter-list {
 		margin: 0;
@@ -97,18 +97,21 @@
 	}
 
 	/* Chaque item du filtre */
-	.filter-list li {
+	.filter-item {
+		padding: 0.45rem 0.6rem;
 		margin-bottom: 0.35rem;
+		border-radius: 0.35rem;
 		font-size: 1rem;
 		cursor: pointer;
+		transition: background-color 0.2s ease;
+	}
+	.filter-item:hover {
+		background-color: #dcdcdc;
 	}
 
 	/* Niveau actif visuellement */
-	.filter-list li.active {
-		display: inline-block;
-		padding: 0.1rem 0.4rem;
-		border-radius: 0.25rem;
-		background-color: #ffb724;
+	.filter-item.active {
+		background-color: #cfcfcf;
 		font-weight: 700;
 	}
 
@@ -116,6 +119,6 @@
 	.divider {
 		height: 1px;
 		margin: 1rem 0;
-		background-color: #8f8f8f;
+		background-color: #b5b5b5;
 	}
 </style>
