@@ -28,6 +28,10 @@ Matériaux et outils utilisés :
 - Mètre
 - Niveau`);
 	let checkLogo = $state('checked.png');
+	let showMore = $state(false);
+	let shortDescriptionSize = $state(250);
+	let displayedDescription = $derived((showMore === false) ? videoDescription.slice(0, shortDescriptionSize) : videoDescription);
+	let showMoreButton = $derived((showMore === false) ? "Afficher plus..." : "Afficher moins...");
 </script>
 
 <!-- Titre et info de vidéos -->
@@ -48,12 +52,15 @@ Matériaux et outils utilisés :
 		<!-- Vidéo player-->
 		<section class="video-player">
 			<VimeoPlayer id={1177327221} />
-		<!-- 	<img class="thumbnail" src={videoThumbnail} alt="Miniature vidéo" /> -->
+			<!-- 	<img class="thumbnail" src={videoThumbnail} alt="Miniature vidéo" /> -->
 		</section>
 	</article>
 	<section class="description">
 		<span>Description:</span>
-		<p>{videoDescription}</p>
+		<p>{displayedDescription}</p>
+		<span class="show-more" on:click={() => showMore = !showMore}>
+			{showMoreButton}
+		</span>
 	</section>
 </div>
 
@@ -78,7 +85,6 @@ Matériaux et outils utilisés :
 		justify-content: space-between;
 		padding-bottom: 1%;
 		max-width: 100%;
-		
 	}
 	.user-info {
 		display: flex;
@@ -103,11 +109,11 @@ Matériaux et outils utilisés :
 		font-weight: 300;
 	}
 	.video-player {
-	width: 100%;
-	aspect-ratio: 16 / 9;
-	border-radius: 10px;
-	overflow: hidden;
-}
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		border-radius: 10px;
+		overflow: hidden;
+	}
 
 	.thumbnail {
 		width: 100%;
@@ -120,11 +126,40 @@ Matériaux et outils utilisés :
 		background-color: rgba(237, 237, 237, 1);
 		padding: 1rem;
 		border-radius: 12px;
+		width: 100%;
 	}
 	.description span {
 		font-weight: bold;
 	}
 	.description p {
-	white-space: pre-line;
+		white-space: pre-line;
+	}
+	.show-more {
+	cursor: pointer;
+}
+
+/* Responsive */
+/* mobile */
+@media (max-width: 767px) {
+	.video-section{
+		width: 95%;
+	}
+	.lesson-page{
+
+	}
+	.video-infos{
+
+	}
+}
+
+/* tablette */
+@media (min-width: 768px) and (max-width: 1023px) {
+	.video-section{
+		width: 90%;
+	}
+}
+
+/* desktop et + */
+@media (min-width: 1024px) {
 }
 </style>
