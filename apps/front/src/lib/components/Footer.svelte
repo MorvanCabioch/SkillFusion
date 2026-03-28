@@ -87,11 +87,8 @@
 		height: auto;
 	}
 
-	.footer-logo span {
-		color: #000000;
-		font-size: 1.75rem;
-		font-weight: 700;
-	}
+	
+	
 
 	.footer-column h3 {
 		margin: 0 0 1.5rem;
@@ -117,8 +114,70 @@
 		text-decoration: none;
 	}
 
-	.footer-column a:hover,
-	.footer-logo:hover span {
+	.footer-column a:hover {
 		color: #ffb724;
 	}
+
+/* =========================
+TABLETTE
+========================= */
+
+@media (max-width: 900px) {
+	.site-footer {
+		padding: 3rem 1.5rem 2.5rem;
+	}
+
+	.footer-container {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 2.5rem 2rem;
+	}
+
+	.footer-logo img {
+		width: 170px;
+	}
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 600px) {
+	.site-footer {
+		padding: 2rem 1rem 1.5rem;
+	}
+
+	.footer-container {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.5rem 1rem;
+		padding-top: 1.5rem;
+		text-align: center;
+	}
+
+	.footer-brand {
+		justify-content: center;
+	}
+
+	.footer-logo {
+		align-items: center;
+	}
+
+	.footer-logo img {
+		width: 150px;
+	}
+
+	.footer-column h3 {
+		margin-bottom: 0.6rem;
+		font-size: 1rem;
+		font-weight: 700;
+	}
+
+	.footer-column li + li {
+		margin-top: 0.4rem;
+	}
+
+	.footer-column a {
+		font-size: 0.85rem;
+		line-height: 1.3;
+	}
+}
 </style>

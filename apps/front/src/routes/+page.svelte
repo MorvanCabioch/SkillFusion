@@ -75,7 +75,6 @@
 		</a>
 	</section>
 
-
 	<!-- Liste des catégories -->
 	<section class="categories">
 		<!-- cas 1 : chargement -->
@@ -105,7 +104,10 @@
 </section>
 
 <style>
-	/* CSS pour la mise en page et le style de la page d'accueil */
+/* =========================
+	PAGE
+========================= */
+
 	.home-page {
 		max-width: 1200px;
 		margin: 0 auto;
@@ -113,6 +115,10 @@
 		font-family: Helvetica, Arial, sans-serif;
 		background-color: #fbf8fa;
 	}
+
+/* =========================
+	HERO
+========================= */
 
 	.hero {
 		margin-bottom: 2.5rem;
@@ -141,7 +147,11 @@
 		font-size: 1.3rem;
 		font-weight: 400;
 	}
-	/*grille en Bento*/
+
+/* =========================
+	BENTO GRID
+========================= */
+
 	.bento-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
@@ -150,16 +160,15 @@
 		margin-bottom: 1.25rem;
 	}
 
-	/* Style pour les cartes de la grille */
 	.card {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border-radius: 1.75rem;
-		text-decoration: none;
 		padding: 1.5rem;
 		box-sizing: border-box;
 		overflow: hidden;
+		border-radius: 1.75rem;
+		text-decoration: none;
 	}
 
 	.card p,
@@ -167,20 +176,23 @@
 		margin: 0;
 	}
 
+/* =========================
+	CARTES
+========================= */
+
 	.logo {
-		background-color: #efefef;
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		background-color: #efefef;
 	}
 
 	.logo img {
+		display: block;
 		width: 300px;
 		height: auto;
-		display: block;
 	}
 
-	/*blocs larges*/
 	.course {
 		grid-column: span 2;
 		background-color: #000000;
@@ -192,15 +204,6 @@
 	.bricolage {
 		background-color: #000000;
 		color: #fbf8fa;
-	}
-
-	.bricolage h2,
-	.debutant h2,
-	.explore h2,
-	.forum h2 {
-		font-size: 2rem;
-		font-weight: 700;
-		text-align: center;
 	}
 
 	.image {
@@ -226,6 +229,19 @@
 		color: #000000;
 	}
 
+	.bricolage h2,
+	.debutant h2,
+	.explore h2,
+	.forum h2 {
+		font-size: 2rem;
+		font-weight: 700;
+		text-align: center;
+	}
+
+/* =========================
+	CATEGORIES
+========================= */
+
 	.categories ul {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
@@ -250,6 +266,10 @@
 		text-align: center;
 	}
 
+/* =========================
+	HOVER
+========================= */
+
 	.course:hover,
 	.explore:hover,
 	.forum:hover,
@@ -258,9 +278,39 @@
 		transition: transform 0.2s ease;
 	}
 
+/* =========================
+	TABLETTE / PETIT LAPTOP
+========================= */
+
 	@media (max-width: 1100px) {
+		.home-page {
+			padding: 1rem 1.5rem 3rem;
+		}
+
 		.hero h1 {
 			font-size: 3.2rem;
+		}
+
+		.hero p {
+			font-size: 1.15rem;
+		}
+
+		.bento-grid {
+			grid-template-columns: repeat(2, 1fr);
+			grid-auto-rows: 165px;
+		}
+
+		.course,
+		.explore {
+			grid-column: span 2;
+		}
+
+		.logo img {
+			width: 240px;
+		}
+
+		.course {
+			font-size: 2rem;
 		}
 
 		.bricolage h2,
@@ -270,8 +320,226 @@
 			font-size: 1.6rem;
 		}
 
+		.categories ul {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+/* =========================
+	TABLETTE
+========================= */
+
+	@media (max-width: 800px) {
+		.home-page {
+			padding: 1rem 1rem 2.5rem;
+		}
+
+		.hero {
+			margin-bottom: 2rem;
+		}
+
+		.hero h1 {
+			font-size: 2.6rem;
+			line-height: 1.08;
+		}
+
+		.hero p {
+			max-width: 32ch;
+			margin: 0 auto;
+			font-size: 1rem;
+		}
+
+		.bento-grid {
+			grid-template-columns: repeat(2, 1fr);
+			grid-auto-rows: auto;
+			gap: 1rem;
+		}
+
+		.card {
+			min-height: 140px;
+			padding: 1.2rem;
+			border-radius: 1.35rem;
+		}
+
+		.logo img {
+			width: 180px;
+		}
+
 		.course {
-			font-size: 2rem;
+			min-height: 100px;
+			font-size: 1.8rem;
+		}
+
+		.bricolage h2,
+		.debutant h2,
+		.explore h2,
+		.forum h2 {
+			font-size: 1.35rem;
+		}
+
+		.categories ul {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+/* =========================
+	MOBILE
+========================= */
+
+	@media (max-width: 600px) {
+		.home-page {
+			max-width: 100%;
+			padding: 0 0 2rem;
+		}
+
+		.hero {
+			margin-bottom: 1.5rem;
+			padding: 0 1rem;
+			text-align: center;
+		}
+
+		.hero h1 {
+			margin-bottom: 0.85rem;
+			padding-top: 0.6rem;
+			font-size: 1.9rem;
+			line-height: 1.05;
+			letter-spacing: -1px;
+		}
+
+		.hero span {
+			font-weight: 900;
+		}
+
+		.hero p {
+			max-width: 50ch;
+			margin: 0 auto;
+			font-size: 0.9rem;
+			line-height: 1.35;
+		}
+
+		.bento-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			grid-template-areas:
+				'course course'
+				'logo image'
+				'bricolage debutant'
+				'explore explore';
+			gap: 1rem;
+			margin-bottom: 1.5rem;
+			padding: 0 1rem;
+		}
+
+		.card {
+			min-height: unset;
+			padding: 1rem;
+			border-radius: 1.4rem;
+		}
+
+		.course {
+			grid-area: course;
+			min-height: 84px;
+			border-radius: 1.25rem;
+			background-color: #ffb724;
+			color: #000000;
+			text-align: center;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+		}
+
+		.course p {
+			margin: 0;
+			font-size: 1.4rem;
+			font-weight: 800;
+		}
+
+		.logo {
+			grid-area: logo;
+			min-height: 145px;
+			background: #ededed;
+		}
+
+		.logo img {
+			width: 110px;
+		}
+
+		.image {
+			grid-area: image;
+			min-height: 145px;
+			padding: 0;
+		}
+
+		.image img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			border-radius: 1.4rem;
+		}
+
+		.bricolage,
+		.debutant {
+			min-height: 110px;
+			text-align: center;
+		}
+
+		.bricolage {
+			grid-area: bricolage;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+		}
+
+		.debutant {
+			grid-area: debutant;
+		}
+
+		.bricolage h2,
+		.debutant h2 {
+			margin: 0;
+			font-size: 1.15rem;
+			font-weight: 800;
+		}
+
+		.explore {
+			grid-area: explore;
+			min-height: 48px;
+			padding: 0.75rem 1rem;
+			border-radius: 999px;
+			background-color: #e5e5e5;
+			text-align: center;
+		}
+
+		.explore h2 {
+			margin: 0;
+			font-size: 1.05rem;
+			font-weight: 900;
+			letter-spacing: 0.5px;
+			text-transform: uppercase;
+		}
+
+		.forum {
+			display: none;
+		}
+
+		.categories {
+			margin-top: 0.5rem;
+			padding: 0 1rem;
+		}
+
+		.categories ul {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+
+		.categories li {
+			list-style: none;
+		}
+
+		.categories a {
+			min-height: 72px;
+			padding: 0 1rem;
+			border-radius: 1.4rem;
+			font-size: 1.05rem;
+			font-weight: 800;
+			box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
 		}
 	}
 </style>
