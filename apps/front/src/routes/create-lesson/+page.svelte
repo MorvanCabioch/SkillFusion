@@ -1,29 +1,114 @@
 <script>
-// const createList = async (list) => api("/lists", "POST", list);
+// Initialisation des variables pour remplir le formulaire
+    let id ;
+    let title = '';
+    let description = '';
+    let category = '';
+    let difficulty = '';
+    let videoFile = null;
+    let vimeoToken = import.meta.env.VITE_VIMEO_TOKEN;
 
-// const addList = async (e) => {
-//     e.preventDefault();
-//     const formData = new FormData(e.target);
-//     const text = formData.get("text");
+    // Récupération du fichier du formulaire
+    function handleFileChange (event){
+        videoFile=event.target.files[0];
+    }
 
-//     try {
-//       const list = await createList({
-//         title: text,
-//         position: lists.length + 1,
-//       });
+    async function handleSubmit (event){
+        event.preventDefault();
+        // alert pour signifier de charger un fichier video
+        if (!videoFile){
+            alert('Veuillez sélectionner un fichier vidéo.');
+        return;
+        }
 
-//       lists.push({ ...list, cards: [] });
+        try{
+        // utilisation de la méthode POST de viméo 
+        // Création de la page qui hebergera la video sur vimeo
 
-//       e.target.reset();
+        const vimeoResponse = await fetch("https://api.vimeo.com/me/videos", {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${vimeoToken}`,
+                'Content-Type': 'application/json',
+                'Accept': 'application/vnd.vimeo.*+json;version=3.4',
+            },
+            body: JSON.stringify({
+                upload: {
+                    approach: 'post',
+                    redirect: 'manual',  
+                },
+                "name": "My Video",
+                "privacy": { "view": "anybody" }
+            }),
+        });
+        console.log("vimeoResponse", vimeoResponse);
+        console.log("vimeoResponse link", vimeoResponse.link)
 
-//       const modal = document.getElementById(`add-list`);
-//       modal.close(); // Close the modal after adding the list
-//     } catch (e) {
-//       form.error = "Une erreur s'est produite lors de la création de la liste.";
-//     }
-//   };
+        // Erreur Vimeo de creation de la page d'hebergement de la video
+        if (!vimeoResponse.ok) {
+            throw new Error(`Erreur lors de la création du placeholder Vimeo : ${vimeoResponse.statusText}`);
+        };
 
-//  <form onsubmit={addList}>
+        // Stockage de la réponse de vimeo dans create data et extraction de l'url vimeo de la video
+        const createData = await vimeoResponse.json();
+        const uploadLink = createData.upload.upload_link;
+
+        // Préparation du formulaire
+        const formData = new FormData();
+        formData.append('file_data', videoFile);
+
+        // Envoi du formulaire en specifiant l'url créé par le premier appel et en envoyant le fichier.
+
+        const uploadResponse = await fetch(uploadLink, {
+            method: 'POST',
+            body: formData,
+            redirect: 'follow',  
+        });
+        console.log("uploadResponse", uploadResponse)
+        if (!uploadResponse.ok) {
+            throw new Error(`Erreur lors de l'upload Vimeo : ${uploadResponse.statusText}`);
+        }
+
+        // Récupération de l'URL de la vidéo complète
+        const videoLink = createData.link;  
+        console.log("videoLink", videoLink)
+
+
+        // Construction de l'objet à envoyé à notre api Back
+        const lessonData = {
+            title: title,
+            description: description,
+            difficulty: difficulty,
+            video_link: videoLink,
+        };
+
+        // Envoyer l'objet lesson à noter api
+        const lessonResponse = await fetch('http://localhost:3000/lessons', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(lessonData),
+        });
+
+        // Gestion en cas d'erreur API interne
+
+        if (lessonResponse.ok) {
+            const newLesson = await lessonResponse.json();
+            console.log('Leçon créée avec succès :', newLesson);
+            // Optionnel : rediriger ou afficher un message
+            // window.location.href = '/lessons';
+        } else {
+            const error = await lessonResponse.json();
+            console.error('Erreur lors de la création de la leçon :', error);
+        }
+
+        }catch(error){
+            console.error('Erreur :', error);
+        alert('Une erreur est survenue : ' + error.message);
+        }
+    }
+
 </script>
 
 <!-- html -->
@@ -52,41 +137,41 @@
 
         <!-- formulaire de création d'un cours -->
 
-        <form method="POST" class="form">
+        <form on:submit={handleSubmit} class="form">
             <div class="part-one">
                 <!-- Titre -->
                 <div>   
                     <label for="title">Titre</label>
-                    <input id="title" type="text" required="true"> 
+                    <input bind:value={title} id="title" type="text" required="true"> 
                 </div>
                 <!-- categorie -->
                 <div> 
                     <label for="cat">Catégorie</label>
-                    <input id="cat" type="select" required="true">
+                    <input bind:value={category} id="cat" type="text" required="true">
                 </div>
                 <!-- Difficulté -->
                 <div> 
                     <label for="difficulty">Difficulté</label>
-                    <input id="difficulty" type="select" required="true">
+                    <input bind:value={difficulty} id="difficulty" type="text" required="true">
                 </div>
             </div>
             <div class=part-two>
             <!-- Description -->
                 <div>
                     <label for="desc">Description</label>
-                    <input id="desc" type="textarea" required="true">
+                    <textarea  id="desc" bind:value={description} required="true"></textarea>
                 </div>
                 <!-- Vidéo -->
                 <div>
                     <!-- Ajouter le fichier manuellement -->
                     <label for="video-file">Fichier vidéo</label>
-                    <input id="video-file" type="file" required="true">
+                    <input id="video-file" type="file" name="file_data"accept="video/*" on:change={handleFileChange} required="true">
                 </div>
                 <!-- Entrer l'URL manuellement -->
-                <div>
+                <!-- <div>
                     <label for="video-url">URL de la vidéo</label>
                     <input id="video-url" type="url" required="true">
-                </div>
+                </div> -->
             </div>
             <div class="button-zone">
                 <button>Ajouter</button>
