@@ -61,7 +61,7 @@ export async function getLessonById(req, res) {
 export async function createLesson(req, res) {
 	try {
 		// On récupère les données envoyées dans le body
-		const { title, image, description, difficulty, video_link } = req.body;
+		const { title, image, description, difficulty, video_link, creator_id, category_id } = req.body;
 
 		// Vérification simple des champs obligatoires
 		if (!title || !description || !difficulty || !video_link) {
@@ -76,7 +76,9 @@ export async function createLesson(req, res) {
 			image,
 			description,
 			difficulty,
-			video_link
+			video_link,
+            creator_id,
+            category_id
 		});
 
 		// On renvoie le cours créé avec le statut 201

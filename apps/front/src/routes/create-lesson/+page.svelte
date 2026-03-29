@@ -1,14 +1,40 @@
 <script>
-// Initialisation des variables
+	import { onMount } from "svelte";
+
+// Récupération des informations pour le select catégorie
+    // initialisation sans valeur
+    let selected = $state();
+    let categories = $state([]);
+
+    onMount(async ()=>{
+        const response = await fetch('http://localhost:3000/categories');
+        const data = await response.json();;   
+        categories = data;   
+        return categories
+    });
+
+
+
+
+
+
+
+//######################################
+// Fonction formulaire > Envoie du fichier vidéo à Vimeo
+// Fonctions pour créer le cours avec notre API interne
+//######################################
+
+// Initialisation des variables pour remplir le formulaire de creation de cours
     let id ;
-    let title = '';
-    let description = '';
-    let category = '';
-    let difficulty = '';
-    let videoFile = null;
+    let title = $state();
+    let description = $state();
+    let category = $state();
+    let difficulty = $state();
+    let videoFile = $state();
+    let creator_id = $state();
     let vimeoToken = import.meta.env.VITE_VIMEO_TOKEN;
 
-    // Récupération du fichier du formulaire
+    // Récupération du fichier vidéo du formulaire
     function handleFileChange (event){
         videoFile=event.target.files[0];
     }
@@ -25,6 +51,12 @@
         // utilisation de la méthode POST de viméo 
         // Création de la page qui hebergera la video sur vimeo
 
+            let lessonData = {
+            title: title,
+            description: description,
+            difficulty: difficulty,
+            }
+
         const vimeoResponse = await fetch("https://api.vimeo.com/me/videos", {
             method: 'POST',
             headers: {
@@ -37,12 +69,11 @@
                     approach: 'post',
                     redirect: 'manual',  
                 },
-                "name": "My Video",
+                "name": `${lessonData.title}`,
+                "description": `${lessonData.description}`,
                 "privacy": { "view": "anybody" }
             }),
         });
-        console.log("vimeoResponse", vimeoResponse);
-        console.log("vimeoResponse link", vimeoResponse.link)
 
         // Erreur Vimeo de creation de la page d'hebergement de la video
         if (!vimeoResponse.ok) {
@@ -64,22 +95,22 @@
             body: formData,
             redirect: 'follow',  
         });
-        console.log("uploadResponse", uploadResponse)
         if (!uploadResponse.ok) {
             throw new Error(`Erreur lors de l'upload Vimeo : ${uploadResponse.statusText}`);
         }
 
         // Récupération de l'URL de la vidéo complète
         const videoLink = createData.link;  
-        console.log("videoLink", videoLink)
 
 
         // Construction de l'objet à envoyé à notre api Back
-        const lessonData = {
+        lessonData = {
             title: title,
             description: description,
             difficulty: difficulty,
+            category_id: selected.id,
             video_link: videoLink,
+            creator_id: 1
         };
 
         // Envoyer l'objet lesson à noter api
@@ -90,14 +121,13 @@
             },
             body: JSON.stringify(lessonData),
         });
+        console.log(lessonResponse)
 
         // Gestion en cas d'erreur API interne
 
         if (lessonResponse.ok) {
             const newLesson = await lessonResponse.json();
             console.log('Leçon créée avec succès :', newLesson);
-            // Optionnel : rediriger ou afficher un message
-            // window.location.href = '/lessons';
         } else {
             const error = await lessonResponse.json();
             console.error('Erreur lors de la création de la leçon :', error);
@@ -137,7 +167,7 @@
 
         <!-- formulaire de création d'un cours -->
 
-        <form on:submit={handleSubmit} class="form">
+        <form onsubmit={handleSubmit} class="form">
             <div class="part-one">
                 <!-- Titre -->
                 <div>   
@@ -147,7 +177,13 @@
                 <!-- categorie -->
                 <div> 
                     <label for="cat">Catégorie</label>
-                    <input bind:value={category} id="cat" type="text" required="true">
+                    <select bind:value={selected} id="cat" required="true">
+                    {#each categories as  category}
+                    <option value={category}>{category.name}</option>
+                    {/each}
+                    </select>
+                    {console.log("selected", selected)}
+                
                 </div>
                 <!-- Difficulté -->
                 <div> 
@@ -165,7 +201,7 @@
                 <div>
                     <!-- Ajouter le fichier manuellement -->
                     <label for="video-file">Fichier vidéo</label>
-                    <input id="video-file" type="file" name="file_data"accept="video/*" on:change={handleFileChange} required="true">
+                    <input id="video-file" type="file" name="file_data"accept="video/*" onchange={handleFileChange} required="true">
                 </div>
                 <!-- Entrer l'URL manuellement -->
                 <!-- <div>
@@ -251,6 +287,7 @@
         input{
             padding: 0.3rem;
         }
+
         .part-one{
             display: flex;
             gap: 1rem;
@@ -261,6 +298,13 @@
             gap: 1rem;
             
         }
+
+        #desc{
+            width: 100%;
+            height: 2rem;
+            max-height: 5rem;
+        }
+            
 
         .button-zone{
             display: flex;

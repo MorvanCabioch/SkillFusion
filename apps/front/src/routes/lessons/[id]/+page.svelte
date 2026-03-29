@@ -14,7 +14,7 @@
 	let showMoreButton = $derived((showMore === false) ? "Afficher plus..." : "Afficher moins...");
 
 // Initialisation des variables
-let lesson = $state([]);
+let lesson = $state({});
 let isLoading = $state(true);
 let errorMessage = $state('');
 
@@ -32,7 +32,7 @@ onMount(
         const data = await response.json();
 
         lesson=data;
-
+        console.log("lesson", lesson)
     }
     catch (error){
         console.log(error);
@@ -62,7 +62,7 @@ onMount(
 			</div>
 		</section>
 		<!-- Vidéo player-->
-        {console.log(lesson.video_link)}
+        {console.log("link",lesson?.video_link)}
 		<section class="video-player">
 			<VimeoPlayer id={lesson.video_link}/>
 			<!-- 	<img class="thumbnail" src={videoThumbnail} alt="Miniature vidéo" /> -->
