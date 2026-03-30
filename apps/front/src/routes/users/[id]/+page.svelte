@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import UserEditForm from './UserEditForm.svelte';
 	import UserCard from './UserCard.svelte';
+	import PasswordForm from './PasswordForm.svelte';
 
 	let user = $state(null);
 	let loading = $state(true);
@@ -31,19 +32,29 @@
 			loading = false;
 		}
 	});
+
+	function handleUserSave(updatedUser) {
+		// remplace les anciennes données par les nouvelles
+		user = updatedUser;
+
+		// ferme le mode édition
+		isEditing = false;
+	}
 </script>
 
 {#if loading}
 	<p>Chargement du profil...</p>
-
 {:else if error}
 	<p>{error}</p>
-
 {:else if user}
 	{#if isEditing}
-		<UserEditForm {user} />
+		<UserEditForm {user} onSave={handleUserSave} />
+		<PasswordForm {user} />
+
+		<button onclick={() => (isEditing = false)}> Annuler </button>
 	{:else}
 		<UserCard {user} />
-		<button type="button" onclick={() => (isEditing = true)}> Modifier le profil </button>
+
+		<button onclick={() => (isEditing = true)}> Modifier le profil </button>
 	{/if}
 {/if}
