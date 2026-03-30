@@ -8,8 +8,10 @@
 	let {
 		categories = [],
 		selectedCategory = null,
+		selectedLevel = null,
 		onCategorySelect = () => {},
-		levels = [{ name: 'Débutant' }, { name: 'Intermédiaire' }, { name: 'Avancé' }]
+		onLevelSelect = () => {},
+		levels = [{ id: 1, name: 'Débutant' }, { id: 2, name: 'Intermédiaire' }, { id: 3, name: 'Avancé' }]
 	} = $props();
 </script>
 
@@ -59,15 +61,26 @@
 		</div>
 
 		<ul class="filter-list">
-			<!--
-				level est aussi un objet
-				on affiche donc level.name
-			-->
-			{#each levels as level, index (level.name)}
-				<li class="filter-item" class:active={index === 0}>
-					{level.name}
+			<ul class="filter-list">
+				<li>
+					<button
+						type="button"
+						class="filter-item"
+						class:active={selectedLevel === null}
+						onclick={() => onLevelSelect(null)}>Tous</button
+					>
 				</li>
-			{/each}
+
+				{#each levels as level (level.id)}
+					<li>
+						<button
+							type="button"
+							class="filter-item"
+							class:active={selectedLevel === level.id}
+							onclick={() => onLevelSelect(level.id)}>{level.name}</button>
+					</li>
+				{/each}
+			</ul>
 		</ul>
 	</div>
 </section>

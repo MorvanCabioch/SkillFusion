@@ -17,9 +17,8 @@
 	let selectedCategory = $state(null);
 
 	// Niveau sélectionné dans le filtre
-	
-	let selectedLevel = $state(null);
 
+	let selectedLevel = $state(null);
 
 	// Permet d'afficher un message de chargement
 	let isLoading = $state(true);
@@ -30,11 +29,10 @@
 	// Liste des cours à afficher selon la catégorie choisie
 	let filteredLessons = $derived(
 		lessons.filter((lesson) => {
-			const categoryMatch =
-				selectedCategory === null || lesson.category_id === selectedCategory;
+			const categoryMatch = selectedCategory === null || lesson.category_id === selectedCategory;
 
 			const levelMatch =
-				selectedLevel === null || lesson.difficulty === selectedLevel;
+				selectedLevel === null || Number(lesson.difficulty) === Number(selectedLevel);
 
 			return categoryMatch && levelMatch;
 		})
@@ -71,7 +69,7 @@
 
 			// Stockage dans le state
 			lessons = lessonsData;
-
+			//console.log($state.snapshot(lessons));
 			categories = categoriesData;
 			//console.log($state.snapshot(categories));
 		} catch (error) {
@@ -112,7 +110,8 @@
 					class="pill"
 					class:active={selectedCategory === category.id}
 					onclick={() => (selectedCategory = category.id)}
-					type="button">{category.name}</button>
+					type="button">{category.name}</button
+				>
 			{/each}
 		</div>
 
@@ -132,11 +131,13 @@
 	<div class="content-layout">
 		<aside class="sidebar">
 			<!-- Filtres desktop uniquement -->
-			<Filter 
+			<Filter
 				{categories}
 				{selectedCategory}
+				{selectedLevel}
 				onCategorySelect={(categoryId) => (selectedCategory = categoryId)}
-				/>
+				onLevelSelect={(levelId) => (selectedLevel = levelId)}
+			/>
 		</aside>
 		<section class="lessons">
 			{#if isLoading}
