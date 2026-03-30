@@ -96,12 +96,18 @@ export async function login(req, res) {
 	}
 }
 
-// Fonction pour récupérer les informations d'un utilisateur
-// Version provisoire en attendant une vraie authentification (JWT / middleware)
-export async function getMe(req, res) {
+// Fonction pour récupérer les informations d'un utilisateur par son id
+export async function getUserById(req, res) {
 	try {
 		// Récupération de l'id depuis les paramètres
 		const id = Number(req.params.id);
+
+		// Vérification simple
+		if (!id) {
+			return res.status(400).json({
+				error: "Id invalide"
+			});
+		}
 
 		// Recherche de l'utilisateur en base
 		const user = await User.findByPk(id);
@@ -113,8 +119,11 @@ export async function getMe(req, res) {
 			});
 		}
 
+		// On enlève les données sensibles / inutiles
+		const { password, role, ...safeUser } = user.dataValues;
+
 		// Retour des données utilisateur
-		res.status(200).json(user);
+		res.status(200).json(safeUser);
 
 	} catch (error) {
 		// Gestion des erreurs serveur
