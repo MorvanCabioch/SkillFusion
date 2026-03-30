@@ -366,4 +366,48 @@
 			line-height: 1.35;
 		}
 	}
+	@media (max-width: 800px) {
+		.hero {
+			margin-bottom: 2rem;
+		}
+
+		.hero h1 {
+			font-size: 2.6rem;
+			line-height: 1.08;
+		}
+
+		.hero p {
+			max-width: 32ch;
+			margin: 0 auto;
+			font-size: 1rem;
+		}
+	}
+
+
+	@media (max-width: 600px) {
+		.hero {
+			margin-bottom: 1.5rem;
+			padding: 0 1rem;
+			text-align: center;
+		}
+
+		.hero h1 {
+			margin-bottom: 0.85rem;
+			padding-top: 0.6rem;
+			font-size: 1.9rem;
+			line-height: 1.05;
+			letter-spacing: -1px;
+		}
+
+		.hero span {
+			font-weight: 900;
+		}
+
+		.hero p {
+			max-width: 50ch;
+			margin: 0 auto;
+			font-size: 0.9rem;
+			line-height: 1.35;
+		}
+	}
 </style>
