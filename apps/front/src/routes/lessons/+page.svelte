@@ -10,11 +10,32 @@
 	// Contient tous les cours récupérés depuis l'API
 	let lessons = $state([]);
 
+	// Contient toutes les catégories récupérées depuis l'API
+	let categories = $state([]);
+
+	//Catégorie sélectionnée dan le filtre
+	let selectedCategory = $state(null);
+
+	// Niveau sélectionné dans le filtre
+
+	let selectedLevel = $state('');
+
 	// Permet d'afficher un message de chargement
 	let isLoading = $state(true);
 
 	// Permet d'afficher un message d'erreur
 	let errorMessage = $state('');
+
+	// Liste des cours à afficher selon la catégorie choisie
+	let filteredLessons = $derived(
+		lessons.filter((lesson) => {
+			const categoryMatch = selectedCategory === null || lesson.category_id === selectedCategory;
+
+			const levelMatch = selectedLevel === null || selectedLevel === '' || Number(lesson.difficulty) === Number(selectedLevel);
+
+			return categoryMatch && levelMatch;
+		})
+	);
 
 	// =========================
 	// FETCH DES COURS
@@ -26,18 +47,30 @@
 			errorMessage = '';
 
 			// Appel à l'API backend
-			const response = await fetch('http://localhost:3000/lessons');
+			const [lessonsResponse, categoriesResponse] = await Promise.all([
+				fetch('http://localhost:3000/lessons'),
+				fetch('http://localhost:3000/categories')
+			]);
 
-			// Si la réponse n'est pas OK → erreur
-			if (!response.ok) {
-				throw new Error(`Erreur HTTP: ${response.status}`);
+			// Vérifie la réponse des cours
+			if (!lessonsResponse.ok) {
+				throw new Error(`Erreur HTTP lessons : ${lessonsResponse.status}`);
+			}
+
+			// Vérifie la réponse des catégories
+			if (!categoriesResponse.ok) {
+				throw new Error(`Erreur HTTP categories : ${categoriesResponse.status}`);
 			}
 
 			// Transformation en JSON
-			const data = await response.json();
+			const lessonsData = await lessonsResponse.json();
+			const categoriesData = await categoriesResponse.json();
 
 			// Stockage dans le state
-			lessons = data;
+			lessons = lessonsData;
+			//console.log($state.snapshot(lessons));
+			categories = categoriesData;
+			//console.log($state.snapshot(categories));
 		} catch (error) {
 			console.error('Erreur lors du Fetch des lessons:', error);
 			errorMessage = 'Impossible de charger les cours.';
@@ -49,7 +82,7 @@
 
 <div class="lesson-page">
 	<!-- =========================
-	     HERO
+	HERO
 	========================= -->
 
 	<section class="hero">
@@ -61,42 +94,62 @@
 	FILTRES MOBILE
 	========================= -->
 	<section class="mobile-filters">
-		<!-- ligne catégories -->
+		<!--catégories -->
+
 		<div class="mobile-categories">
-			<button class="pill active" type="button">Tous</button>
-			<button class="pill" type="button">Bricolage</button>
-			<button class="pill" type="button">Électricité</button>
-			<button class="pill" type="button">Plomberie</button>
-			<button class="pill" type="button">Jardinage</button>
+			<button
+				class="pill"
+				class:active={selectedCategory === null}
+				onclick={() => (selectedCategory = null)}
+				type="button">Tous</button
+			>
+
+			{#each categories as category (category.id)}
+				<button
+					class="pill"
+					class:active={selectedCategory === category.id}
+					onclick={() => (selectedCategory = category.id)}
+					type="button">{category.name}</button
+				>
+			{/each}
 		</div>
 
-		<!-- ligne tri -->
+		<!-- menu selection niveau sur Mobile -->
 		<div class="mobile-sort">
-			<select class="sort-select">
-				<option>Trier par : Popularité</option>
+			<select class="sort-select" bind:value={selectedLevel}>
+				<option value="">Tous les niveaux</option>
+				<option value="1">Débutant</option>
+				<option value="2">Intermédiaire</option>
+				<option value="3">Avancé</option>
 			</select>
 		</div>
 	</section>
 
 	<!-- =========================
-	     LAYOUT PRINCIPAL
-	     colonne gauche = filtre
-	     colonne droite = cards
+	LAYOUT PRINCIPAL
+	colonne gauche = filtre
+	colonne droite = cards
 	========================= -->
 	<div class="content-layout">
 		<aside class="sidebar">
 			<!-- Filtres desktop uniquement -->
-			<Filter />
+			<Filter
+				{categories}
+				{selectedCategory}
+				{selectedLevel}
+				onCategorySelect={(categoryId) => (selectedCategory = categoryId)}
+				onLevelSelect={(levelId) => (selectedLevel = levelId)}
+			/>
 		</aside>
 		<section class="lessons">
 			{#if isLoading}
 				<p class="status-message">Chargement des cours...</p>
 			{:else if errorMessage}
 				<p class="error-message">{errorMessage}</p>
-			{:else if lessons.length === 0}
+			{:else if filteredLessons.length === 0}
 				<p class="status-message">Aucun cours disponible.</p>
 			{:else}
-				{#each lessons as lesson (lesson.id)}
+				{#each filteredLessons as lesson (lesson.id)}
 					<Card {lesson} />
 				{/each}
 			{/if}
@@ -181,7 +234,7 @@
 		font-weight: 700;
 	}
 
-		.sort-select {
+	.sort-select {
 		display: block;
 		width: 100%;
 		max-width: 100%;
@@ -266,13 +319,13 @@
 		min-width: 0;
 		box-sizing: border-box;
 	}
-	
+
 	.lesson-page *,
 	.lesson-page *::before,
 	.lesson-page *::after {
 		box-sizing: border-box;
 	}
-	
+
 	@media (max-width: 1100px) {
 		.hero h1 {
 			font-size: 3.2rem;
@@ -283,9 +336,7 @@
 		}
 	}
 
-	
 	@media (max-width: 900px) {
-		
 		.lesson-page {
 			padding: 1rem;
 			overflow-x: hidden;
@@ -321,7 +372,6 @@
 		}
 	}
 
-
 	@media (max-width: 800px) {
 		.hero {
 			margin-bottom: 2rem;
@@ -338,7 +388,6 @@
 			font-size: 1rem;
 		}
 	}
-
 
 	@media (max-width: 600px) {
 		.hero {

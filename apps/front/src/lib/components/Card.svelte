@@ -1,19 +1,24 @@
 <script>
 	// Le composant reçoit un seul cours
 	let { lesson } = $props();
+	const difficultyMap = {
+		1: 'Débutant',
+		2: 'Intermédiaire',
+		3: 'Avancé'
+	};
 </script>
 
 <article class="card-container">
 	<!-- =========================
-	     IMAGE
-	     Pour l'instant placeholder
+	IMAGE
+	Pour l'instant placeholder
 	========================= -->
 	<div class="card-img-placeholder">
 		<span>Image</span>
 	</div>
 
 	<!-- =========================
-	     CONTENU TEXTE
+	CONTENU TEXTE
 	========================= -->
 	<div class="card-content">
 		<div class="card-heading">
@@ -26,10 +31,10 @@
 		</p>
 
 		<p class="card-difficulty">
-			Niveau : {lesson.difficulty}
-		</p>
+			Niveau : {difficultyMap[Number(lesson.difficulty)]}
 
-		<a class="card-btn" href={`/lessons/${lesson.id}`}>Voir le cours</a>
+			<a class="card-btn" href={`/lessons/${lesson.id}`}>Voir le cours</a>
+		</p>
 	</div>
 </article>
 
