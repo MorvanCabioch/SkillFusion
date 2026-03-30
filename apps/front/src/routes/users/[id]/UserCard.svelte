@@ -3,7 +3,7 @@
 </script>
 
 <section class="user-card">
-	<h1>Profil utilisateur</h1>
+	
 
 	{#if user.image && user.image !== '#'}
 		<img
@@ -27,31 +27,42 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 1rem;
-
-		padding: 2rem;
-		margin: 2rem auto;
-		max-width: 400px;
-
-		border-radius: 12px;
-		background: #1e1e1e;
-		color: white;
+		text-align: center;
+		font-family: Helvetica, Arial, sans-serif;
 	}
 
-	img {
+	.user-card img {
 		width: 120px;
 		height: 120px;
 		border-radius: 50%;
 		object-fit: cover;
+		background-color: #d9d9d9;
 	}
 
 	.placeholder {
-		width: 120px;
-		height: 120px;
-		border-radius: 50%;
-		background: #333;
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		width: 120px;
+		height: 120px;
+		border-radius: 50%;
+		background-color: #d9d9d9;
 		font-size: 2rem;
+	}
+
+	.user-card h1,
+	.user-card h2,
+	.user-card p {
+		margin: 0;
+		color: #000000;
+	}
+
+	.user-card h2 {
+		font-size: 1.5rem;
+		font-weight: 700;
+	}
+
+	.user-card p {
+		font-size: 1rem;
 	}
 </style>

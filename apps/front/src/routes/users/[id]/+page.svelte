@@ -43,18 +43,145 @@
 </script>
 
 {#if loading}
-	<p>Chargement du profil...</p>
+	<p class="status-message">Chargement du profil...</p>
 {:else if error}
-	<p>{error}</p>
+	<p class="error-message">{error}</p>
 {:else if user}
-	{#if isEditing}
-		<UserEditForm {user} onSave={handleUserSave} />
-		<PasswordForm {user} />
+	<section class="profile-page">
+		<!-- PROFIL -->
+		<div class="block">
+			<h2><span>Profil</span></h2>
+			<UserCard {user} />
+		</div>
 
-		<button onclick={() => (isEditing = false)}> Annuler </button>
-	{:else}
-		<UserCard {user} />
+		{#if isEditing}
+			<!-- EDIT -->
+			<div class="block">
+				<h2><span>Modifier le profil</span></h2>
+				<UserEditForm {user} onSave={handleUserSave} />
+			</div>
 
-		<button onclick={() => (isEditing = true)}> Modifier le profil </button>
-	{/if}
+			<!-- PASSWORD -->
+			<div class="block">
+				<h2><span>Changer le mot de passe</span></h2>
+				<PasswordForm {user} />
+			</div>
+
+			<div class="actions">
+				<button type="button" onclick={() => (isEditing = false)}> Annuler </button>
+			</div>
+		{:else}
+			<div class="actions">
+				<button type="button" onclick={() => (isEditing = true)}> Modifier le profil </button>
+			</div>
+		{/if}
+	</section>
 {/if}
+
+<style>
+	.profile-page {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 1.5rem 2rem 3rem;
+		font-family: Helvetica, Arial, sans-serif;
+		background-color: #fbf8fa;
+	}
+
+	.block {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		margin-bottom: 1.5rem;
+		padding: 1.5rem;
+		border-radius: 1.75rem;
+		background-color: #efefef;
+	}
+
+	.block h2 {
+		margin: 0;
+		color: #000000;
+		font-size: 2rem;
+		font-weight: 700;
+		text-transform: uppercase;
+	}
+
+	.block h2 span {
+		display: inline-block;
+		padding: 0.1rem 0.35rem;
+		border-radius: 0.4rem;
+		background-color: #ffb724;
+	}
+
+	.actions {
+		display: flex;
+		gap: 1rem;
+	}
+
+	.actions button {
+		padding: 0.85rem 1.2rem;
+		border: none;
+		border-radius: 999px;
+		background-color: #ffb724;
+		color: #000000;
+		font-size: 1rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.actions button:last-child {
+		background-color: #e4e4e4;
+	}
+
+	.status-message,
+	.error-message {
+		margin: 0;
+		padding: 1rem;
+		border-radius: 0.75rem;
+		text-align: center;
+		font-weight: 600;
+		background-color: #efefef;
+	}
+
+	.error-message {
+		background-color: #ffe7e7;
+	}
+
+	@media (max-width: 800px) {
+		.profile-page {
+			padding: 1rem 1rem 2rem;
+		}
+
+		.block {
+			padding: 1.2rem;
+			border-radius: 1.4rem;
+		}
+
+		.block h2 {
+			font-size: 1.5rem;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.profile-page {
+			padding: 0 1rem 2rem;
+		}
+
+		.block {
+			padding: 1rem;
+			border-radius: 1.4rem;
+		}
+
+		.block h2 {
+			font-size: 1.25rem;
+			line-height: 1.1;
+		}
+
+		.actions {
+			flex-direction: column;
+		}
+
+		.actions button {
+			width: 100%;
+		}
+	}
+</style>

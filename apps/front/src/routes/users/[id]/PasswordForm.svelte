@@ -65,31 +65,16 @@
 </script>
 
 <form onsubmit={handleSubmit}>
-	<h2>Changer le mot de passe</h2>
+	
 
 	<label for="currentPassword">Mot de passe actuel</label>
-	<input
-		id="currentPassword"
-		type="password"
-		bind:value={currentPassword}
-		required
-	/>
+	<input id="currentPassword" type="password" bind:value={currentPassword} required />
 
 	<label for="newPassword">Nouveau mot de passe</label>
-	<input
-		id="newPassword"
-		type="password"
-		bind:value={newPassword}
-		required
-	/>
+	<input id="newPassword" type="password" bind:value={newPassword} required />
 
 	<label for="confirmPassword">Confirmer le nouveau mot de passe</label>
-	<input
-		id="confirmPassword"
-		type="password"
-		bind:value={confirmPassword}
-		required
-	/>
+	<input id="confirmPassword" type="password" bind:value={confirmPassword} required />
 
 	<button type="submit" disabled={loading}>
 		{#if loading}
@@ -107,3 +92,59 @@
 		<p>{success}</p>
 	{/if}
 </form>
+
+<style>
+	form {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		font-family: Helvetica, Arial, sans-serif;
+	}
+
+	form h2 {
+		margin: 0;
+		color: #000000;
+		font-size: 1.2rem;
+		font-weight: 700;
+	}
+
+	label {
+		color: #000000;
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	input {
+		padding: 0.85rem 1rem;
+		border: none;
+		border-radius: 0.75rem;
+		background-color: #ffffff;
+		color: #000000;
+		font-size: 0.95rem;
+	}
+
+	input:focus {
+		outline: 2px solid #ffb724;
+	}
+
+	button {
+		padding: 0.85rem 1rem;
+		border: none;
+		border-radius: 0.75rem;
+		background-color: #ffb724;
+		color: #000000;
+		font-size: 0.95rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	button:disabled {
+		opacity: 0.7;
+		cursor: not-allowed;
+	}
+
+	p {
+		margin: 0;
+		font-size: 0.95rem;
+	}
+</style>
