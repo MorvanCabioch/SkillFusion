@@ -6,20 +6,16 @@
 	// Plus tard, on pourra les brancher sur la vraie data.
 
 	let {
-		categories = [
-			{ name: 'Menuiserie' },
-			{ name: 'Plomberie' },
-			{ name: 'Jardinage' },
-			{ name: 'Peinture' },
-			{ name: 'Décoration' }
-		],
+		categories = [],
+		selectedCategory = null,
+		onCategorySelect = () => {},
 		levels = [{ name: 'Débutant' }, { name: 'Intermédiaire' }, { name: 'Avancé' }]
 	} = $props();
 </script>
 
 <section class="filter-box">
 	<!-- =========================
-	     GROUPE CATEGORIES
+	GROUPE CATEGORIES
 	========================= -->
 	<div class="filter-group">
 		<div class="filter-group-title">
@@ -27,12 +23,27 @@
 		</div>
 
 		<ul class="filter-list">
-			<!--
-				category est un objet
-				on affiche donc category.name
-			-->
-			{#each categories as category (category.name)}
-				<li class="filter-item">{category.name}</li>
+			<!--Option "Tous"
+			null = aucune catégorie sélectionnée-->
+			<li>
+				<button
+					type="button"
+					class="filter-item"
+					class:active={selectedCategory === null}
+					onclick={() => onCategorySelect(null)}>Tous</button
+				>
+			</li>
+
+			<!--Liste des catégories venant de l'API-->
+			{#each categories as category (category.id)}
+				<li>
+					<button
+						type="button"
+						class="filter-item"
+						class:active={selectedCategory === category.id}
+						onclick={() => onCategorySelect(category.id)}>{category.name}</button
+					>
+				</li>
 			{/each}
 		</ul>
 	</div>
@@ -40,7 +51,7 @@
 	<div class="divider"></div>
 
 	<!-- =========================
-	     GROUPE NIVEAUX
+	GROUPE NIVEAUX
 	========================= -->
 	<div class="filter-group">
 		<div class="filter-group-title">
@@ -98,9 +109,14 @@
 
 	/* Chaque item du filtre */
 	.filter-item {
+		display: block;
+		width: 100%;
 		padding: 0.45rem 0.6rem;
 		margin-bottom: 0.35rem;
+		border: none;
 		border-radius: 0.35rem;
+		background: transparent;
+		text-align: left;
 		font-size: 1rem;
 		cursor: pointer;
 		transition: background-color 0.2s ease;

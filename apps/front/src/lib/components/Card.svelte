@@ -5,15 +5,15 @@
 
 <article class="card-container">
 	<!-- =========================
-	     IMAGE
-	     Pour l'instant placeholder
+	IMAGE
+	Pour l'instant placeholder
 	========================= -->
 	<div class="card-img-placeholder">
 		<span>Image</span>
 	</div>
 
 	<!-- =========================
-	     CONTENU TEXTE
+	CONTENU TEXTE
 	========================= -->
 	<div class="card-content">
 		<div class="card-heading">
