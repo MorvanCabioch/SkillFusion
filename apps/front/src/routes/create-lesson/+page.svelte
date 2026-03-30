@@ -110,7 +110,7 @@
             difficulty: difficulty,
             category_id: selected.id,
             video_link: videoLink,
-            creator_id: 1
+            creator_id: 1  // Id de test, il faudra extraire l'id du user connecté une fois la page connexion mise en place
         };
 
         // Envoyer l'objet lesson à noter api
