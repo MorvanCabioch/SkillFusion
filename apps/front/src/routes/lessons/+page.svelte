@@ -18,7 +18,7 @@
 
 	// Niveau sélectionné dans le filtre
 
-	let selectedLevel = $state(null);
+	let selectedLevel = $state('');
 
 	// Permet d'afficher un message de chargement
 	let isLoading = $state(true);
@@ -31,8 +31,7 @@
 		lessons.filter((lesson) => {
 			const categoryMatch = selectedCategory === null || lesson.category_id === selectedCategory;
 
-			const levelMatch =
-				selectedLevel === null || Number(lesson.difficulty) === Number(selectedLevel);
+			const levelMatch = selectedLevel === null || selectedLevel === '' || Number(lesson.difficulty) === Number(selectedLevel);
 
 			return categoryMatch && levelMatch;
 		})
@@ -115,10 +114,13 @@
 			{/each}
 		</div>
 
-		<!-- ligne tri -->
+		<!-- menu selection niveau sur Mobile -->
 		<div class="mobile-sort">
-			<select class="sort-select">
-				<option>Trier par : Popularité</option>
+			<select class="sort-select" bind:value={selectedLevel}>
+				<option value="">Tous les niveaux</option>
+				<option value="1">Débutant</option>
+				<option value="2">Intermédiaire</option>
+				<option value="3">Avancé</option>
 			</select>
 		</div>
 	</section>
