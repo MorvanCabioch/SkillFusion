@@ -32,15 +32,12 @@ onMount(
         const data = await response.json();
 
         lesson=data;
-        console.log("lesson", lesson)
     }
     catch (error){
-        console.log(error);
         errorMessage = 'Impossible de charger le cours';
     }
     finally{
         isLoading = false;
-        // return url
     };
 });
 
@@ -54,7 +51,6 @@ onMount(
 				<img class="avatar-photo" src={creatorAvatar} alt="Photo de profil" />
 				<div class="creator-section">
 					<span>{creatorName}</span>
-					<img class="check-logo" src={checkLogo} alt="badge validé" />
 				</div>
 			</div>
 			<div class="video-title">
@@ -62,10 +58,10 @@ onMount(
 			</div>
 		</section>
 		<!-- Vidéo player-->
-        {console.log("link",lesson?.video_link)}
 		<section class="video-player">
-			<VimeoPlayer id="https://vimeo.com/1177333672"/>
-			<!-- 	<img class="thumbnail" src={videoThumbnail} alt="Miniature vidéo" /> -->
+            {#if (lesson.video_link)}
+			<VimeoPlayer id={lesson.video_link}/>
+            {/if}
 		</section>
 	</article>
 	<section class="description">

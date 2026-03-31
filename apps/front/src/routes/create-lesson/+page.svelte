@@ -121,6 +121,8 @@
 
         if (lessonResponse.ok) {
             const newLesson = await lessonResponse.json();
+            if (lessonResponse)
+            window.location.href=`http://localhost:5173/mylessons/`
             console.log('Leçon créée avec succès :', newLesson);
         } else {
             const error = await lessonResponse.json();
@@ -179,11 +181,6 @@
                         <label for="video-file">Fichier vidéo</label>
                         <input id="video-file" type="file" name="file_data"accept="video/*" onchange={handleFileChange} required="true">
                     </div>
-                    <!-- Entrer l'URL manuellement -->
-                    <!-- <div>
-                        <label for="video-url">URL de la vidéo</label>
-                        <input id="video-url" type="url" required="true">
-                    </div> -->
                 </div>
                 <div class="button-zone">
                     <button>Ajouter</button>

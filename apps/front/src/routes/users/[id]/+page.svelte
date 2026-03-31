@@ -31,6 +31,7 @@
 		} finally {
 			loading = false;
 		}
+        
 	});
 
 	function handleUserSave(updatedUser) {

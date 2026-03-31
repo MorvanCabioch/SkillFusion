@@ -51,17 +51,13 @@
 		<div class="card logo">
 			<img src={logo} alt="Logo SkillFusion" />
 		</div>
-		<div class="card course">
-			<p>Voir le cours</p>
+
+        <div class="card debutant">
+			<h2>Débutant</h2>
 		</div>
+
 		<div class="card bricolage">
 			<h2>Bricolage</h2>
-		</div>
-		<div class="card image">
-			<p>Image</p>
-		</div>
-		<div class="card debutant">
-			<h2>Débutant</h2>
 		</div>
 
 		<!-- CTA principal -->
@@ -69,10 +65,10 @@
 			<h2>EXPLOREZ LES COURS</h2>
 		</a>
 
-		<!-- lien vers forum -->
-		<a href="/forum" class="card forum">
-			<h2>Forum</h2>
-		</a>
+        <div class="card course">
+			<p>Voir le cours</p>
+		</div>
+
 	</section>
 
 	<!-- Liste des catégories -->
