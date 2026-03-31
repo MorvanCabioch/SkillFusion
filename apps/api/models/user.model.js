@@ -23,11 +23,6 @@ User.init({
     type: DataTypes.STRING,
     allowNull: false,
   },
-  role: {
-    type: DataTypes.STRING,
-    allowNull: false,
-    unique: true,
-  },
 }, {
   sequelize,
   tableName: "user",
