@@ -68,11 +68,17 @@
 			</div>
 
 			<div class="actions">
-				<button type="button" onclick={() => (isEditing = false)}> Annuler </button>
+				<button type="button" class="secondary-action" onclick={() => (isEditing = false)}>
+					Annuler
+				</button>
 			</div>
 		{:else}
 			<div class="actions">
-				<button type="button" onclick={() => (isEditing = true)}> Modifier le profil </button>
+				<a href="/create-lesson" class="primary-action">Créer un cours</a>
+
+				<button type="button" class="secondary-action" onclick={() => (isEditing = true)}>
+					Modifier le profil
+				</button>
 			</div>
 		{/if}
 	</section>
@@ -115,21 +121,31 @@
 	.actions {
 		display: flex;
 		gap: 1rem;
+		flex-wrap: wrap;
 	}
 
-	.actions button {
+	.primary-action,
+	.secondary-action {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
 		padding: 0.85rem 1.2rem;
 		border: none;
 		border-radius: 999px;
-		background-color: #ffb724;
-		color: #000000;
 		font-size: 1rem;
 		font-weight: 700;
+		text-decoration: none;
 		cursor: pointer;
 	}
 
-	.actions button:last-child {
+	.primary-action {
+		background-color: #ffb724;
+		color: #000000;
+	}
+
+	.secondary-action {
 		background-color: #e4e4e4;
+		color: #000000;
 	}
 
 	.status-message,
@@ -180,7 +196,8 @@
 			flex-direction: column;
 		}
 
-		.actions button {
+		.primary-action,
+		.secondary-action {
 			width: 100%;
 		}
 	}
