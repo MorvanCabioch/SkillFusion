@@ -34,8 +34,14 @@
 	});
 
 	function handleUserSave(updatedUser) {
-		// remplace les anciennes données par les nouvelles
-		user = updatedUser;
+		// sécurité : si la réponse est vide, on ne casse pas la page
+		if (!updatedUser) return;
+
+		// fusion avec l'ancien user au lieu de tout remplacer
+		user = {
+			...user,
+			...updatedUser
+		};
 
 		// ferme le mode édition
 		isEditing = false;
@@ -69,7 +75,7 @@
 
 			<div class="actions">
 				<button type="button" class="secondary-action" onclick={() => (isEditing = false)}>
-					Annuler
+					Retour
 				</button>
 			</div>
 		{:else}

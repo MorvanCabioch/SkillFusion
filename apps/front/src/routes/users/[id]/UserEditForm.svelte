@@ -4,6 +4,7 @@
 
 	// states locaux pour les inputs (pré-remplis)
 	let username = $state(user.username);
+	let image = $state(user.image ?? '#');
 
 	// états d'interface
 	let loading = $state(false);
@@ -11,10 +12,7 @@
 	let success = $state('');
 
 	// fonction au submit
-	async function handleSubmit(e) {
-		e.preventDefault();
-
-        // reset des messages
+	async function handleSubmit() {
 		error = '';
 		success = '';
 
@@ -28,7 +26,8 @@
 					'Content-Type': 'application/json'
 				},
 				body: JSON.stringify({
-					username
+					username,
+					image
 				})
 			});
 
@@ -40,11 +39,15 @@
 				throw new Error(result.error || 'Erreur lors de la mise à jour');
 			}
 
-			// message succès
-			success = result.message;
+			success = result.message || 'Profil mis à jour';
+
+			// récupère le user mis à jour selon la forme renvoyée par l'API
+			const updatedUser = result.user ?? result.data ?? result;
 
 			// prévient le parent avec le user mis à jour
-			onSave(result.data);
+			if (typeof onSave === 'function') {
+				onSave(updatedUser);
+			}
 		} catch (err) {
 			console.error(err);
 			error = err.message;
@@ -52,16 +55,21 @@
 			loading = false;
 		}
 	}
-
-
 </script>
 
-<form onsubmit={handleSubmit}>
-	
-
+<form
+	onsubmit={(e) => {
+		e.preventDefault();
+		handleSubmit();
+	}}
+>
 	<!-- champ username -->
 	<label for="username">Nom d'utilisateur</label>
 	<input id="username" type="text" bind:value={username} required />
+
+	<!-- champ image -->
+	<label for="image">Photo de profil (URL)</label>
+	<input id="image" type="text" bind:value={image} placeholder="https://exemple.com/photo.jpg" />
 
 	<button type="submit" disabled={loading}>
 		{#if loading}
@@ -69,16 +77,15 @@
 		{:else}
 			Enregistrer
 		{/if}
-        </button>
+	</button>
 
-		{#if error}
-			<p>{error}</p>
-		{/if}
+	{#if error}
+		<p>{error}</p>
+	{/if}
 
-		{#if success}
-			<p>{success}</p>
-		{/if}
-	
+	{#if success}
+		<p>{success}</p>
+	{/if}
 </form>
 
 <style>
@@ -87,13 +94,6 @@
 		flex-direction: column;
 		gap: 1rem;
 		font-family: Helvetica, Arial, sans-serif;
-	}
-
-	form h2 {
-		margin: 0;
-		color: #000000;
-		font-size: 1.2rem;
-		font-weight: 700;
 	}
 
 	label {
