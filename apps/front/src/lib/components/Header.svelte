@@ -11,9 +11,7 @@
 	// Liens de navigation pour le menu mobile
 	const navigationLinks = [
 		{ name: 'Accueil', href: '/' },
-		{ name: 'Mes cours', href: '/cours' },
-		{ name: 'Forum', href: '/forum' },
-		{ name: 'Catégories', href: '/categories' }
+		{ name: 'Cours', href: '/cours' },
 	];
 
 	// Liens user
@@ -32,7 +30,6 @@
 
 	// Liens divers
 	const otherLinks = [
-		{ name: 'FAQ', href: '/faq' },
 		{ name: 'Contact', href: '/contact' },
 		{ name: 'Mentions légales', href: '/mentions-legales' }
 	];
@@ -64,8 +61,7 @@
 		<!-- navigation -->
 		<nav class="main-nav" aria-label="Navigation principale">
 			<a href="/">Accueil</a>
-			<a href="/cours">Mes cours</a>
-			<a href="/forum">Forum</a>
+			<a href="/cours">Cours</a>
 		</nav>
 
 		<!-- profil utilisateur -->
