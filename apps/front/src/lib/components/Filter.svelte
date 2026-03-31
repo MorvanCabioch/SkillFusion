@@ -1,107 +1,153 @@
 <script>
-    import { onMount } from "svelte";
+	// =========================
+	// DONNÉES DU FILTRE
+	// =========================
+	// Pour l'instant elles sont statiques.
+	// Plus tard, on pourra les brancher sur la vraie data.
 
-    let { categories = [
-        { name: "Menuiserie"},
-        { name: "Plomberie"},
-        { name: "Jardinage"},
-        { name: "Peinture"},
-        { name: "Décoration"},
-    ],
-        levels = [
-        { name: "Débutant"},
-        { name: "Intermédiaire"},
-        { name: "Avancé"},
-    ] } = $props();
-
+	let {
+		categories = [],
+		selectedCategory = null,
+		selectedLevel = null,
+		onCategorySelect = () => {},
+		onLevelSelect = () => {},
+		levels = [{ id: 1, name: 'Débutant' }, { id: 2, name: 'Intermédiaire' }, { id: 3, name: 'Avancé' }]
+	} = $props();
 </script>
 
-<!-- html -->
+<section class="filter-box">
+	<!-- =========================
+	GROUPE CATEGORIES
+	========================= -->
+	<div class="filter-group">
+		<div class="filter-group-title">
+			<span>Catégories</span>
+		</div>
 
-<section class="filter-zone">
+		<ul class="filter-list">
+			<!--Option "Tous"
+			null = aucune catégorie sélectionnée-->
+			<li>
+				<button
+					type="button"
+					class="filter-item"
+					class:active={selectedCategory === null}
+					onclick={() => onCategorySelect(null)}>Tous</button
+				>
+			</li>
 
-    <h3 class="title">Catégories</h3>
-    <form class="filter-form">
-        <div class="filter-type">
-            {#each categories as category (category)}
-                <input id='id-{category.name}' type="radio" name="category" value='{category.name}'>
-                <label for='id-{category.name}'>
-                    {category.name}
-                </label>
-            {/each}
-        </div>
-        
-        <h3 class="title">Niveaux</h3>
-        <div class="filter-type">
-            
-            {#each levels as level (level)}
-                <input id='id-{level.name}' type="checkbox" name="level" value='{level.name}'>
-                <label for='id-{level.name}'>
-                    {level.name}
-                </label>
-            {/each}
-        </div>
-        <button type="submit">Envoyer</button>
-    </form>
+			<!--Liste des catégories venant de l'API-->
+			{#each categories as category (category.id)}
+				<li>
+					<button
+						type="button"
+						class="filter-item"
+						class:active={selectedCategory === category.id}
+						onclick={() => onCategorySelect(category.id)}>{category.name}</button
+					>
+				</li>
+			{/each}
+		</ul>
+	</div>
+
+	<div class="divider"></div>
+
+	<!-- =========================
+	GROUPE NIVEAUX
+	========================= -->
+	<div class="filter-group">
+		<div class="filter-group-title">
+			<span>Niveau</span>
+		</div>
+
+		<ul class="filter-list">
+			<ul class="filter-list">
+				<li>
+					<button
+						type="button"
+						class="filter-item"
+						class:active={selectedLevel === null}
+						onclick={() => onLevelSelect(null)}>Tous</button
+					>
+				</li>
+
+				{#each levels as level (level.id)}
+					<li>
+						<button
+							type="button"
+							class="filter-item"
+							class:active={selectedLevel === level.id}
+							onclick={() => onLevelSelect(level.id)}>{level.name}</button>
+					</li>
+				{/each}
+			</ul>
+		</ul>
+	</div>
 </section>
 
 <style>
-    @import "../../styles/variables.css";
-    @media screen and (min-width: 850px){
-        .filter-zone{
-            display: flex;
-            flex-direction: column;
-            background-color: var(--color-light);
-            width: 20dvh;
-            padding:1rem;
-            border-radius: 0.5rem;
-        }
+	@import '../../styles/variables.css';
 
-        .filter-form{
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .filter-type{
-            display: flex;
-            flex-direction: column;
-        }
+	/* Bloc principal du filtre à gauche */
+	.filter-box {
+		padding: 1rem;
+		border-radius: 0.6rem;
+		background-color: #ececec;
+	}
 
-        .title{
-            margin:0;
-            background-color: var(--color-primary);
-            padding: 0 0.3rem;
-            border-radius: 0.5rem;
-        }
+	/* Titre de chaque groupe */
+	.filter-group-title {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 0.75rem;
+		padding: 0.55rem 0.75rem;
+		border-radius: 0.4rem;
+		background-color: #ffb724;
+		font-size: 1.05rem;
+		font-weight: 700;
+	}
 
-        button{
-            background-color: var(--color-primary);
-            border: none;
-            font-weight: bold;
-            border-radius: 0.5rem;
-            font-size: 1rem;
-            cursor: pointer
-        }
+	.filter-group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	/* Reset de liste */
+	.filter-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
 
-        /* Fait disparaitre select d'input (cercle et carré) */
-        input{
-            position: absolute;
-            opacity: 0;
-            width: 0;
-            height: 0;
-            outline:none;
-        }
+	/* Chaque item du filtre */
+	.filter-item {
+		display: block;
+		width: 100%;
+		padding: 0.45rem 0.6rem;
+		margin-bottom: 0.35rem;
+		border: none;
+		border-radius: 0.35rem;
+		background: transparent;
+		text-align: left;
+		font-size: 1rem;
+		cursor: pointer;
+		transition: background-color 0.2s ease;
+	}
+	.filter-item:hover {
+		background-color: #dcdcdc;
+	}
 
-        label{
-            cursor: pointer;
-        }
+	/* Niveau actif visuellement */
+	.filter-item.active {
+		background-color: #cfcfcf;
+		font-weight: 700;
+	}
 
-        input[id^="id-"]:checked+ label{
-            font-weight: 700;
-        }
-    }
-
-
-
-
+	/* Ligne séparatrice */
+	.divider {
+		height: 1px;
+		margin: 1rem 0;
+		background-color: #b5b5b5;
+	}
 </style>

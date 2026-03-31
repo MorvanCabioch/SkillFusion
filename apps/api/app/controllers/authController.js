@@ -96,12 +96,18 @@ export async function login(req, res) {
 	}
 }
 
-// Fonction pour récupérer les informations d'un utilisateur
-// Version provisoire en attendant une vraie authentification (JWT / middleware)
-export async function getMe(req, res) {
+// Fonction pour récupérer les informations d'un utilisateur par son id
+export async function getUserById(req, res) {
 	try {
 		// Récupération de l'id depuis les paramètres
 		const id = Number(req.params.id);
+
+		// Vérification simple
+		if (!id) {
+			return res.status(400).json({
+				error: "Id invalide"
+			});
+		}
 
 		// Recherche de l'utilisateur en base
 		const user = await User.findByPk(id);
@@ -113,14 +119,138 @@ export async function getMe(req, res) {
 			});
 		}
 
+		// On enlève les données sensibles / inutiles
+		const { password, role, ...safeUser } = user.dataValues;
+
 		// Retour des données utilisateur
-		res.status(200).json(user);
+		res.status(200).json(safeUser);
 
 	} catch (error) {
 		// Gestion des erreurs serveur
 		console.error(error);
 		res.status(500).json({
 			error: 'Erreur serveur lors de la récupération du profil'
+		});
+	}
+}
+
+// Fonction pour changer le mot de passe d'un utilisateur
+export async function updatePassword(req, res) {
+	try {
+		// récupère l'id dans l'url
+		const id = Number(req.params.id);
+
+		// récupère les mots de passe envoyés par le front
+		const { currentPassword, newPassword } = req.body;
+
+		// vérifie que l'id est valide
+		if (!id) {
+			return res.status(400).json({
+				error: 'Id invalide'
+			});
+		}
+
+		// vérifie que les champs sont remplis
+		if (!currentPassword || !newPassword) {
+			return res.status(400).json({
+				error: 'Ancien mot de passe et nouveau mot de passe obligatoires'
+			});
+		}
+
+		// cherche l'utilisateur
+		const user = await User.findByPk(id);
+
+		// si user introuvable
+		if (!user) {
+			return res.status(404).json({
+				error: 'Utilisateur introuvable'
+			});
+		}
+
+		// vérifie l'ancien mot de passe
+		// ici on compare en clair car votre auth actuelle est simple
+		if (user.password !== currentPassword) {
+			return res.status(401).json({
+				error: 'Mot de passe actuel incorrect'
+			});
+		}
+
+		// empêche de remettre exactement le même mot de passe
+		if (currentPassword === newPassword) {
+			return res.status(400).json({
+				error: 'Le nouveau mot de passe doit être différent de l’ancien'
+			});
+		}
+
+		// met à jour le mot de passe
+		user.password = newPassword;
+
+		// sauvegarde en base
+		await user.save();
+
+		// réponse succès
+		return res.status(200).json({
+			message: 'Mot de passe mis à jour avec succès'
+		});
+	} catch (error) {
+		console.error(error);
+		return res.status(500).json({
+			error: 'Erreur serveur lors du changement de mot de passe'
+		});
+	}
+}
+
+// Fonction pour modifier le profil utilisateur
+export async function updateUser(req, res) {
+	try {
+		// récupère l'id dans l'url
+		const id = Number(req.params.id);
+
+		// récupère le username envoyé par le front
+		const { username } = req.body;
+
+		// vérifie que l'id est valide
+		if (!id) {
+			return res.status(400).json({
+				error: 'Id invalide'
+			});
+		}
+
+		// vérifie que le username est présent
+		if (!username) {
+			return res.status(400).json({
+				error: 'Le username est obligatoire'
+			});
+		}
+
+		// cherche l'utilisateur
+		const user = await User.findByPk(id);
+
+		// si l'utilisateur n'existe pas
+		if (!user) {
+			return res.status(404).json({
+				error: 'Utilisateur introuvable'
+			});
+		}
+
+		// met à jour le username
+		user.username = username;
+
+		// sauvegarde en base
+		await user.save();
+
+		// retire les données sensibles / inutiles
+		const { password, role, ...safeUser } = user.dataValues;
+
+		// renvoie le user mis à jour
+		return res.status(200).json({
+			message: 'Profil mis à jour avec succès',
+			data: safeUser
+		});
+	} catch (error) {
+		console.error(error);
+		return res.status(500).json({
+			error: 'Erreur serveur lors de la mise à jour du profil'
 		});
 	}
 }
