@@ -62,7 +62,6 @@
 		<nav class="main-nav" aria-label="Navigation principale">
 			<a href="/">Accueil</a>
 			<a href="/cours">Cours</a>
-			<a href="/forum">Forum</a>
 		</nav>
 
 		<!-- profil utilisateur -->
