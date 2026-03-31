@@ -207,8 +207,8 @@ export async function updateUser(req, res) {
 		// récupère l'id dans l'url
 		const id = Number(req.params.id);
 
-		// récupère le username envoyé par le front
-		const { username } = req.body;
+		// récupère les données envoyées par le front
+		const { username, image } = req.body;
 
 		// vérifie que l'id est valide
 		if (!id) {
@@ -217,10 +217,10 @@ export async function updateUser(req, res) {
 			});
 		}
 
-		// vérifie que le username est présent
-		if (!username) {
+		// vérifie qu'au moins une donnée est envoyée
+		if (!username && !image) {
 			return res.status(400).json({
-				error: 'Le username est obligatoire'
+				error: 'Aucune donnée à modifier'
 			});
 		}
 
@@ -234,8 +234,14 @@ export async function updateUser(req, res) {
 			});
 		}
 
-		// met à jour le username
-		user.username = username;
+		// met à jour les champs si envoyés
+		if (username) {
+			user.username = username;
+		}
+
+		if (image) {
+			user.image = image;
+		}
 
 		// sauvegarde en base
 		await user.save();
