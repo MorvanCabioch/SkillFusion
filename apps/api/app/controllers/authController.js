@@ -67,17 +67,18 @@ export async function login(req, res) {
 			where: { mail }
 		});
 
+        
 		// Si l'utilisateur n'existe pas
 		if (!user) {
-			return res.status(404).json({
-				error: 'Utilisateur introuvable'
+			return res.status(401).json({
+				error: 'Utilisateur ou mot de passe incorrect'
 			});
 		}
 
 		// Vérification simple du mot de passe 
 		if (user.password !== password) {
 			return res.status(401).json({
-				error: 'Mot de passe incorrect'
+				error: 'Utilisateur ou mot de passe incorrect'
 			});
 		}
 

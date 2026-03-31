@@ -13,12 +13,6 @@
         return categories
     });
 
-
-
-
-
-
-
 //######################################
 // Fonction formulaire > Envoie du fichier vidéo à Vimeo
 // Fonctions pour créer le cours avec notre API interne
@@ -144,27 +138,9 @@
 <!-- html -->
 
 
-<main class="create-lesson-page">
+<div class="create-lesson-page">
     <h2 class="page-title">Créer votre <span>cours</span></h2>
     <div class="page-content">
-    <!-- navbar du menu de l'utilisateur  -->
-        <div>
-            <nav class="navbar">
-                <h3 class="title-navbar">Membre</h3>
-                <ul>
-                    <li><a href="#">Mes cours</a></li>
-                    <li><a href="#">Profil</a></li>
-                    <li><a href="#">Email</a></li>
-                    <li><a href="#">Mot de passe</a></li>
-                </ul>
-                <h3 class="title-navbar">Instructeur</h3>
-                <ul>
-                    <li><a href="#">Mes cours</a></li>
-                    <li><a href="#">Créer un cours</a></li>
-                </ul>
-            </nav>
-        </div>
-
         <!-- formulaire de création d'un cours -->
         <div class="form-container">
             <form onsubmit={handleSubmit} class="form">
@@ -215,7 +191,7 @@
             </form>
         </div>
     </div>
-</main>
+</div>
 
 <style>
 @import "../../styles/variables.css";
@@ -236,11 +212,46 @@
         text-align: center;
         span{
             background-color: var(--color-primary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 1rem;
         }
     }
+
+    button{
+                    background-color: var(--color-primary);
+                    border: none;
+                    font-weight: bold;
+                    border-radius: 0.5rem;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    padding: 0.5rem 2rem;
+                }
     @media (max-width: 801px){
-        .navbar{
-            visibility: hidden;
+
+        .form-container{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin: auto;
+            background-color: var(--color-light);
+            border-radius: 1rem;
+            
+            .form{
+                margin: 1.2rem;
+                
+            }
+        input{
+            padding: 0.3rem;
+        }
+        }
+
+        .part-one, div{
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+        }
+        .part-two{
+            padding: 1rem 0 2rem;
         }
     }
 
@@ -249,38 +260,6 @@
     @media (min-width: 801px){
 
         /* Organisation des contenus de la page */
-        .page-content{
-            display: flex;
-            flex-direction: row;
-        }
-
-        /* Style de la navbar */
-        .navbar{
-            background-color: var(--color-light);
-            padding: 0  1rem;
-            min-width: 7rem;
-            border-radius: 1rem;
-            padding: 1rem;
-            .title-navbar{
-                text-align: center;
-                font-weight: 700;
-                font-size: 1.3rem;
-                margin: 0;
-            }
-            ul{
-                padding: 0;
-                margin: 0;
-            }
-            li{
-                list-style-type: none;
-                text-align: center;
-                a{
-                    text-decoration: none;
-                    color: var(--color-darker );
-                }
-            }
-
-        }
 
         .form-container{
             display: flex;
@@ -330,15 +309,6 @@
             .button-zone{
                 display: flex;
                 flex-direction: row-reverse;
-                button{
-                    background-color: var(--color-primary);
-                    border: none;
-                    font-weight: bold;
-                    border-radius: 0.5rem;
-                    font-size: 1rem;
-                    cursor: pointer;
-                    padding: 0.5rem 2rem;
-                }
             }
         }
     }
