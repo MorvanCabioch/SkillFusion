@@ -44,6 +44,10 @@
 		padding: 1rem 2rem 4rem;
 		font-family: Helvetica, Arial, sans-serif;
 		background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
 	}
 
     /* =========================
@@ -70,12 +74,6 @@
 		background-color: #ffb724;
 	}
 
-	.hero p {
-		margin: 0;
-		color: #000000;
-		font-size: 1.3rem;
-		font-weight: 400;
-	}
     form {
         display: flex;
         flex-direction: column;
@@ -89,7 +87,7 @@
         border-radius: 10px;
         border: 1px solid #e2e2e2;
         font: 1rem;
-        padding-left: ;
+        padding-left: 1rem;
     }
     input::placeholder {
     color: gray;
@@ -101,7 +99,7 @@
         background-color: #ffb724;
         border: 1px solid #e2e2e2;
         width: 30vh;
-        height: 5vh;
+        height: 8vh;
         border-radius: 10px;
         font-size: 1rem;
     }
@@ -122,7 +120,20 @@
 /* Responsive */
 /* mobile */
 @media (max-width: 767px) {
-
+    .form {
+        width: 80vh;
+    }
+    input {
+        width: 100%;
+        height: 40px;
+    }
+	.video-infos{
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+    .hero h1{
+        font-size: 3rem;
+    }
 }
-
 </style>
