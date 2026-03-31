@@ -64,7 +64,7 @@ onMount(
 		<!-- Vidéo player-->
         {console.log("link",lesson?.video_link)}
 		<section class="video-player">
-			<VimeoPlayer id={lesson.video_link}/>
+			<VimeoPlayer id="https://vimeo.com/1177333672"/>
 			<!-- 	<img class="thumbnail" src={videoThumbnail} alt="Miniature vidéo" /> -->
 		</section>
 	</article>

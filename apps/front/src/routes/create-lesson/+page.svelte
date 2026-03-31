@@ -166,53 +166,54 @@
         </div>
 
         <!-- formulaire de création d'un cours -->
-
-        <form onsubmit={handleSubmit} class="form">
-            <div class="part-one">
-                <!-- Titre -->
-                <div>   
-                    <label for="title">Titre</label>
-                    <input bind:value={title} id="title" type="text" required="true"> 
+        <div class="form-container">
+            <form onsubmit={handleSubmit} class="form">
+                <div class="part-one">
+                    <!-- Titre -->
+                    <div>   
+                        <label for="title">Titre</label>
+                        <input bind:value={title} id="title" type="text" required="true"> 
+                    </div>
+                    <!-- categorie -->
+                    <div> 
+                        <label for="cat">Catégorie</label>
+                        <select bind:value={selected} id="cat" required="true">
+                        {#each categories as  category}
+                        <option value={category}>{category.name}</option>
+                        {/each}
+                        </select>
+                        {console.log("selected", selected)}
+                    
+                    </div>
+                    <!-- Difficulté -->
+                    <div> 
+                        <label for="difficulty">Difficulté</label>
+                        <input bind:value={difficulty} id="difficulty" type="text" required="true">
+                    </div>
                 </div>
-                <!-- categorie -->
-                <div> 
-                    <label for="cat">Catégorie</label>
-                    <select bind:value={selected} id="cat" required="true">
-                    {#each categories as  category}
-                    <option value={category}>{category.name}</option>
-                    {/each}
-                    </select>
-                    {console.log("selected", selected)}
-                
+                <div class=part-two>
+                <!-- Description -->
+                    <div>
+                        <label for="desc">Description</label>
+                        <textarea  id="desc" bind:value={description} required="true"></textarea>
+                    </div>
+                    <!-- Vidéo -->
+                    <div>
+                        <!-- Ajouter le fichier manuellement -->
+                        <label for="video-file">Fichier vidéo</label>
+                        <input id="video-file" type="file" name="file_data"accept="video/*" onchange={handleFileChange} required="true">
+                    </div>
+                    <!-- Entrer l'URL manuellement -->
+                    <!-- <div>
+                        <label for="video-url">URL de la vidéo</label>
+                        <input id="video-url" type="url" required="true">
+                    </div> -->
                 </div>
-                <!-- Difficulté -->
-                <div> 
-                    <label for="difficulty">Difficulté</label>
-                    <input bind:value={difficulty} id="difficulty" type="text" required="true">
+                <div class="button-zone">
+                    <button>Ajouter</button>
                 </div>
-            </div>
-            <div class=part-two>
-            <!-- Description -->
-                <div>
-                    <label for="desc">Description</label>
-                    <textarea  id="desc" bind:value={description} required="true"></textarea>
-                </div>
-                <!-- Vidéo -->
-                <div>
-                    <!-- Ajouter le fichier manuellement -->
-                    <label for="video-file">Fichier vidéo</label>
-                    <input id="video-file" type="file" name="file_data"accept="video/*" onchange={handleFileChange} required="true">
-                </div>
-                <!-- Entrer l'URL manuellement -->
-                <!-- <div>
-                    <label for="video-url">URL de la vidéo</label>
-                    <input id="video-url" type="url" required="true">
-                </div> -->
-            </div>
-            <div class="button-zone">
-                <button>Ajouter</button>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
 </main>
 
@@ -221,10 +222,12 @@
 
     /* CSS page globale */
     .create-lesson-page{
+        
         font-family: Helvetica, Arial, sans-serif;
         display: flex;
         flex-direction: column;
         margin-bottom: 3rem;
+        font-size: 1.3rem;
     }
 
     /* Titre de la page */
@@ -235,88 +238,107 @@
             background-color: var(--color-primary);
         }
     }
-
-    /* Organisation des contenus de la page */
-    .page-content{
-        display: flex;
-        flex-direction: row;
+    @media (max-width: 801px){
+        .navbar{
+            visibility: hidden;
+        }
     }
 
-    /* Style de la navbar */
-    .navbar{
-        background-color: var(--color-light);
-        padding: 0  1rem;
-        min-width: 7rem;
-        border-radius: 1rem;
-        padding: 1rem;
-        .title-navbar{
-            text-align: center;
-            font-weight: 700;
-            font-size: 1.3rem;
-            margin: 0;
-        }
-        ul{
-            padding: 0;
-            margin: 0;
-        }
-        li{
-            list-style-type: none;
-            text-align: center;
-            a{
-                text-decoration: none;
-                color: var(--color-darker );
-            }
-        }
 
-    }
+    /* CSS pour laptop et tablette */
+    @media (min-width: 801px){
 
-    /* Style formulaire */
-    .form{
-        display: flex;
-        flex-direction: column;
-        margin:  0 3rem 3rem 3rem;
-        padding: 3rem;
-        gap: 1rem;
-        background-color: var(--color-light);
-        border-radius: 1rem;
-        label, input{
-            display: block;
-            border: 0;
-            width: 100%;
-        }
-        input{
-            padding: 0.3rem;
-        }
-
-        .part-one{
+        /* Organisation des contenus de la page */
+        .page-content{
             display: flex;
-            gap: 1rem;
+            flex-direction: row;
         }
-        .part-two{
+
+        /* Style de la navbar */
+        .navbar{
+            background-color: var(--color-light);
+            padding: 0  1rem;
+            min-width: 7rem;
+            border-radius: 1rem;
+            padding: 1rem;
+            .title-navbar{
+                text-align: center;
+                font-weight: 700;
+                font-size: 1.3rem;
+                margin: 0;
+            }
+            ul{
+                padding: 0;
+                margin: 0;
+            }
+            li{
+                list-style-type: none;
+                text-align: center;
+                a{
+                    text-decoration: none;
+                    color: var(--color-darker );
+                }
+            }
+
+        }
+
+        .form-container{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin: auto;
+        }
+
+        /* Style formulaire */
+        .form{
             display: flex;
             flex-direction: column;
+            justify-content: space-around;
+            margin: auto;
+            padding: 3rem;
             gap: 1rem;
-            
-        }
+            background-color: var(--color-light);
+            border-radius: 1rem;
+            max-width: 600px; 
+            label, input{
+                display: block;
+                border: 0;
+                width: 100%;
+            }
+            input{
+                padding: 0.3rem;
+            }
 
-        #desc{
-            width: 100%;
-            height: 2rem;
-            max-height: 5rem;
-        }
-            
+            .part-one{
+                display: flex;
+                gap: 1rem;
+            }
+            .part-two{
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                
+            }
 
-        .button-zone{
-            display: flex;
-            flex-direction: row-reverse;
-            button{
-                background-color: var(--color-primary);
-                border: none;
-                font-weight: bold;
-                border-radius: 0.5rem;
-                font-size: 1rem;
-                cursor: pointer;
-                padding: 0.5rem 2rem;
+            #desc{
+                width: 100%;
+                height: 2rem;
+                max-height: 5rem;
+            }
+                
+
+            .button-zone{
+                display: flex;
+                flex-direction: row-reverse;
+                button{
+                    background-color: var(--color-primary);
+                    border: none;
+                    font-weight: bold;
+                    border-radius: 0.5rem;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    padding: 0.5rem 2rem;
+                }
             }
         }
     }
