@@ -58,6 +58,10 @@ console.log('password :', userPassword);
 
 			// debug temporaire pour vérifier ce qu'on récupère
 			console.log('Utilisateur connecté :', result.data);
+
+			// redirection vers la page de profil de l'utilisateur connecté
+			goto(`/users/${result.data.id}`);
+			
 		} catch (err) {
 			// en cas d'erreur, on affiche le message
 			console.error(err);
