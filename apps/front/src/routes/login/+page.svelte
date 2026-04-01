@@ -16,9 +16,9 @@
 	async function handleSubmit(e) {
 		// empêche le rechargement HTML classique de la page
 		e.preventDefault();
-        console.log('submit lancé');
-console.log('email :', userEmail);
-console.log('password :', userPassword);
+		console.log('submit lancé');
+		console.log('email :', userEmail);
+		console.log('password :', userPassword);
 
 		// on reset les anciens messages avant une nouvelle tentative
 		error = '';
@@ -61,7 +61,6 @@ console.log('password :', userPassword);
 
 			// redirection vers la page de profil de l'utilisateur connecté
 			goto(`/users/${result.data.id}`);
-			
 		} catch (err) {
 			// en cas d'erreur, on affiche le message
 			console.error(err);
@@ -95,13 +94,13 @@ console.log('password :', userPassword);
 				{/if}
 			</button>
 		</form>
-        {#if error}
-	<p class="error-message">{error}</p>
-{/if}
+		{#if error}
+			<p class="error-message">{error}</p>
+		{/if}
 
-{#if success}
-	<p class="success-message">{success}</p>
-{/if}
+		{#if success}
+			<p class="success-message">{success}</p>
+		{/if}
 		<h2 class="forgot_password" href="/forgotpassword">Mot de passe oublié?</h2>
 	</main>
 </section>
