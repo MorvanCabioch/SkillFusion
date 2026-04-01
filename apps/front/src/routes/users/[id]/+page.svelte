@@ -129,6 +129,7 @@
 		display: flex;
 		gap: 1rem;
 		flex-wrap: wrap;
+		width: 100%;
 	}
 
 	.primary-action,
@@ -143,6 +144,7 @@
 		font-weight: 700;
 		text-decoration: none;
 		cursor: pointer;
+		box-sizing: border-box;
 	}
 
 	.primary-action {
@@ -201,6 +203,7 @@
 
 		.actions {
 			flex-direction: column;
+			width: 100%;
 		}
 
 		.primary-action,
