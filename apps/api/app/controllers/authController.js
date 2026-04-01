@@ -1,6 +1,17 @@
 // Import du modèle User Sequelize
 import { User } from '../../models/user.model.js';
 
+import argon2 from 'argon2';
+
+// Petite fonction utilitaire pour retirer les données sensibles
+function getSafeUser(user) {
+	// On récupère les données brutes Sequelize
+	const { password, ...safeUser } = user.dataValues;
+
+	// On retourne uniquement les infos autorisées
+	return safeUser;
+}
+
 // Fonction pour inscrire un utilisateur
 export async function register(req, res) {
 	try {
@@ -24,20 +35,25 @@ export async function register(req, res) {
 				error: 'Utilisateur déjà existant'
 			});
 		}
+		// Hash du mot de passe AVANT l'enregistrement en base
+
+		const hashedPassword = await argon2.hash(password);
 
 		// Création du nouvel utilisateur en base de données
 		const newUser = await User.create({
 			username,
 			mail,
-			password,
+			password: hashedPassword,
 			image: image || "#", // valeur par défaut si non fournie
 			role: role || "user" // rôle par défaut
 		});
+		// On enlève le mot de passe dans la réponse API
+		const safeUser = getSafeUser(newUser);
 
 		// Réponse de succès
 		res.status(201).json({
 			message: 'Utilisateur inscrit avec succès',
-			data: newUser
+			data: safeUser
 		});
 
 	} catch (error) {
@@ -67,7 +83,7 @@ export async function login(req, res) {
 			where: { mail }
 		});
 
-        
+
 		// Si l'utilisateur n'existe pas
 		if (!user) {
 			return res.status(401).json({
@@ -75,17 +91,24 @@ export async function login(req, res) {
 			});
 		}
 
-		// Vérification simple du mot de passe 
-		if (user.password !== password) {
+		// Vérification du mot de passe avec argon2
+		// password = celui tapé par l'utilisateur
+		// user.password = le hash stocké en base
+		const isPasswordValid = await argon2.verify(user.password, password);
+
+		if (!isPasswordValid) {
 			return res.status(401).json({
 				error: 'Utilisateur ou mot de passe incorrect'
 			});
 		}
 
+		// On retire le mot de passe avant de renvoyer l'utilisateur
+		const safeUser = getSafeUser(user);
+
 		// Réponse de succès
 		res.status(200).json({
 			message: 'Connexion réussie',
-			data: user
+			data: safeUser
 		});
 
 	} catch (error) {
@@ -120,9 +143,8 @@ export async function getUserById(req, res) {
 			});
 		}
 
-		// On enlève les données sensibles / inutiles
-		const { password, role, ...safeUser } = user.dataValues;
-
+		// On enlève les données sensibles 
+		const safeUser = getSafeUser(user);
 		// Retour des données utilisateur
 		res.status(200).json(safeUser);
 
@@ -168,9 +190,12 @@ export async function updatePassword(req, res) {
 			});
 		}
 
+		// Vérifie l'ancien mot de passe avec argon2
+		const isCurrentPasswordValid = await argon2.verify(user.password, currentPassword);
+
 		// vérifie l'ancien mot de passe
 		// ici on compare en clair car votre auth actuelle est simple
-		if (user.password !== currentPassword) {
+		if (!isCurrentPasswordValid) {
 			return res.status(401).json({
 				error: 'Mot de passe actuel incorrect'
 			});
@@ -183,8 +208,11 @@ export async function updatePassword(req, res) {
 			});
 		}
 
-		// met à jour le mot de passe
-		user.password = newPassword;
+		// Hash du nouveau mot de passe avant sauvegarde
+		const hashedNewPassword = await argon2.hash(newPassword);
+
+		// met à jour le mot de passe hashé
+		user.password = hashedNewPassword;
 
 		// sauvegarde en base
 		await user.save();
@@ -246,9 +274,8 @@ export async function updateUser(req, res) {
 		// sauvegarde en base
 		await user.save();
 
-		// retire les données sensibles / inutiles
-		const { password, role, ...safeUser } = user.dataValues;
-
+		// Retire les données sensibles
+		const safeUser = getSafeUser(user);
 		// renvoie le user mis à jour
 		return res.status(200).json({
 			message: 'Profil mis à jour avec succès',
