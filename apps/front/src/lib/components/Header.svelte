@@ -15,14 +15,14 @@
 	// Liens de navigation pour le menu mobile
 	const navigationLinks = [
 		{ name: 'Accueil', href: '/' },
-		{ name: 'Cours', href: '/cours' }
+		{ name: 'Cours', href: '/lessons' },
 	];
 
 	// Liens user
 	const accountLinks = $derived(
 		isLoggedIn && connectedUser
 			? [
-					{ name: 'Mon compte', href: `/users/${connectedUser.id}` },
+					{ name: 'Mon compte', href: `/users/${id}` },
 					{ name: 'Mes cours', href: '/mes-cours' },
 					{ name: 'Déconnexion', href: '#' }
 				]
@@ -80,7 +80,7 @@
 		<!-- navigation -->
 		<nav class="main-nav" aria-label="Navigation principale">
 			<a href="/">Accueil</a>
-			<a href="/cours">Cours</a>
+			<a href="/lessons">Cours</a>
 		</nav>
 
 		<!-- profil utilisateur -->
