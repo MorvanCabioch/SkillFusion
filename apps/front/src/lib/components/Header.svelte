@@ -76,7 +76,7 @@
 		connectedUser = null;
 		isLoggedIn = false;
 		isMenuOpen = false;
-		goto('/');
+		goto('/login');
 	}
 </script>
 

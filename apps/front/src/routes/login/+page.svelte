@@ -101,8 +101,7 @@
 		{#if success}
 			<p class="success-message">{success}</p>
 		{/if}
-		<h2 class="forgot_password" href="/forgotpassword">Mot de passe oublié?</h2>
-	</main>
+		
 </section>
 
 <style>
