@@ -288,3 +288,23 @@ export async function updateUser(req, res) {
 		});
 	}
 }
+
+// Fonction pour récupéré la liste des video créé par le user  connecté. 
+export async function getVideosByCreator(req, res){
+
+        const userConnected = req.user.id//récupéré le user id  qui est connecté. 
+
+        const lessons = await Lesson.findAll({
+            where: {creator_id: userConnected},
+            include: [{model:Category, as: 'category', attributes: ['name']}]
+        });
+
+        if (lessons.length===0){
+            return res.status(404).json({message: "Vous n'avez pas encore créer de cours"})
+
+        }else if (Number(req.params.id) !== req.user.id){
+            return res.status(403).json({error:"Accès refusé"})
+        }else{
+            return res.status(200).json(lessons);
+        }
+}
