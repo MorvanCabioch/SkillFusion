@@ -18,17 +18,27 @@
 		{ name: 'Cours', href: '/lessons' },
 	];
 
+
+    onMount(() => {
+		const storedUser = localStorage.getItem('user');
+
+		if (storedUser) {
+			connectedUser = JSON.parse(storedUser);
+			isLoggedIn = true;
+		}
+	});
+
 	// Liens user
 	const accountLinks = $derived(
 		isLoggedIn && connectedUser
 			? [
-					{ name: 'Mon compte', href: `/users/${id}` },
+					{ name: 'Mon compte', href: `/users/${connectedUser.id}` },
 					{ name: 'Mes cours', href: '/mes-cours' },
 					{ name: 'Déconnexion', href: '#' }
 				]
 			: [
 					{ name: 'Connexion', href: '/login' },
-					{ name: 'Inscription', href: '/signup' }
+					{ name: 'Inscription', href: '/register' }
 				]
 	);
 
@@ -109,7 +119,7 @@
 				</button>
 			{:else}
 				<a class="login" href="/login">Connexion</a>
-				<a class="signup" href="/signup">Inscription</a>
+				<a class="signup" href="/register">Inscription</a>
 			{/if}
 		</div>
 

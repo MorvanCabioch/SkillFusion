@@ -1,24 +1,12 @@
 <script>
 	import { onMount } from "svelte";
 
-// Récupération des informations pour le select catégorie
-    // initialisation sans valeur
+// initialisation de variables sans valeur
+
+    // Variables du select
     let selected = $state();
     let categories = $state([]);
-
-    onMount(async ()=>{
-        const response = await fetch('http://localhost:3000/categories');
-        const data = await response.json();;   
-        categories = data;   
-        return categories
-    });
-
-//######################################
-// Fonction formulaire > Envoie du fichier vidéo à Vimeo
-// Fonctions pour créer le cours avec notre API interne
-//######################################
-
-// Initialisation des variables pour remplir le formulaire de creation de cours
+    // Variable pour la création du cours
     let id ;
     let title = $state();
     let description = $state();
@@ -28,7 +16,22 @@
     let creator_id = $state();
     let vimeoToken = import.meta.env.VITE_VIMEO_TOKEN;
 
-    // Récupération du fichier vidéo du formulaire
+    onMount(async ()=>{
+        // Récupération des catégories pour le select catégorie
+        const response = await fetch('http://localhost:3000/categories');
+        const data = await response.json();;   
+        categories = data;   
+
+        // Récupération de l'utilisateur connecté depuis le localStorage pour le définir comme createur de la vidéo
+        const storedUser = localStorage.getItem('user');
+        if (storedUser) {
+            const user = JSON.parse(storedUser);
+            creator_id = user.id;
+            
+        }
+    });
+
+    // Récupération du fichier vidéo du formulaire pour l'envoyer a vimeo
     function handleFileChange (event){
         videoFile=event.target.files[0];
     }
@@ -104,7 +107,7 @@
             difficulty: difficulty,
             category_id: selected.id,
             video_link: videoLink,
-            creator_id: 1  // Id de test, il faudra extraire l'id du user connecté une fois la page connexion mise en place
+            creator_id: creator_id  // Id de l'utilisateur connecté
         };
 
         // Envoyer l'objet lesson à noter api

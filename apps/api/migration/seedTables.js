@@ -1,4 +1,6 @@
-import {Lesson, User, Category, ForumPost, ForumComment, sequelize } from "../models/index.js"
+import {Lesson, User, Category, ForumPost, ForumComment, sequelize } from "../models/index.js";
+import argon2 from 'argon2';
+
 
 seedDatabase();
 
@@ -18,16 +20,16 @@ async function seedDatabase () {
     const user1 = await User.create(
         {username:"user1",
         mail:"user1@test.com",
-        password:"1234",
-        image: "#",
-        role:"user"}
+        password: await argon2.hash("user1"),
+        image: "#"
+    }
     );
     const user2 = await User.create(
         {username:"user2",
         mail:"user2@test.com",
-        password:"12345",
-        image: "#",
-        role:"proffessor"}
+        password:await argon2.hash("user2"),
+        image: "#"
+    }
     );
 
     // Creation des lessons
@@ -47,33 +49,8 @@ async function seedDatabase () {
         video_link:"https://vimeo.com/1177333672",
         creator_id: user2.id,
         category_id: category2.id}
-    ]);
+    ])
 
-    // Creation des ForumPost
-    console.log("Création des ForumPost")
-    const ForumPost1 = await ForumPost.create({
-        message: "Quelqu'un a un tuto pour planter des clous ?",
-        user_id: user2.id
-    })
-    const ForumPost2 = await ForumPost.create({
-        message: "Quelqu'un a un tuto pour boucher un évier ?",
-        user_id: user1.id
-    })
-
-
-    // Création des ForumComment
-    console.log("Création des ForumComment")
-
-    const ForumComment1= await ForumComment.create({
-        message: "Va sur la page de menuiserie, il y a un tuto pour planter un clou",
-        user_id: user1.id,
-        post_id: ForumPost1.id
-    })
-    const ForumComment2= await ForumComment.create({
-        message: "Boucher un évier ? Mais pourquoi tu voudrais boucher un évier ?",
-        user_id: user2.id,
-        post_id: ForumPost2.id
-    })
     await sequelize.close();
 }
 

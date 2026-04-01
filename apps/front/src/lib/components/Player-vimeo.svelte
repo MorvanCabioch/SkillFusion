@@ -31,14 +31,6 @@
 
 <div class="video" bind:this={container}></div>
 
-<!-- Intégrer le code suivant dans la pplage ou le lecteur sera affiché :  -->
-<!-- 
-<script>
-    import VimeoPlayer from './VimeoPlayer.svelte';
-</script>
-
-<VimeoPlayer id={1176916731} /> -->
-
 
 <style>
 .video {

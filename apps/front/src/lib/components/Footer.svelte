@@ -39,7 +39,7 @@
 			<h3>Mentions légales</h3>
 			<nav>
 				<ul>
-					<li><a href="/conditions">Conditions Générales</a></li>
+					<li><a href="/cgu">Conditions Générales d'utilisation</a></li>
 				</ul>
 			</nav>
 		</section>
@@ -83,8 +83,6 @@
 	}
 
 	
-	
-
 	.footer-column h3 {
 		margin: 0 0 1.5rem;
 		color: #000000;
