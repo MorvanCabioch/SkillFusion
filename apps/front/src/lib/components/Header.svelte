@@ -1,4 +1,6 @@
 <script>
+	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	//import du logo
 	import logo from '$lib/assets/logo.svg';
 
@@ -8,6 +10,8 @@
 	// Etat utilisateur connecté ou non
 	let isLoggedIn = $state(false);
 
+	let connectedUser = $state(null);
+
 	// Liens de navigation pour le menu mobile
 	const navigationLinks = [
 		{ name: 'Accueil', href: '/' },
@@ -16,11 +20,11 @@
 
 	// Liens user
 	const accountLinks = $derived(
-		isLoggedIn
+		isLoggedIn && connectedUser
 			? [
 					{ name: 'Mon compte', href: `/users/${id}` },
 					{ name: 'Mes cours', href: '/mes-cours' },
-					{ name: 'Déconnexion', href: '/logout' }
+					{ name: 'Déconnexion', href: '#' }
 				]
 			: [
 					{ name: 'Connexion', href: '/login' },
@@ -34,6 +38,14 @@
 		{ name: 'Mentions légales', href: '/mentions-legales' }
 	];
 
+	onMount(() => {
+		const storedUser = localStorage.getItem('user');
+
+		if (storedUser) {
+			connectedUser = JSON.parse(storedUser);
+			isLoggedIn = true;
+		}
+	});
 	// ouvre /ferme le menu burger
 	function toggleMenu() {
 		isMenuOpen = !isMenuOpen;
@@ -41,6 +53,13 @@
 	// Ferme le menu (clic sur lien ou overlay)
 	function closeMenu() {
 		isMenuOpen = false;
+	}
+	function handleLogout() {
+		localStorage.removeItem('user');
+		connectedUser = null;
+		isLoggedIn = false;
+		isMenuOpen = false;
+		goto('/');
 	}
 </script>
 
@@ -66,9 +85,11 @@
 
 		<!-- profil utilisateur -->
 		<div class="user-actions">
-			{#if isLoggedIn}
-				<a class="login" href="/users/{id}">Mon compte</a>
-				<a class="signup" href="/logout">Déconnexion</a>
+			{#if isLoggedIn && connectedUser}
+				<a class="login" href={`/users/${connectedUser.id}`}>Mon compte</a>
+				<button class="signup logout-button" type="button" onclick={handleLogout}>
+					Déconnexion
+				</button>
 			{:else}
 				<a class="login" href="/login">Connexion</a>
 				<a class="signup" href="/signup">Inscription</a>
@@ -124,11 +145,17 @@
 				<h2>UTILISATEUR</h2>
 
 				<ul>
-					{#each accountLinks as link (link.href)}
+					{#each accountLinks as link (link.name)}
 						<li>
-							<a href={link.href} onclick={closeMenu}>
-								{link.name}
-							</a>
+							{#if link.name === 'Déconnexion'}
+								<button type="button" class="mobile-link-button" onclick={handleLogout}>
+									{link.name}
+								</button>
+							{:else}
+								<a href={link.href} onclick={closeMenu}>
+									{link.name}
+								</a>
+							{/if}
 						</li>
 					{/each}
 				</ul>
@@ -221,7 +248,8 @@
 		gap: 0.75rem;
 	}
 
-	.user-actions a {
+	.user-actions a, 
+	.user-actions button {
 		padding: 0.75rem 1.25rem;
 		border-radius: 999px;
 		font-size: 0.95rem;
@@ -250,9 +278,28 @@
 		display: none;
 	}
 
-	.user-actions a:hover {
+	.user-actions a:hover,
+	.user-actions button:hover {
 		transform: translateY(-1px);
 		transition: transform 0.2s ease;
+	}
+
+	.logout-button {
+		border: none;
+		cursor: pointer;
+		font-family: inherit;
+	}
+
+	.mobile-link-button {
+		padding: 0;
+		border: none;
+		background: none;
+		color: #fff;
+		font-size: 1.15rem;
+		font-weight: 500;
+		font-family: inherit;
+		text-decoration: none;
+		cursor: pointer;
 	}
 
 	@media (max-width: 767px) {
