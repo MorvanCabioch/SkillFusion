@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
+	import { goto, afterNavigate } from '$app/navigation';
 	//import du logo
 	import logo from '$lib/assets/logo.svg';
 
@@ -48,20 +48,45 @@
 		{ name: 'Mentions légales', href: '/mentions-legales' }
 	];
 
-	// ouvre /ferme le menu burger
+	// Fonction pour relire l'utilisateur depuis le localStorage
+	function syncUserFromLocalStorage() {
+		const storedUser = localStorage.getItem('user');
+
+		if (storedUser) {
+			connectedUser = JSON.parse(storedUser);
+			isLoggedIn = true;
+		} else {
+			connectedUser = null;
+			isLoggedIn = false;
+		}
+	}
+
+
+		onMount(() => {
+		syncUserFromLocalStorage();
+	});
+
+	// Se relance après chaque navigation SvelteKit
+	afterNavigate(() => {
+		syncUserFromLocalStorage();
+	});
+
+	// Ouvre / ferme le menu burger
 	function toggleMenu() {
 		isMenuOpen = !isMenuOpen;
 	}
+
 	// Ferme le menu (clic sur lien ou overlay)
 	function closeMenu() {
 		isMenuOpen = false;
 	}
+
 	function handleLogout() {
 		localStorage.removeItem('user');
 		connectedUser = null;
 		isLoggedIn = false;
 		isMenuOpen = false;
-		goto('/');
+		goto('/login');
 	}
 </script>
 
