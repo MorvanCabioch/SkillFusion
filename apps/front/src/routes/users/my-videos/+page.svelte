@@ -44,21 +44,39 @@
 
 <!-- html -->
 
-    <section class="lessons">
-        {#if isLoading}
-            <p class="status-message">Chargement des cours...</p>
-        {:else if errorMessage}
-            <p class="error-message">{errorMessage}</p>
-        {:else if lesonsResponse.length === 0}
-            <p class="status-message">Aucun cours disponible.</p>
-        {:else}
-            {#each lesonsResponse as lesson (lesson.id)}
-                <Card {lesson} />
-            {/each}
-        {/if}
-    </section>
+    <div class="lesson-page">
+        <section class="lessons">
+            {#if isLoading}
+                <p class="status-message">Chargement des cours...</p>
+            {:else if errorMessage}
+                <p class="error-message">{errorMessage}</p>
+            {:else if lesonsResponse.length === 0}
+                <p class="status-message">Aucun cours disponible.</p>
+            {:else}
+                {#each lesonsResponse as lesson (lesson.id)}
+                    <Card {lesson} />
+                {/each}
+            {/if}
+        </section>
+    </div>
 
 <style>
+    .lesson-page {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 1.5rem 2rem 3rem;
+		font-family: Helvetica, Arial, sans-serif;
+		background-color: #fbf8fa;
+		box-sizing: border-box;
+		overflow-x: hidden;
+	}
 
+	.lessons {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+		align-items: start;
+		min-width: 0;
+	}
 
 </style>
