@@ -12,6 +12,7 @@ import authRouter from './app/routers/authRouter.js';
 import categoryRouter from './app/routers/categoryRouter.js';
 import lessonRouter from './app/routers/lessonRouter.js';
 import forumRouter from './app/routers/forumRouter.js';
+import { xss } from "express-xss-sanitizer";
 
 // On met ici on met en place l'application back
 
@@ -23,8 +24,10 @@ const PORT = process.env.PORT || 3000;
 // On met ici nos middelwares
 // L'app cors
 app.use(cors());
-// permet a expressd e lire les donnés json (Autoriser à envoyer des requêtes get,patch... )
+// permet a express de lire les donnés json (Autoriser à envoyer des requêtes get,patch... )
 app.use(express.json());
+// Protection contre les injections 
+app.use(xss());
 
 // On met en place les routes
 // Route de test

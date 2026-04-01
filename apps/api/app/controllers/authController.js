@@ -194,7 +194,7 @@ export async function updatePassword(req, res) {
 		const isCurrentPasswordValid = await argon2.verify(user.password, currentPassword);
 
 		// vérifie l'ancien mot de passe
-		// ici on compare en clair car votre auth actuelle est simple
+		// ici on compare en clair car l'auth actuelle est simple
 		if (!isCurrentPasswordValid) {
 			return res.status(401).json({
 				error: 'Mot de passe actuel incorrect'
