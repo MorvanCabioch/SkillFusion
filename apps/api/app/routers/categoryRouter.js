@@ -18,4 +18,3 @@ router.get('/:id', getCategoryById);
 
 // On exporte le router
 export default router;
-

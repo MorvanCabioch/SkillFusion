@@ -33,7 +33,7 @@
 		isLoggedIn && connectedUser
 			? [
 					{ name: 'Mon compte', href: `/users/me` },
-					{ name: 'Mes cours', href: '/mes-cours' },
+					{ name: 'Mes cours', href: '/users/me/my-lessons' },
 					{ name: 'Déconnexion', href: '#' }
 				]
 			: [

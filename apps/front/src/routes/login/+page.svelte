@@ -36,7 +36,7 @@
 				},
 				body: JSON.stringify({
 					// ATTENTION : le backend attend "mail" et pas "email"
-					email: userEmail,
+					mail: userEmail,
 					password: userPassword
 				})
 			});

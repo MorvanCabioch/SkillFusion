@@ -22,7 +22,7 @@ let errorMessage = $state('');
 // Récupération des infos du cours
 onMount(async function getLessonInfo() {
 	// Vérification de la présence du JWT dans le localStorage
-	const jwt = localStorage.getItem('jwt');
+	const jwt = localStorage.getItem('token');
 	if (!jwt) {
 		goto('/login');
 		return;

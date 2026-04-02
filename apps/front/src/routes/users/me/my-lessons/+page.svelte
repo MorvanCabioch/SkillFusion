@@ -17,7 +17,7 @@
     onMount( async () => {
         try {
             // Récupération du JWT
-            const jwt = localStorage.getItem("jwt");
+            const jwt = localStorage.getItem("token");
             if (!jwt) {
                 throw new Error("Non connecté");
             }
