@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from "svelte";
+    import Card from "$lib/components/Card.svelte";
 
 // Définition des variables
     // Variables de chargement de la page
@@ -15,19 +16,20 @@
     onMount( async () => {
         try{
             // Récupération de l'ID du user du local storage
-            const user = localStorage. getitem("user")
+            const user = localStorage.getItem("user")
             if (!user){
                 // Si le user est undefined, alors erreur
                 throw new Error("Non connecté")
             }
 
             // Appel vers l'api pour récupéré la liste des leçon du user connecté
-            const lesonsResponse = await fetch('http://localhost:3000/lessons/1/myvideos', {
+            const lesonsResponse = await fetch('http://localhost:3000/users/1/myLessons', {
                 method: 'GET', 
                 headers: {
                     "Content-Type": "application/json",
                 },
             }); 
+            console.log(lesonsResponse)
             if (!lesonsResponse.ok) throw new Error("Erreur API");
 
             lessons = await lesonsResponse.json()
@@ -50,10 +52,10 @@
                 <p class="status-message">Chargement des cours...</p>
             {:else if errorMessage}
                 <p class="error-message">{errorMessage}</p>
-            {:else if lesonsResponse.length === 0}
+            {:else if lessons.length === 0}
                 <p class="status-message">Aucun cours disponible.</p>
             {:else}
-                {#each lesonsResponse as lesson (lesson.id)}
+                {#each lessons as lesson (lesson.id)}
                     <Card {lesson} />
                 {/each}
             {/if}

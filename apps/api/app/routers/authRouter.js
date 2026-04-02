@@ -25,9 +25,7 @@ router.patch('/users/:id/password', updatePassword);
 // Route pour récupérer les infos d'un utilisateur par son id
 router.get('/users/:id', getUserById);
 
-// Route pour récupéré les lessons créé par un user pour alimenter la page myVideos
 
-router.get('/users/:id/myVideo', getVideosByCreator)
 
 // On exporte le router
 export default router;
