@@ -1,7 +1,54 @@
 // Import du modèle User Sequelize
-import { User } from '../../models/user.model.js';
+import { User } from "../../models/user.model.js";
+import argon2 from "argon2";
+import Joi from "joi";
 
-import argon2 from 'argon2';
+// FONCTION INSCRIPTION
+// on définis les régles pour les champs à rentrer
+export const userRegistrationSchema = Joi.object({
+	username: Joi.string().max(100).required().messages({
+		// Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
+		"string.empty": "Le pseudo est obligatoire", // Gère si username non renseigné (username = "")
+		"string.max": "Le pseudo ne doit pas dépasser 100 caractères", // Lui dis qu'il y'a une limite max de caractères
+		"any.required": "Le pseudo est obligatoire", // Gère si username non fournis dans la requete eviter bug ou forcer la requete a la main avec des outils tiers
+	}),
+	password: Joi.string().min(8).max(30).required().messages({
+		// Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
+		"string.empty": "Le mot de passe est obligatoire", // Gère si password non renseigné (password = "")
+		"string.min": "Le mot de passe doit contenir au moins 8 caractères", // Lui dis qu'il y'a une limite min de caractères
+		"string.max": "Le mot de passe ne doit pas dépasser 30 caractères", // Lui dis qu'il y'a une limite max de caractères
+		"any.required": "Le mot de passe est obligatoire", // Gère si password non fournis dans la requete eviter bug ou forcer la requete a la main avec des outils tiers
+	}),
+
+	mail: Joi.string().email().required().messages({
+		// Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
+		"string.empty": "L'email est obligatoire", // Gère si username non renseigné (email = "")
+		"string.email": "L'email n'est pas valide", // Verifie que le format de la string est ben un mail
+		"any.required": "L'email est obligatoire", // Gère si email non fournis dans la requete eviter bug ou forcer la requete a la main avec des outils tiers
+	}),
+});
+// On récupère le schema de joi et le req.body et on gère les erreurs de champs
+export function validateRegister(req, res, next) {
+	// On créé une constante qui récupére les errors les values prevenant de joi.
+	const { error, value } = userRegistrationSchema.validate(req.body, {
+		abortEarly: false, // Sert a ne pas s'arreter la premiere erreur côté joi
+		stripUnknown: true, // Sert a gérer si des champs pas définis dans le schema et les enleves
+	});
+	// Si il y 'a une erreur renvoyer une erreur 400
+	if (error) {
+		return res.status(400).json({
+			error: "Données invalides", // message global d'erreur
+			details: error.details.map((detail) => detail.message), // liste des messages d'erreur générés par Joi
+		});
+	} else {
+		// Si les données sont valides, on remplace req.body par les données nettoyées/validées
+		req.body = value;
+
+		// On passe au middleware ou controller suivant
+		next();
+	}
+}
+
 
 // Petite fonction utilitaire pour retirer les données sensibles
 function getSafeUser(user) {
