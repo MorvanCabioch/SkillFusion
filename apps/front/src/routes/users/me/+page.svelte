@@ -1,6 +1,5 @@
 <script>
 	import { onMount } from 'svelte';
-	import { page } from '$app/state';
 	import UserEditForm from './UserEditForm.svelte';
 	import UserCard from './UserCard.svelte';
 	import PasswordForm from './PasswordForm.svelte';
@@ -12,19 +11,29 @@
 
 	onMount(async () => {
 		try {
-			// on récupère l'id dans l'url
-			const id = page.params.id;
+			const token = localStorage.getItem('token');
+
+			if (!token) {
+				throw new Error('Vous devez être connecté');
+			}
+		
 
 			// appel API
-			const response = await fetch(`http://localhost:3000/auth/users/${id}`);
+			const response = await fetch(`http://localhost:3000/auth/users/me`, {
+				headers: {
+					Authorization: `Bearer ${token}`
+				}
+			});
+
+			const result = await response.json();
 
 			// si la réponse n'est pas OK, on déclenche une erreur
 			if (!response.ok) {
-				throw new Error('Impossible de récupérer le profil utilisateur');
+				throw new Error(result.error || 'Impossible de récupérer le profil utilisateur');
 			}
 
 			// on transforme la réponse en JSON
-			user = await response.json();
+			user = result.data;
 		} catch (err) {
 			console.error(err);
 			error = err.message;

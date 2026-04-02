@@ -111,11 +111,18 @@
             creator_id: creator_id  // Id de l'utilisateur connecté
         };
 
+        const jwt = localStorage.getItem("token");
+
+        if (!jwt){
+            throw new Error ('Vous devez être connecté');
+        }
+
         // Envoyer l'objet lesson à noter api
         const lessonResponse = await fetch('http://localhost:3000/lessons', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                Authorization: `Bearer ${jwt}`
             },
             body: JSON.stringify(lessonData),
         });
@@ -126,7 +133,7 @@
         if (lessonResponse.ok) {
             const newLesson = await lessonResponse.json();
             if (lessonResponse)
-            window.location.href=`http://localhost:5173/mylessons/`
+            window.location.href=`http://localhost:5173/users/me/my-lessons/`
             console.log('Leçon créée avec succès :', newLesson);
         } else {
             const error = await lessonResponse.json();

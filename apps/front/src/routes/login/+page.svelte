@@ -16,9 +16,9 @@
 	async function handleSubmit(e) {
 		// empêche le rechargement HTML classique de la page
 		e.preventDefault();
-		console.log('submit lancé');
-		console.log('email :', userEmail);
-		console.log('password :', userPassword);
+		// console.log('submit lancé');
+		// console.log('email :', userEmail);
+		// console.log('password :', userPassword);
 
 		// on reset les anciens messages avant une nouvelle tentative
 		error = '';
@@ -52,15 +52,19 @@
 			// message de succès affiché à l'utilisateur
 			success = result.message;
 
-			// on stocke l'utilisateur connecté dans le localStorage
-			// ici le backend renvoie le user dans "data"
+			// on stocke le token JWT
+			localStorage.setItem('token', result.token);
+
+			// on stocke l'utilisateur connecté
 			localStorage.setItem('user', JSON.stringify(result.data));
 
 			// debug temporaire pour vérifier ce qu'on récupère
 			console.log('Utilisateur connecté :', result.data);
+			console.log('Token JWT :', result.token);
 
-			// redirection vers la page de profil de l'utilisateur connecté
-			goto(`/users/${result.data.id}`);
+			// redirection vers la page profil connectée
+			goto('/users/me');
+			
 		} catch (err) {
 			// en cas d'erreur, on affiche le message
 			console.error(err);
@@ -101,7 +105,7 @@
 		{#if success}
 			<p class="success-message">{success}</p>
 		{/if}
-		
+	</main>
 </section>
 
 <style>
