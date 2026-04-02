@@ -8,6 +8,7 @@
 	// Permet de reset les messages d'érreurs si par exemple l'user fais plusieurs erreurs différentes
 	let errorMessage = $state('');
 	let successMessage = $state('');
+
 	async function handleSubmit(event) {
 		errorMessage = '';
 		successMessage = '';
@@ -82,7 +83,7 @@
 				body: JSON.stringify({
 					username,
 					mail,
-					password
+					password,
 				})
 			});
 			// on créer une const pour recevoir la répone de l'api
@@ -122,7 +123,7 @@
 				type="password"
 				name="password"
 				bind:value={password}
-				placeholder="Mot de passe"
+				placeholder="Mot de passe, 8 caractères minimum"
 				required
 			/>
 			<input

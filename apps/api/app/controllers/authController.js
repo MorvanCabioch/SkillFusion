@@ -122,7 +122,7 @@ export async function register(req, res) {
       image: newUser.image,
     };
     return res.status(201).json({
-      message: "Inscripton reussi!",
+      message: "Inscription reussi!",
       data: safeUser,
     });
   } catch (error) {
