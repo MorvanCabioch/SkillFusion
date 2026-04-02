@@ -1,6 +1,106 @@
 // Import du modèle User Sequelize
-import { User } from '../../models/user.model.js';
+import { User } from "../../models/user.model.js";
+import argon2 from "argon2";
+import Joi from "joi";
 
+// FONCTION INSCRIPTION
+// on définis les régles pour les champs à rentrer
+export const userRegistrationSchema = Joi.object({
+  username: Joi.string().max(100).required().messages({
+    // Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
+    "string.empty": "Le pseudo est obligatoire", // Gère si username non renseigné (username = "")
+    "string.max": "Le pseudo ne doit pas dépasser 100 caractères", // Lui dis qu'il y'a une limite max de caractères
+    "any.required": "Le pseudo est obligatoire", // Gère si username non fournis dans la requete eviter bug ou forcer la requete a la main avec des outils tiers
+  }),
+  password: Joi.string().min(8).max(30).required().messages({
+    // Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
+    "string.empty": "Le mot de passe est obligatoire", // Gère si password non renseigné (password = "")
+    "string.min": "Le mot de passe doit contenir au moins 8 caractères", // Lui dis qu'il y'a une limite min de caractères
+    "string.max": "Le mot de passe ne doit pas dépasser 30 caractères", // Lui dis qu'il y'a une limite max de caractères
+    "any.required": "Le mot de passe est obligatoire", // Gère si password non fournis dans la requete eviter bug ou forcer la requete a la main avec des outils tiers
+  }),
+
+  mail: Joi.string().email().required().messages({
+    // Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
+    "string.empty": "L'email est obligatoire", // Gère si username non renseigné (email = "")
+    "string.email": "L'email n'est pas valide", // Verifie que le format de la string est ben un mail
+    "any.required": "L'email est obligatoire", // Gère si email non fournis dans la requete eviter bug ou forcer la requete a la main avec des outils tiers
+  }),
+});
+// On récupère le schema de joi et le req.body et on gère les erreurs de champs
+export function validateRegister(req, res, next) {
+  // On créé une constante qui récupére les errors les values prevenant de joi.
+  const { error, value } = userRegistrationSchema.validate(req.body, {
+    abortEarly: false, // Sert a ne pas s'arreter la premiere erreur côté joi
+    stripUnknown: true, // Sert a gérer si des champs pas définis dans le schema et les enleves
+  });
+  // Si il y 'a une erreur renvoyer une erreur 400
+  if (error) {
+    return res.status(400).json({
+      error: "Données invalides", // message global d'erreur
+      details: error.details.map((detail) => detail.message), // liste des messages d'erreur générés par Joi
+    });
+  } else {
+    // Si les données sont valides, on remplace req.body par les données nettoyées/validées
+    req.body = value;
+
+    // On passe au middleware ou controller suivant
+    next();
+  }
+}
+
+export async function register(req, res) {
+  try {
+    // On récupère les infos qu'on veux de req.body
+    const { username, mail, password } = req.body;
+
+    // Vérification si un utilisateur existe déjà avec cet username
+    const existingUser = await User.findOne({
+      where: { username },
+    });
+
+    if (existingUser) {
+      return res.status(409).json({
+        error: "Pseudo déjà utilisé",
+      });
+    }
+    // Vérification si un utilisateur existe déjà avec cet email
+    const existingMail = await User.findOne({
+      where: { mail },
+    });
+
+    if (existingMail) {
+      return res.status(409).json({
+        error: "Mail déjà utilisé",
+      });
+    }
+    // On hash le password avec argon2
+    const hashedPassword = await argon2.hash(password);
+    // On créer l'utilisateur dans notre bdd
+    const newUser = await User.create({
+      username,
+      mail,
+      password: hashedPassword,
+    });
+    // Réponse de succès
+
+    // Sert retourne les infos mais pas le mot de passe
+    const safeUser = {
+      id: newUser.id,
+      username: newUser.username,
+      mail: newUser.mail,
+      image: newUser.image,
+    };
+    return res.status(201).json({
+      message: "Utilisateur inscrit avec succès",
+      data: safeUser,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      error: "Erreur serveur lors de l'inscription",
+    });
+  }
 import argon2 from 'argon2';
 
 // Petite fonction utilitaire pour retirer les données sensibles
@@ -287,24 +387,4 @@ export async function updateUser(req, res) {
 			error: 'Erreur serveur lors de la mise à jour du profil'
 		});
 	}
-}
-
-// Fonction pour récupéré la liste des video créé par le user  connecté. 
-export async function getVideosByCreator(req, res){
-
-        const userConnected = req.user.id//récupéré le user id  qui est connecté. 
-
-        const lessons = await Lesson.findAll({
-            where: {creator_id: userConnected},
-            include: [{model:Category, as: 'category', attributes: ['name']}]
-        });
-
-        if (lessons.length===0){
-            return res.status(404).json({message: "Vous n'avez pas encore créer de cours"})
-
-        }else if (Number(req.params.id) !== req.user.id){
-            return res.status(403).json({error:"Accès refusé"})
-        }else{
-            return res.status(200).json(lessons);
-        }
 }
