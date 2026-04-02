@@ -2,8 +2,6 @@
 import { Lesson } from "./lesson.model.js";
 import { User } from "./user.model.js";
 import { Category } from "./category.model.js";
-import { ForumPost } from "./forum-post.model.js";
-import { ForumComment } from "./forum-comment.model.js";
 import { sequelize } from "./sequelize.client.js";
 
 // On s'occupe de la liaison entre Cours et Catégories
@@ -55,54 +53,5 @@ Lesson.belongsToMany(User, {
     },
 })
 
-// On s'occupe de la liaison entre Utilisateur et Post Forum
-User.hasMany(ForumPost, {
-    as: "forumPosts",
-        foreignKey: {
-        name: "user_id",
-    allowNull: false,
-    },
-})
-
-ForumPost.belongsTo(User, {
-    as: "user",
-    foreignKey: {
-        name: "user_id",
-        allowNull: false,
-    },
-})
-// On s'occupe de la liaison entre Utilisateur et Commentaire Forum
-User.hasMany(ForumComment, {
-    as: "forumComments",
-    foreignKey: {
-        name: "user_id",
-        allowNull: false,
-    },
-})
-
-ForumComment.belongsTo(User, {
-    as: "user",
-    foreignKey: {
-        name: "user_id",
-        allowNull: false,
-    },
-})
-
-// On s'occupe de la liaison entre Post Forum et Commentaire Forum
-ForumPost.hasMany(ForumComment, {
-    as: "forumComments",
-    foreignKey: {
-        name: "post_id",
-        allowNull: false,
-    },
-})
-ForumComment.belongsTo(ForumPost, {
-    as: "forumPost",
-    foreignKey: {
-        name: "post_id",
-        allowNull: false,
-    },
-})
-
 // Exporter nos modèles
-export { Lesson, User, Category, ForumPost, ForumComment, sequelize };
+export { Lesson, User, Category, sequelize };

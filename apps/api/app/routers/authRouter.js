@@ -25,5 +25,6 @@ router.patch('/users/:id/password', updatePassword);
 // Route pour récupérer les infos d'un utilisateur par son id
 router.get('/users/:id', getUserById);
 
+
 // On exporte le router
 export default router;

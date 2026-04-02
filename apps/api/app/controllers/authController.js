@@ -59,57 +59,58 @@ function getSafeUser(user) {
 	return safeUser;
 }
 
-// Fonction pour inscrire un utilisateur
 export async function register(req, res) {
-	try {
-		// Récupération des données envoyées dans le body
-		const { username, mail, password, image, role } = req.body;
+  try {
+    // On récupère les infos qu'on veux de req.body
+    const { username, mail, password } = req.body;
 
-		// Vérification des champs obligatoires
-		if (!username || !mail || !password) {
-			return res.status(400).json({
-				error: 'username, mail et password sont obligatoires'
-			});
-		}
+    // Vérification si un utilisateur existe déjà avec cet username
+    const existingUser = await User.findOne({
+      where: { username },
+    });
 
-		// Vérification si un utilisateur existe déjà avec cet email
-		const existingUser = await User.findOne({
-			where: { mail }
-		});
+    if (existingUser) {
+      return res.status(409).json({
+        error: "Pseudo déjà utilisé",
+      });
+    }
+    // Vérification si un utilisateur existe déjà avec cet email
+    const existingMail = await User.findOne({
+      where: { mail },
+    });
 
-		if (existingUser) {
-			return res.status(409).json({
-				error: 'Utilisateur déjà existant'
-			});
-		}
-		// Hash du mot de passe AVANT l'enregistrement en base
+    if (existingMail) {
+      return res.status(409).json({
+        error: "Mail déjà utilisé",
+      });
+    }
+    // On hash le password avec argon2
+    const hashedPassword = await argon2.hash(password);
+    // On créer l'utilisateur dans notre bdd
+    const newUser = await User.create({
+      username,
+      mail,
+      password: hashedPassword,
+    });
+    // Réponse de succès
 
-		const hashedPassword = await argon2.hash(password);
-
-		// Création du nouvel utilisateur en base de données
-		const newUser = await User.create({
-			username,
-			mail,
-			password: hashedPassword,
-			image: image || "#", // valeur par défaut si non fournie
-			role: role || "user" // rôle par défaut
-		});
-		// On enlève le mot de passe dans la réponse API
-		const safeUser = getSafeUser(newUser);
-
-		// Réponse de succès
-		res.status(201).json({
-			message: 'Utilisateur inscrit avec succès',
-			data: safeUser
-		});
-
-	} catch (error) {
-		// Gestion des erreurs serveur
-		console.error(error);
-		res.status(500).json({
-			error: "Erreur serveur lors de l'inscription"
-		});
-	}
+    // Sert retourne les infos mais pas le mot de passe
+    const safeUser = {
+      id: newUser.id,
+      username: newUser.username,
+      mail: newUser.mail,
+      image: newUser.image,
+    };
+    return res.status(201).json({
+      message: "Utilisateur inscrit avec succès",
+      data: safeUser,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      error: "Erreur serveur lors de l'inscription",
+    });
+  }
 }
 
 // Fonction pour connecter un utilisateur
@@ -241,7 +242,7 @@ export async function updatePassword(req, res) {
 		const isCurrentPasswordValid = await argon2.verify(user.password, currentPassword);
 
 		// vérifie l'ancien mot de passe
-		// ici on compare en clair car votre auth actuelle est simple
+		// ici on compare en clair car l'auth actuelle est simple
 		if (!isCurrentPasswordValid) {
 			return res.status(401).json({
 				error: 'Mot de passe actuel incorrect'
