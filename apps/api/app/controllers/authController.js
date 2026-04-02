@@ -8,11 +8,13 @@ import Joi from "joi";
 // FONCTION INSCRIPTION
 // on définis les régles pour les champs à rentrer
 export const userRegistrationSchema = Joi.object({
-	username: Joi.string().max(100).required().messages({
+	username: Joi.string().min(4).max(20).pattern(/^[A-Za-z0-9_-]+$/).required().messages({
 		// Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
 		"string.empty": "Le pseudo est obligatoire", // Gère si username non renseigné (username = "")
-		"string.max": "Le pseudo ne doit pas dépasser 100 caractères", // Lui dis qu'il y'a une limite max de caractères
+    "string.min": "Le pseudo ne doit faire au moins 4 caractères", // Lui dis qu'il y'a une limite min de caractères
+		"string.max": "Le pseudo ne doit pas dépasser 20 caractères", // Lui dis qu'il y'a une limite max de caractères
 		"any.required": "Le pseudo est obligatoire", // Gère si username non fournis dans la requete eviter bug ou forcer la requete a la main avec des outils tiers
+    "string.pattern.base": "Le pseudo ne doit contenir que des lettres, chiffres, '_' ou '-' et aucun espace", // Lui dis que les cactères spéciaux ne sont pas autorisés
 	}),
 	password: Joi.string().min(8).max(30).required().messages({
 		// Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
@@ -104,7 +106,7 @@ export async function register(req, res) {
       image: newUser.image,
     };
     return res.status(201).json({
-      message: "Utilisateur inscrit avec succès",
+      message: "Inscripton reussi!",
       data: safeUser,
     });
   } catch (error) {
