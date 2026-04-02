@@ -1,5 +1,6 @@
 // On importe Router depuis Express
 import { Router } from 'express';
+import {authenticateToken} from '../middlewares/authMiddleware.js';
 
 
 // On import les fonctions du controller liées à l'auth
@@ -17,13 +18,13 @@ router.post('/login', login);
 //router.get('/me', getMe);
 
 // Route pour modifier le profil utilisateur
-router.patch('/users/:id', updateUser);
+router.patch('/users/:id', authenticateToken, updateUser);
 
 // Route pour changer le mot de passe d'un utilisateur
-router.patch('/users/:id/password', updatePassword);
+router.patch('/users/:id/password', authenticateToken, updatePassword);
 
 // Route pour récupérer les infos d'un utilisateur par son id
-router.get('/users/:id', getUserById);
+router.get('/users/:id', authenticateToken, getUserById);
 
 
 // On exporte le router

@@ -16,9 +16,9 @@
 	async function handleSubmit(e) {
 		// empêche le rechargement HTML classique de la page
 		e.preventDefault();
-		console.log('submit lancé');
-		console.log('email :', userEmail);
-		console.log('password :', userPassword);
+		// console.log('submit lancé');
+		// console.log('email :', userEmail);
+		// console.log('password :', userPassword);
 
 		// on reset les anciens messages avant une nouvelle tentative
 		error = '';
@@ -36,7 +36,7 @@
 				},
 				body: JSON.stringify({
 					// ATTENTION : le backend attend "mail" et pas "email"
-					mail: userEmail,
+					email: userEmail,
 					password: userPassword
 				})
 			});

@@ -1,6 +1,7 @@
 <script>
-	import { onMount } from "svelte";
+    import { onMount } from "svelte";
     import Card from "$lib/components/Card.svelte";
+    import { parseJwt } from '$lib/jwt.js';
 
 // Définition des variables
     // Variables de chargement de la page
@@ -14,31 +15,35 @@
 // Fonction pour récupérer les cours créé par l'utilisateur
 
     onMount( async () => {
-        try{
-            // Récupération de l'ID du user du local storage
-            const user = localStorage.getItem("user")
-            if (!user){
-                // Si le user est undefined, alors erreur
-                throw new Error("Non connecté")
+        try {
+            // Récupération du JWT
+            const jwt = localStorage.getItem("jwt");
+            if (!jwt) {
+                throw new Error("Non connecté");
             }
+            // Décodage du JWT pour obtenir le userId
+            const payload = parseJwt(jwt);
+            if (!payload || !payload.id) {
+                throw new Error("Token invalide");
+            }
+            const userId = payload.id;
 
-            // Appel vers l'api pour récupéré la liste des leçon du user connecté
-            const lesonsResponse = await fetch('http://localhost:3000/users/1/myLessons', {
-                method: 'GET', 
+            // Appel vers l'api pour récupérer la liste des leçons du user connecté
+            const lesonsResponse = await fetch(`http://localhost:3000/users/${userId}/myLessons`, {
+                method: 'GET',
                 headers: {
                     "Content-Type": "application/json",
+                    "Authorization": `Bearer ${jwt}`
                 },
-            }); 
-            console.log(lesonsResponse)
-            if (!lesonsResponse.ok) throw new Error("Erreur API");
+            });
+            if (!lesonsResponse.ok) throw new Error("Une erreur est survenue, essayez de vous déconnecter et de vous reconnecter");
 
-            lessons = await lesonsResponse.json()
+            lessons = await lesonsResponse.json();
             isLoading = false;
 
-        }catch(error){
+        } catch(error) {
             errorMessage = error.message;
             isLoading = false;
-            
         }
     });
 
