@@ -2,7 +2,6 @@
 import { User } from '../../models/user.model.js';
 import { Lesson } from '../../models/lesson.model.js';
 import { Category } from '../../models/category.model.js';
-import { User } from "../../models/user.model.js";
 import argon2 from "argon2";
 import Joi from "joi";
 
