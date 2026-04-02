@@ -11,7 +11,8 @@ import cors from "cors";
 import authRouter from './app/routers/authRouter.js';
 import categoryRouter from './app/routers/categoryRouter.js';
 import lessonRouter from './app/routers/lessonRouter.js';
-import forumRouter from './app/routers/forumRouter.js';
+import usersRouter from "./app/routers/usersRouter.js"
+import { xss } from "express-xss-sanitizer";
 
 // On met ici on met en place l'application back
 
@@ -23,8 +24,10 @@ const PORT = process.env.PORT || 3000;
 // On met ici nos middelwares
 // L'app cors
 app.use(cors());
-// permet a expressd e lire les donnés json (Autoriser à envoyer des requêtes get,patch... )
+// permet a express de lire les donnés json (Autoriser à envoyer des requêtes get,patch... )
 app.use(express.json());
+// Protection contre les injections 
+app.use(xss());
 
 // On met en place les routes
 // Route de test
@@ -36,7 +39,7 @@ app.get("/", (req, res) => {
 app.use('/auth', authRouter);
 app.use('/categories', categoryRouter);
 app.use('/lessons', lessonRouter);
-app.use('/forum', forumRouter);
+app.use('/', usersRouter)
 
 // Middleware 404
 app.use((req, res) => {

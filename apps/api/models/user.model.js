@@ -12,7 +12,7 @@ User.init({
   },
   mail: {
     type: DataTypes.STRING,
-    allowNull: true,
+    allowNull: false,
     unique: true,
   },
   password: {
@@ -21,7 +21,7 @@ User.init({
   },
   image: {
     type: DataTypes.STRING,
-    allowNull: false,
+    allowNull: true,
   },
 }, {
   sequelize,

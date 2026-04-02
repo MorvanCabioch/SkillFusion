@@ -1,5 +1,6 @@
 // On importe Router depuis Express
 import { Router } from 'express';
+import {authenticateToken} from '../middlewares/authMiddleware.js';
 
 // On importe les fonctions du controller liées aux cours
 import {
@@ -16,16 +17,16 @@ const router = Router();
 router.get('/', getAllLessons);
 
 // Route pour récupérer un cours selon son id
-router.get('/:id', getLessonById);
+router.get('/:id', authenticateToken, getLessonById);
 
 // Route pour créer un nouveau cours
-router.post('/', createLesson);
+router.post('/', authenticateToken, createLesson);
 
 // Route pour modifier un cours
-router.patch('/:id', updateLesson);
+router.patch('/:id', authenticateToken, updateLesson);
 
 // Route pour supprimer un cours
-router.delete('/:id', deleteLesson);
+router.delete('/:id', authenticateToken, deleteLesson);
 
 // On exporte le router
 export default router;

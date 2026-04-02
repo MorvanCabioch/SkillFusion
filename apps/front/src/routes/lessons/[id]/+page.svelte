@@ -1,9 +1,10 @@
 <script>
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	import VimeoPlayer from '$lib/components/Player-vimeo.svelte';
     import {error} from '@sveltejs/kit'
 	import { page } from '$app/stores';
-    let creatorName = $state('Fabrice');
+	let creatorName = $state('Fabrice');
 	let creatorAvatar = $state('fabrice.jpg');
     let videoId = $state('');
 
@@ -19,26 +20,32 @@ let isLoading = $state(true);
 let errorMessage = $state('');
 
 // Récupération des infos du cours
-onMount(
-    async function getLessonInfo(){
-        const id = $page.params.id;
+onMount(async function getLessonInfo() {
+	// Vérification de la présence du JWT dans le localStorage
+	const jwt = localStorage.getItem('jwt');
+	if (!jwt) {
+		goto('/login');
+		return;
+	}
 
-    // Appel API pour récupérer les infos d'un cours
-        try{
-            const response = await fetch(`http://localhost:3000/lessons/${id}`)
-        if(!response.ok){
-            throw new Error(`Erreur HTTP: ${response.status} `);
-        }
-        const data = await response.json();
-
-        lesson=data;
-    }
-    catch (error){
-        errorMessage = 'Impossible de charger le cours';
-    }
-    finally{
-        isLoading = false;
-    };
+	const id = $page.params.id;
+	// Appel API pour récupérer les infos d'un cours
+	try {
+		const response = await fetch(`http://localhost:3000/lessons/${id}` , {
+			headers: {
+				'Authorization': `Bearer ${jwt}`
+			}
+		});
+		if (!response.ok) {
+			throw new Error(`Erreur HTTP: ${response.status} `);
+		}
+		const data = await response.json();
+		lesson = data;
+	} catch (error) {
+		errorMessage = 'Impossible de charger le cours';
+	} finally {
+		isLoading = false;
+	}
 });
 
 </script>

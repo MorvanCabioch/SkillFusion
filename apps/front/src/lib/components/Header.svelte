@@ -15,8 +15,18 @@
 	// Liens de navigation pour le menu mobile
 	const navigationLinks = [
 		{ name: 'Accueil', href: '/' },
-		{ name: 'Cours', href: '/cours' }
+		{ name: 'Cours', href: '/lessons' },
 	];
+
+
+    onMount(() => {
+		const storedUser = localStorage.getItem('user');
+
+		if (storedUser) {
+			connectedUser = JSON.parse(storedUser);
+			isLoggedIn = true;
+		}
+	});
 
 	// Liens user
 	const accountLinks = $derived(
@@ -28,7 +38,7 @@
 				]
 			: [
 					{ name: 'Connexion', href: '/login' },
-					{ name: 'Inscription', href: '/signup' }
+					{ name: 'Inscription', href: '/register' }
 				]
 	);
 
@@ -98,7 +108,7 @@
 		<!-- navigation -->
 		<nav class="main-nav" aria-label="Navigation principale">
 			<a href="/">Accueil</a>
-			<a href="/cours">Cours</a>
+			<a href="/lessons">Cours</a>
 		</nav>
 
 		<!-- profil utilisateur -->
@@ -110,7 +120,7 @@
 				</button>
 			{:else}
 				<a class="login" href="/login">Connexion</a>
-				<a class="signup" href="/signup">Inscription</a>
+				<a class="signup" href="/register">Inscription</a>
 			{/if}
 		</div>
 

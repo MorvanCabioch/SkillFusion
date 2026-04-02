@@ -1,5 +1,7 @@
 // Import du modèle User Sequelize
-import { User } from "../../models/user.model.js";
+import { User } from '../../models/user.model.js';
+import { Lesson } from '../../models/lesson.model.js';
+import { Category } from '../../models/category.model.js';
 import argon2 from "argon2";
 import Joi from "joi";
 import jwt from "jsonwebtoken";
@@ -66,7 +68,6 @@ function generateToken(user) {
 		{
 			id: user.id,
 			mail: user.mail,
-			role: user.role,
 		},
 		process.env.JWT_SECRET,
 		{
@@ -77,55 +78,57 @@ function generateToken(user) {
 
 // Fonction pour inscrire un utilisateur
 export async function register(req, res) {
-	try {
-		// Récupération des données envoyées dans le body
-		const { username, mail, password, image, role } = req.body;
+  try {
+    // On récupère les infos qu'on veux de req.body
+    const { username, mail, password } = req.body;
 
-		// Vérification des champs obligatoires
-		if (!username || !mail || !password) {
-			return res.status(400).json({
-				error: 'username, mail et password sont obligatoires'
-			});
-		}
+    // Vérification si un utilisateur existe déjà avec cet username
+    const existingUser = await User.findOne({
+      where: { username },
+    });
 
-		// Vérification si un utilisateur existe déjà avec cet email
-		const existingUser = await User.findOne({
-			where: { mail }
-		});
+    if (existingUser) {
+      return res.status(409).json({
+        error: "Pseudo déjà utilisé",
+      });
+    }
+    // Vérification si un utilisateur existe déjà avec cet email
+    const existingMail = await User.findOne({
+      where: { mail },
+    });
 
-		if (existingUser) {
-			return res.status(409).json({
-				error: 'Utilisateur déjà existant'
-			});
-		}
-		// Hash du mot de passe AVANT l'enregistrement en base
+    if (existingMail) {
+      return res.status(409).json({
+        error: "Mail déjà utilisé",
+      });
+    }
+    // On hash le password avec argon2
+    const hashedPassword = await argon2.hash(password);
+    // On créer l'utilisateur dans notre bdd
+    const newUser = await User.create({
+      username,
+      mail,
+      password: hashedPassword,
+    });
+    // Réponse de succès
 
-		const hashedPassword = await argon2.hash(password);
-
-		// Création du nouvel utilisateur en base de données
-		const newUser = await User.create({
-			username,
-			mail,
-			password: hashedPassword,
-			image: image || "#", // valeur par défaut si non fournie
-			role: role || "user" // rôle par défaut
-		});
-		// On enlève le mot de passe dans la réponse API
-		const safeUser = getSafeUser(newUser);
-
-		// Réponse de succès
-		res.status(201).json({
-			message: 'Utilisateur inscrit avec succès',
-			data: safeUser
-		});
-
-	} catch (error) {
-		// Gestion des erreurs serveur
-		console.error(error);
-		res.status(500).json({
-			error: "Erreur serveur lors de l'inscription"
-		});
-	}
+    // Sert retourne les infos mais pas le mot de passe
+    const safeUser = {
+      id: newUser.id,
+      username: newUser.username,
+      mail: newUser.mail,
+      image: newUser.image,
+    };
+    return res.status(201).json({
+      message: "Utilisateur inscrit avec succès",
+      data: safeUser,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      error: "Erreur serveur lors de l'inscription",
+    });
+  }
 }
 
 // Fonction pour connecter un utilisateur
@@ -399,5 +402,30 @@ export async function updateUser(req, res) {
 		return res.status(500).json({
 			error: 'Erreur serveur lors de la mise à jour du profil'
 		});
+	}
+}
+
+// Fonction pour récupéré la liste des video créé par le user  connecté. 
+export async function getVideosByCreator(req, res){
+
+	try {
+		const userId = Number(req.params.id);
+		if (!userId) {
+			return res.status(400).json({ error: "Id utilisateur invalide" });
+		}
+
+		const lessons = await Lesson.findAll({
+			where: { creator_id: userId },
+			include: [{ model: Category, as: 'category', attributes: ['name'] }]
+		});
+
+		if (!lessons || lessons.length === 0) {
+			return res.status(404).json({ message: "Vous n'avez pas encore créé de cours" });
+		}
+
+		return res.status(200).json(lessons);
+	} catch (error) {
+		console.error(error);
+		return res.status(500).json({ error: "Erreur serveur lors de la récupération des cours" });
 	}
 }

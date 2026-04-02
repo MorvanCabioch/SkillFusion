@@ -1,5 +1,6 @@
 // On importe Router depuis Express
 import { Router } from 'express';
+import {authenticateToken} from '../middlewares/authMiddleware.js';
 
 
 // On import les fonctions du controller liées à l'auth
