@@ -5,26 +5,7 @@
 
 <!-- html -->
 
-<div class="page">
-
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <div class="sidebar-label">Sommaire</div>
-        <nav>
-        <a href="#art1">1. Présentation</a>
-        <a href="#art2">2. Acceptation</a>
-        <a href="#art3">3. Inscription &amp; compte</a>
-        <a href="#art4">4. Accès aux cours</a>
-        <a href="#art5">5. Propriété intellectuelle</a>
-        <a href="#art6">6. Obligations</a>
-        <a href="#art7">7. Données personnelles</a>
-        <a href="#art8">8. Cookies</a>
-        <a href="#art9">9. Résiliation</a>
-        <a href="#art10">10. Responsabilité</a>
-        <a href="#art11">11. Droit applicable</a>
-        <a href="#art12">12. Contact</a>
-        </nav>
-    </aside>
+<div class="cgu-page">
 
     <!-- Contenu principal -->
         <div class="main-header">
@@ -38,7 +19,6 @@
 
     <div class="article" id="art1">
       <div class="article-head">
-        <div class="article-num">1</div>
         <h2 class="article-title">Présentation du site</h2>
       </div>
       <div class="article-body">
@@ -49,7 +29,6 @@
 
     <div class="article" id="art2">
       <div class="article-head">
-        <div class="article-num">2</div>
         <h2 class="article-title">Acceptation des CGU</h2>
       </div>
       <div class="article-body">
@@ -61,7 +40,6 @@
 
     <div class="article" id="art3">
       <div class="article-head">
-        <div class="article-num">3</div>
         <h2 class="article-title">Inscription et accès au compte</h2>
       </div>
       <div class="article-body">
@@ -82,7 +60,6 @@
 
     <div class="article" id="art4">
       <div class="article-head">
-        <div class="article-num">4</div>
         <h2 class="article-title">Accès aux cours et contenus</h2>
       </div>
       <div class="article-body">
@@ -102,7 +79,6 @@
 
     <div class="article" id="art5">
       <div class="article-head">
-        <div class="article-num">5</div>
         <h2 class="article-title">Propriété intellectuelle</h2>
       </div>
       <div class="article-body">
@@ -114,7 +90,6 @@
 
     <div class="article" id="art6">
       <div class="article-head">
-        <div class="article-num">6</div>
         <h2 class="article-title">Obligations de l'utilisateur</h2>
       </div>
       <div class="article-body">
@@ -132,7 +107,6 @@
 
     <div class="article" id="art7">
       <div class="article-head">
-        <div class="article-num">7</div>
         <h2 class="article-title">Protection des données personnelles</h2>
       </div>
       <div class="article-body">
@@ -152,7 +126,6 @@
 
     <div class="article" id="art8">
       <div class="article-head">
-        <div class="article-num">8</div>
         <h2 class="article-title">Cookies</h2>
       </div>
       <div class="article-body">
@@ -163,7 +136,6 @@
 
     <div class="article" id="art9">
       <div class="article-head">
-        <div class="article-num">9</div>
         <h2 class="article-title">Suspension et résiliation du compte</h2>
       </div>
       <div class="article-body">
@@ -174,7 +146,6 @@
 
     <div class="article" id="art10">
       <div class="article-head">
-        <div class="article-num">10</div>
         <h2 class="article-title">Limitation de responsabilité</h2>
       </div>
       <div class="article-body">
@@ -185,7 +156,6 @@
 
     <div class="article" id="art11">
       <div class="article-head">
-        <div class="article-num">11</div>
         <h2 class="article-title">Droit applicable et juridiction compétente</h2>
       </div>
       <div class="article-body">
@@ -196,14 +166,13 @@
 
     <div class="article" id="art12">
       <div class="article-head">
-        <div class="article-num">12</div>
         <h2 class="article-title">Contact</h2>
       </div>
       <div class="article-body">
         <p>Pour toute question relative aux présentes CGU ou au fonctionnement du Site, l'équipe SkillFusion est joignable via :</p>
         <ul>
           <li>E-mail : <strong>skillfusion@gmail.com</strong></li>
-          <li>Formulaire de contact disponible sur le Site</li>
+         
         </ul>
       </div>
     </div>
@@ -211,6 +180,53 @@
 </div>
 
 <style>
+
+/*
+  Styles pour les pages CGU et Contact
+  Utilise les variables de la charte graphique
+*/
+
+.cgu-page {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: var(--color-lighter);
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  color: var(--color-darker);
+}
+
+.cgu-page h1 {
+  color: var(--color-primary);
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+}
+
+.cgu-page h2 {
+  color: var(--color-primary);
+  font-size: 1.4rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.cgu-page p {
+  margin-bottom: 1.2rem;
+  line-height: 1.7;
+}
+
+.cgu-page ul {
+  margin-left: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.cgu-page a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  transition: color 0.2s;
+}
 
 
 </style>
