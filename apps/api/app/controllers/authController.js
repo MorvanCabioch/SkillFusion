@@ -101,68 +101,6 @@ export async function register(req, res) {
       error: "Erreur serveur lors de l'inscription",
     });
   }
-import argon2 from 'argon2';
-
-// Petite fonction utilitaire pour retirer les données sensibles
-function getSafeUser(user) {
-	// On récupère les données brutes Sequelize
-	const { password, ...safeUser } = user.dataValues;
-
-	// On retourne uniquement les infos autorisées
-	return safeUser;
-}
-
-// Fonction pour inscrire un utilisateur
-export async function register(req, res) {
-	try {
-		// Récupération des données envoyées dans le body
-		const { username, mail, password, image, role } = req.body;
-
-		// Vérification des champs obligatoires
-		if (!username || !mail || !password) {
-			return res.status(400).json({
-				error: 'username, mail et password sont obligatoires'
-			});
-		}
-
-		// Vérification si un utilisateur existe déjà avec cet email
-		const existingUser = await User.findOne({
-			where: { mail }
-		});
-
-		if (existingUser) {
-			return res.status(409).json({
-				error: 'Utilisateur déjà existant'
-			});
-		}
-		// Hash du mot de passe AVANT l'enregistrement en base
-
-		const hashedPassword = await argon2.hash(password);
-
-		// Création du nouvel utilisateur en base de données
-		const newUser = await User.create({
-			username,
-			mail,
-			password: hashedPassword,
-			image: image || "#", // valeur par défaut si non fournie
-			role: role || "user" // rôle par défaut
-		});
-		// On enlève le mot de passe dans la réponse API
-		const safeUser = getSafeUser(newUser);
-
-		// Réponse de succès
-		res.status(201).json({
-			message: 'Utilisateur inscrit avec succès',
-			data: safeUser
-		});
-
-	} catch (error) {
-		// Gestion des erreurs serveur
-		console.error(error);
-		res.status(500).json({
-			error: "Erreur serveur lors de l'inscription"
-		});
-	}
 }
 
 // Fonction pour connecter un utilisateur
