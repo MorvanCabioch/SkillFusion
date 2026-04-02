@@ -29,11 +29,18 @@
 		try {
 			loading = true;
 
+			const token = localStorage.getItem('token');
+
+			if (!token) {
+				throw new Error('Vous devez être connecté');
+			}
+
 			// appel API
 			const res = await fetch(`http://localhost:3000/auth/users/${user.id}/password`, {
 				method: 'PATCH',
 				headers: {
-					'Content-Type': 'application/json'
+					'Content-Type': 'application/json',
+					Authorization: `Bearer ${token}`
 				},
 				body: JSON.stringify({
 					currentPassword,
