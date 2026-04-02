@@ -8,13 +8,67 @@
 	// Permet de reset les messages d'érreurs si par exemple l'user fais plusieurs erreurs différentes
 	let errorMessage = $state('');
 	let successMessage = $state('');
+
 	async function handleSubmit(event) {
+		errorMessage = '';
+		successMessage = '';
 		// Permet d'empecher le comportement de base qui refresh la page quand tu valide de formulaire
 		event.preventDefault();
 
+		/////////////////////////////////////////////////
+		///////////////// PASSWORD //////////////////////
+		/////////////////////////////////////////////////
+		// vérification si le password est vide
+		if (!password) {
+			errorMessage = 'Le mot de passe est obligatoire';
+			return;
+		}
+		// vérification si le confirm passwor est vide
+		if (!passwordConfirm) {
+			errorMessage = 'La confirmation de mot de passe est obligatoire';
+			return;
+		}
 		// vérification si les password correspondents
 		if (password !== passwordConfirm) {
 			errorMessage = 'Les mots de passe ne correspondent pas';
+			return;
+		}
+		if (password.length < 8) {
+			errorMessage = 'Le mot de passe doit contenir au moins 8 caractères';
+			return;
+		}
+		if (password.length > 30) {
+			errorMessage = 'Le mot de passe ne peut pas dépasser 30 caractères';
+			return;
+		}
+
+		//////////////////////////////////////////////
+		///////////////// MAIL /////////////////////
+		//////////////////////////////////////////////
+
+		// vérification si l'email contient "@"
+		// vérification si le mail est vide
+		if (!mail) {
+			errorMessage = 'Le mail est obligatoire';
+			return;
+		}
+		if (!mail.includes('@')) {
+			errorMessage = "L'email n'est pas valide";
+			return;
+		}
+		//////////////////////////////////////////////
+		///////////////// PSEUDO /////////////////////
+		//////////////////////////////////////////////
+		// vérification si le pseudo est vide
+		if (!username) {
+			errorMessage = 'Le pseudo est obligatoire';
+			return;
+		}
+		
+		// vérification si le pseudo est des lettres, chiffres, '_' ou '-' et aucun espace
+		if (!username.match(/^[A-Za-z0-9_-]+$/)) {
+			errorMessage =
+				"Le pseudo ne doit contenir que des lettres, chiffres, '_' ou '-' et aucun espace";
 			return;
 		}
 
@@ -29,7 +83,7 @@
 				body: JSON.stringify({
 					username,
 					mail,
-					password
+					password,
 				})
 			});
 			// on créer une const pour recevoir la répone de l'api
@@ -53,43 +107,31 @@
 		<h1><span>INSCRIVEZ VOUS</span></h1>
 	</header>
 	<main>
-		<form use:form on:submit={handleSubmit}>
+		<form on:submit={handleSubmit}>
 			<div class="message-section">
 				{#if errorMessage}
-					<p class="success">{errorMessage}</p>
+					<p class="error">{errorMessage}</p>
 				{/if}
 
 				{#if successMessage}
 					<p class="success">{successMessage}</p>
 				{/if}
 			</div>
-			<input
-				type="text"
-				name="username"
-				bind:value={username}
-				placeholder="Pseudonyme"
-				use:validators={[required]}
-			/>
-			<input
-				type="email"
-				name="mail"
-				bind:value={mail}
-				placeholder="Email"
-				use:validators={[required, email]}
-			/>
+			<input type="text" name="username" bind:value={username} placeholder="Pseudonyme" required />
+			<input type="email" name="mail" bind:value={mail} placeholder="Email" required />
 			<input
 				type="password"
 				name="password"
 				bind:value={password}
-				placeholder="Mot de passe"
-				use:validators={[required]}
+				placeholder="Mot de passe, 8 caractères minimum"
+				required
 			/>
 			<input
 				type="password"
 				name="passwordConfirm"
 				bind:value={passwordConfirm}
 				placeholder="Confirmer mot de passe"
-				use:validators={[required]}
+				required
 			/>
 			<button class="submit" type="submit">S'inscrire</button>
 		</form>
@@ -182,9 +224,6 @@
 	/* Responsive */
 	/* mobile */
 	@media (max-width: 767px) {
-		form {
-			width: 80vh;
-		}
 		input {
 			width: 100%;
 			height: 40px;
