@@ -7,6 +7,7 @@
 	let passwordConfirm = $state('');
 	// Permet de reset les messages d'érreurs si par exemple l'user fais plusieurs erreurs différentes
 	let errorMessage = $state('');
+	let successMessage = $state('');
 	async function handleSubmit(event) {
 		// Permet d'empecher le comportement de base qui refresh la page quand tu valide de formulaire
 		event.preventDefault();
@@ -19,7 +20,7 @@
 
 		try {
 			// On réalise le fetch de la page vers l'api
-			const response = await fetch('http://localhost:3000/register', {
+			const response = await fetch('http://localhost:3000/auth/register', {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json'
@@ -53,14 +54,15 @@
 	</header>
 	<main>
 		<form use:form on:submit={handleSubmit}>
-            <div class="message-section">
-                {#if errorMessage}
-/            {/if}
-            
-            {#if successMessage}
-                <p class="success">{successMessage}</p>
-            {/if}
-            </div>
+			<div class="message-section">
+				{#if errorMessage}
+					<p class="success">{errorMessage}</p>
+				{/if}
+
+				{#if successMessage}
+					<p class="success">{successMessage}</p>
+				{/if}
+			</div>
 			<input
 				type="text"
 				name="username"
@@ -105,7 +107,6 @@
 		flex-direction: column;
 		align-items: center;
 	}
-    
 
 	/* =========================
 	HERO
@@ -130,20 +131,20 @@
 		border-radius: 0.4rem;
 		background-color: #ffb724;
 	}
-    .message-section{
-        font-family: Helvetica;
-        text-align: center;
-    }
-    .error{
-        padding: 1rem;
-        border-radius: 5px;
-        background-color: rgb(223, 130, 130);
-}
-    .success{
-        padding: 1rem;
-        border-radius: 5px;
-        background-color: rgb(129, 222, 132);
-}
+	.message-section {
+		font-family: Helvetica;
+		text-align: center;
+	}
+	.error {
+		padding: 1rem;
+		border-radius: 5px;
+		background-color: rgb(223, 130, 130);
+	}
+	.success {
+		padding: 1rem;
+		border-radius: 5px;
+		background-color: rgb(129, 222, 132);
+	}
 	form {
 		display: flex;
 		flex-direction: column;
@@ -181,7 +182,7 @@
 	/* Responsive */
 	/* mobile */
 	@media (max-width: 767px) {
-		.form {
+		form {
 			width: 80vh;
 		}
 		input {
