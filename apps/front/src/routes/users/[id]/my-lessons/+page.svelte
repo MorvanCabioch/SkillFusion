@@ -22,7 +22,7 @@
             }
 
             // Appel vers l'api pour récupéré la liste des leçon du user connecté
-            const lesonsResponse = await fetch('http://localhost:3000/lessons/:id/myvideos', {
+            const lesonsResponse = await fetch('http://localhost:3000/lessons/1/myvideos', {
                 method: 'GET', 
                 headers: {
                     "Content-Type": "application/json",

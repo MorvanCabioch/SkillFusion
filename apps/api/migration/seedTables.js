@@ -1,4 +1,4 @@
-import {Lesson, User, Category, ForumPost, ForumComment, sequelize } from "../models/index.js";
+import {Lesson, User, Category, sequelize } from "../models/index.js";
 import argon2 from 'argon2';
 
 
