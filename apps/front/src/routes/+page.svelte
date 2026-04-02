@@ -5,6 +5,12 @@
 	// contient les catégories récupérées via L'API
 	let categories = $state([]);
 
+	// contient les cours récupérés via l'API
+	let lessons = $state([]);
+
+	// contiendra un seul cours aléatoire
+	let randomLesson = $state(null);
+
 	//chargement des données
 	let isLoading = $state(true);
 
@@ -18,22 +24,36 @@
 			isLoading = true;
 			errorMessage = '';
 
-			//Appel API
-			const response = await fetch('http://localhost:3000/categories');
+			// on récupère catégories + cours en parallèle
+			const [categoriesResponse, lessonsResponse] = await Promise.all([
+				fetch('http://localhost:3000/categories'),
+				fetch('http://localhost:3000/lessons')
+			]);
 
 			//si pas Ok => erreur
-			if (!response.ok) {
-				throw new Error(`Erreur HTTP: ${response.status}`);
+			if (!categoriesResponse.ok) {
+				throw new Error(`Erreur HTTP catégories : ${categoriesResponse.status}`);
+			}
+			if (!lessonsResponse.ok) {
+				throw new Error(`Erreur HTTP cours: ${lessonsResponse.status}`);
 			}
 			//transformation de la réponse en json
-			const data = await response.json();
+			const categoriesData = await categoriesResponse.json();
+			const lessonsData = await lessonsResponse.json();
 			//stockage données dans state
-			categories = data;
+			categories = categoriesData;
+			lessons = lessonsData;
+
+			// on choisit un seul cours aléatoire si on a des données
+			if (lessons.length > 0) {
+				const randomIndex = Math.floor(Math.random() * lessons.length);
+				randomLesson = lessons[randomIndex];
+			}
 		} catch (error) {
 			//affichage dans la console
 			console.error('Erreur lors du Fetch des catégories:', error);
 			//affichage message d'erreur à l'utilisateur
-			errorMessage = 'Impossible de charger les catégories.';
+			errorMessage = 'Impossible de charger les données.';
 		} finally {
 			isLoading = false;
 		}
@@ -51,17 +71,13 @@
 		<div class="card logo">
 			<img src={logo} alt="Logo SkillFusion" />
 		</div>
-		<div class="card course">
-			<p>Voir le cours</p>
-		</div>
-		<div class="card bricolage">
-			<h2>Bricolage</h2>
-		</div>
-		<div class="card image">
-			<p>Image</p>
-		</div>
+
 		<div class="card debutant">
 			<h2>Débutant</h2>
+		</div>
+
+		<div class="card bricolage">
+			<h2>Bricolage</h2>
 		</div>
 
 		<!-- CTA principal -->
@@ -69,10 +85,18 @@
 			<h2>EXPLOREZ LES COURS</h2>
 		</a>
 
-		<!-- lien vers forum -->
-		<a href="/forum" class="card forum">
-			<h2>Forum</h2>
+		<a href={randomLesson ? `/lessons/${randomLesson.id}` : '/lessons'} class="card course">
+			<p>Voir le cours</p>
+
+			{#if randomLesson}
+				<h3>{randomLesson.title}</h3>
+			{:else if isLoading}
+				<h3>Chargement...</h3>
+			{:else}
+				<h3>Aucun cours disponible</h3>
+			{/if}
 		</a>
+		
 	</section>
 
 	<!-- Liste des catégories -->
@@ -104,7 +128,7 @@
 </section>
 
 <style>
-/* =========================
+	/* =========================
 	PAGE
 ========================= */
 
@@ -116,7 +140,7 @@
 		background-color: #fbf8fa;
 	}
 
-/* =========================
+	/* =========================
 	HERO
 ========================= */
 
@@ -148,7 +172,7 @@
 		font-weight: 400;
 	}
 
-/* =========================
+	/* =========================
 	BENTO GRID
 ========================= */
 
@@ -172,11 +196,12 @@
 	}
 
 	.card p,
-	.card h2 {
+	.card h2,
+	.card h3 {
 		margin: 0;
 	}
 
-/* =========================
+	/* =========================
 	CARTES
 ========================= */
 
@@ -195,10 +220,22 @@
 
 	.course {
 		grid-column: span 2;
+		flex-direction: column;
+		gap: 0.5rem;
 		background-color: #000000;
 		color: #fbf8fa;
+		text-align: center;
+	}
+
+	.course p {
 		font-size: 2.4rem;
 		font-weight: 700;
+	}
+
+	.course h3 {
+		font-size: 1.1rem;
+		font-weight: 600;
+		line-height: 1.3;
 	}
 
 	.bricolage {
@@ -206,12 +243,6 @@
 		color: #fbf8fa;
 	}
 
-	.image {
-		background-color: #d9d9d9;
-		color: #000000;
-		font-size: 1.2rem;
-		font-weight: 700;
-	}
 
 	.debutant {
 		background-color: #ffb724;
@@ -224,21 +255,15 @@
 		color: #000000;
 	}
 
-	.forum {
-		background-color: #fbf8fa;
-		color: #000000;
-	}
-
 	.bricolage h2,
 	.debutant h2,
-	.explore h2,
-	.forum h2 {
+	.explore h2 {
 		font-size: 2rem;
 		font-weight: 700;
 		text-align: center;
 	}
 
-/* =========================
+	/* =========================
 	CATEGORIES
 ========================= */
 
@@ -266,19 +291,18 @@
 		text-align: center;
 	}
 
-/* =========================
+	/* =========================
 	HOVER
 ========================= */
 
 	.course:hover,
 	.explore:hover,
-	.forum:hover,
 	.categories a:hover {
 		transform: translateY(-2px);
 		transition: transform 0.2s ease;
 	}
 
-/* =========================
+	/* =========================
 	TABLETTE / PETIT LAPTOP
 ========================= */
 
@@ -304,6 +328,13 @@
 		.explore {
 			grid-column: span 2;
 		}
+		.course p {
+			font-size: 2rem;
+		}
+
+		.course h3 {
+			font-size: 1rem;
+		}
 
 		.logo img {
 			width: 240px;
@@ -315,8 +346,7 @@
 
 		.bricolage h2,
 		.debutant h2,
-		.explore h2,
-		.forum h2 {
+		.explore h2 {
 			font-size: 1.6rem;
 		}
 
@@ -325,7 +355,7 @@
 		}
 	}
 
-/* =========================
+	/* =========================
 	TABLETTE
 ========================= */
 
@@ -369,11 +399,17 @@
 			min-height: 100px;
 			font-size: 1.8rem;
 		}
+		.course p {
+			font-size: 1.8rem;
+		}
+
+		.course h3 {
+			font-size: 0.95rem;
+		}
 
 		.bricolage h2,
 		.debutant h2,
-		.explore h2,
-		.forum h2 {
+		.explore h2 {
 			font-size: 1.35rem;
 		}
 
@@ -382,7 +418,7 @@
 		}
 	}
 
-/* =========================
+	/* =========================
 	MOBILE
 ========================= */
 
@@ -422,7 +458,7 @@
 			grid-template-columns: 1fr 1fr;
 			grid-template-areas:
 				'course course'
-				'logo image'
+				'logo logo'
 				'bricolage debutant'
 				'explore explore';
 			gap: 1rem;
@@ -438,7 +474,9 @@
 
 		.course {
 			grid-area: course;
-			min-height: 84px;
+			min-height: 110px;
+			flex-direction: column;
+			gap: 0.35rem;
 			border-radius: 1.25rem;
 			background-color: #ffb724;
 			color: #000000;
@@ -452,6 +490,12 @@
 			font-weight: 800;
 		}
 
+		.course h3 {
+			font-size: 0.9rem;
+			font-weight: 700;
+			line-height: 1.25;
+		}
+
 		.logo {
 			grid-area: logo;
 			min-height: 145px;
@@ -460,20 +504,6 @@
 
 		.logo img {
 			width: 110px;
-		}
-
-		.image {
-			grid-area: image;
-			min-height: 145px;
-			padding: 0;
-		}
-
-		.image img {
-			display: block;
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-			border-radius: 1.4rem;
 		}
 
 		.bricolage,
@@ -513,10 +543,6 @@
 			font-weight: 900;
 			letter-spacing: 0.5px;
 			text-transform: uppercase;
-		}
-
-		.forum {
-			display: none;
 		}
 
 		.categories {

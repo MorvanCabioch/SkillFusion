@@ -19,7 +19,6 @@
 			<nav>
 				<ul>
 					<li><a href="/contact">Nous contacter</a></li>
-					<li><a href="/plan-du-site">Plan du site</a></li>
 				</ul>
 			</nav>
 		</section>
@@ -30,9 +29,7 @@
 			<nav>
 				<ul>
 					<li><a href="/">Accueil</a></li>
-					<li><a href="/parcourir">Parcourir</a></li>
-					<li><a href="/cours">Mes cours</a></li>
-					<li><a href="/forum">Forum</a></li>
+					<li><a href="/lessons">Parcourir</a></li>
 				</ul>
 			</nav>
 		</section>
@@ -42,9 +39,7 @@
 			<h3>Mentions légales</h3>
 			<nav>
 				<ul>
-					<li><a href="/a-propos">A propos</a></li>
-					<li><a href="/confidentialite">Confidentialité</a></li>
-					<li><a href="/conditions">Conditions Générales</a></li>
+					<li><a href="/cgu">Conditions Générales d'utilisation</a></li>
 				</ul>
 			</nav>
 		</section>
@@ -88,8 +83,6 @@
 	}
 
 	
-	
-
 	.footer-column h3 {
 		margin: 0 0 1.5rem;
 		color: #000000;
