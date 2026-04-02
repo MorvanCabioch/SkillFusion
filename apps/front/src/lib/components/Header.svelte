@@ -32,8 +32,8 @@
 	const accountLinks = $derived(
 		isLoggedIn && connectedUser
 			? [
-					{ name: 'Mon compte', href: `/users/${connectedUser.id}` },
-					{ name: 'Mes cours', href: `/users/${connectedUser.id}/my-lessons` },
+					{ name: 'Mon compte', href: `/users/me` },
+					{ name: 'Mes cours', href: '/mes-cours' },
 					{ name: 'Déconnexion', href: '#' }
 				]
 			: [
@@ -83,6 +83,7 @@
 
 	function handleLogout() {
 		localStorage.removeItem('user');
+		localStorage.removeItem('token');
 		connectedUser = null;
 		isLoggedIn = false;
 		isMenuOpen = false;
@@ -113,7 +114,7 @@
 		<!-- profil utilisateur -->
 		<div class="user-actions">
 			{#if isLoggedIn && connectedUser}
-				<a class="login" href={`/users/${connectedUser.id}`}>Mon compte</a>
+				<a class="login" href="/users/me">Mon compte</a>
 				<button class="signup logout-button" type="button" onclick={handleLogout}>
 					Déconnexion
 				</button>

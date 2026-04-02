@@ -4,6 +4,7 @@ import { Lesson } from '../../models/lesson.model.js';
 import { Category } from '../../models/category.model.js';
 import argon2 from "argon2";
 import Joi from "joi";
+import jwt from "jsonwebtoken";
 
 // FONCTION INSCRIPTION
 // on définis les régles pour les champs à rentrer
@@ -61,6 +62,21 @@ function getSafeUser(user) {
 	return safeUser;
 }
 
+// Fonction utilitaire pour générer un JWT
+function generateToken(user) {
+	return jwt.sign(
+		{
+			id: user.id,
+			mail: user.mail,
+		},
+		process.env.JWT_SECRET,
+		{
+			expiresIn: process.env.JWT_EXPIRES_IN || "1d",
+		}
+	);
+}
+
+// Fonction pour inscrire un utilisateur
 export async function register(req, res) {
   try {
     // On récupère les infos qu'on veux de req.body
@@ -152,12 +168,14 @@ export async function login(req, res) {
 			});
 		}
 
-		// On retire le mot de passe avant de renvoyer l'utilisateur
+
 		const safeUser = getSafeUser(user);
+		const token = generateToken(user);
 
 		// Réponse de succès
 		res.status(200).json({
 			message: 'Connexion réussie',
+			token,
 			data: safeUser
 		});
 
@@ -166,6 +184,30 @@ export async function login(req, res) {
 		console.error(error);
 		res.status(500).json({
 			error: 'Erreur serveur lors de la connexion'
+		});
+	}
+}
+
+// Route /me : récupère l'utilisateur connecté grâce au token
+export async function getMe(req, res) {
+	try {
+		const user = await User.findByPk(req.user.id);
+
+		if (!user) {
+			return res.status(404).json({
+				error: "Utilisateur introuvable"
+			});
+		}
+
+		const safeUser = getSafeUser(user);
+
+		return res.status(200).json({
+			data: safeUser
+		});
+	} catch (error) {
+		console.error(error);
+		return res.status(500).json({
+			error: "Erreur serveur lors de la récupération du profil connecté"
 		});
 	}
 }
@@ -183,6 +225,13 @@ export async function getUserById(req, res) {
 			});
 		}
 
+		// Empêche un utilisateur de voir le profil d’un autre
+		if (req.user.id !== id) {
+			return res.status(403).json({
+				error: "Accès interdit"
+			});
+		}
+
 		// Recherche de l'utilisateur en base
 		const user = await User.findByPk(id);
 
@@ -196,7 +245,9 @@ export async function getUserById(req, res) {
 		// On enlève les données sensibles 
 		const safeUser = getSafeUser(user);
 		// Retour des données utilisateur
-		res.status(200).json(safeUser);
+		res.status(200).json({
+			data: safeUser
+		});
 
 	} catch (error) {
 		// Gestion des erreurs serveur
@@ -222,6 +273,13 @@ export async function updatePassword(req, res) {
 				error: 'Id invalide'
 			});
 		}
+		// Vérifie que l'utilisateur connecté modifie bien SON compte
+		if (req.user.id !== id) {
+			return res.status(403).json({
+				error: "Accès interdit"
+			});
+		}
+
 
 		// vérifie que les champs sont remplis
 		if (!currentPassword || !newPassword) {
@@ -244,7 +302,7 @@ export async function updatePassword(req, res) {
 		const isCurrentPasswordValid = await argon2.verify(user.password, currentPassword);
 
 		// vérifie l'ancien mot de passe
-		// ici on compare en clair car l'auth actuelle est simple
+		
 		if (!isCurrentPasswordValid) {
 			return res.status(401).json({
 				error: 'Mot de passe actuel incorrect'
@@ -294,6 +352,14 @@ export async function updateUser(req, res) {
 				error: 'Id invalide'
 			});
 		}
+
+		// Vérifie que l'utilisateur connecté modifie bien SON compte
+		if (req.user.id !== id) {
+			return res.status(403).json({
+				error: "Accès interdit"
+			});
+		}
+
 
 		// vérifie qu'au moins une donnée est envoyée
 		if (!username && !image) {
