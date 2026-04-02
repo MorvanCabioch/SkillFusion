@@ -8,9 +8,42 @@
     let isLoading = $state(true);
     let errorMessage = $state('');
 
-    // Variable de récupération de filtres à utiliser dans le get lessons
+// Variable de récupération de filtres à utiliser dans le get lessons
     let connectedUser = $state();
     let lessons = $state({});
+
+
+    async function deleteLesson(lessonId) {
+        if (!confirm('Voulez-vous vraiment supprimer ce cours ?')) {
+            return;
+        }
+        const jwt = localStorage.getItem("token");
+        if (!jwt) {
+            errorMessage = "Non connecté";
+            return;
+        }
+        try {
+            const response = await fetch(`http://localhost:3000/lessons/${lessonId}`, {
+                method: 'DELETE',
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${jwt}`
+                },
+            });
+            if (!response.ok) {
+                throw new Error("Erreur lors de la suppression du cours");
+            }
+            // Rafraîchir la liste après suppression
+            const lessonIndex = lessons.findIndex(lesson => lesson.id === lessonId);
+            if (lessonIndex !== -1) {
+                lessons.splice(lessonIndex, 1);
+            }
+        } catch (error) {
+            errorMessage = error.message;
+        }
+    }
+
+
 
 // Fonction pour récupérer les cours créé par l'utilisateur
 
@@ -60,14 +93,46 @@
             {:else if lessons.length === 0}
                 <p class="status-message">Aucun cours disponible.</p>
             {:else}
-                {#each lessons as lesson (lesson.id)}
-                    <Card {lesson} />
-                {/each}
+                    {#each lessons as lesson (lesson.id)}
+                        <div class="lesson-card-wrapper">
+                            <Card {lesson} />
+                            <div class="delete-btn-container">
+                                <button class="delete-lesson-btn" on:click={() => deleteLesson(lesson.id)}>Supprimer</button>
+                            </div>
+                        </div>
+                    {/each}
             {/if}
         </section>
     </div>
 
 <style>
+.delete-btn-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+    .lesson-card-wrapper {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .delete-lesson-btn {
+        background-color: #e74c3c;
+        color: #fff;
+        border: none;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        align-self: flex-end;
+        transition: filter 0.2s;
+    }
+    .delete-lesson-btn:hover {
+        filter: brightness(0.9);
+    }
     .lesson-page {
 		max-width: 1200px;
 		margin: 0 auto;
