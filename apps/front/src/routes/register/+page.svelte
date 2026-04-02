@@ -1,15 +1,50 @@
 <script>
-    // Appel API pour récupérer les infos d'un cours
-    let userEmail = $state();
-    let userPassword = $state();
-    let userPasswordConfirm = $state();
-    let userName= $state();
-    // try{
-    //         const response = await fetch(`http://localhost:3000/lessons/${id}`)
-    //     if(!response.ok){
-    //         throw new Error(`Erreur HTTP: ${response.status} `);
-    //     }
-    //     const data = await response.json();
+	// List des variables
+	// form
+	let username = $state('');
+	let mail = $state('');
+	let password = $state('');
+	let passwordConfirm = $state('');
+	// Permet de reset les messages d'érreurs si par exemple l'user fais plusieurs erreurs différentes
+	let errorMessage = $state('');
+	async function handleSubmit(event) {
+		// Permet d'empecher le comportement de base qui refresh la page quand tu valide de formulaire
+		event.preventDefault();
+
+		// vérification si les password correspondents
+		if (password !== passwordConfirm) {
+			errorMessage = 'Les mots de passe ne correspondent pas';
+			return;
+		}
+
+		try {
+			// On réalise le fetch de la page vers l'api
+			const response = await fetch('http://localhost:3000/register', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json'
+				},
+				// transforme un objet JS en texte JSON pour l’envoyer au backend.
+				body: JSON.stringify({
+					username,
+					mail,
+					password
+				})
+			});
+			// on créer une const pour recevoir la répone de l'api
+			const data = await response.json();
+
+			if (!response.ok) {
+				errorMessage = data.error || "Erreur lors de l'inscription";
+				return;
+			}
+
+			successMessage = data.message || 'Inscription réussie';
+		} catch (error) {
+			errorMessage = 'Erreur réseau ou serveur';
+			console.error(error);
+		}
+	}
 </script>
 
 <section class="register_page">
@@ -18,31 +53,39 @@
 	</header>
 	<main>
 		<form use:form on:submit={handleSubmit}>
-        	<input
-				type="name"
+            <div class="message-section">
+                {#if errorMessage}
+/            {/if}
+            
+            {#if successMessage}
+                <p class="success">{successMessage}</p>
+            {/if}
+            </div>
+			<input
+				type="text"
 				name="username"
-				bind:value={userName}
+				bind:value={username}
 				placeholder="Pseudonyme"
 				use:validators={[required]}
 			/>
 			<input
 				type="email"
-				name="email"
-				bind:value={userEmail}
+				name="mail"
+				bind:value={mail}
 				placeholder="Email"
 				use:validators={[required, email]}
 			/>
 			<input
 				type="password"
 				name="password"
-				bind:value={userPassword}
+				bind:value={password}
 				placeholder="Mot de passe"
 				use:validators={[required]}
 			/>
-            <input
+			<input
 				type="password"
-				name="password-confirm"
-				bind:value={userPasswordConfirm}
+				name="passwordConfirm"
+				bind:value={passwordConfirm}
 				placeholder="Confirmer mot de passe"
 				use:validators={[required]}
 			/>
@@ -58,13 +101,13 @@
 		padding: 1rem 2rem 4rem;
 		font-family: Helvetica, Arial, sans-serif;
 		background-color: #ffffff;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-
+		display: flex;
+		flex-direction: column;
+		align-items: center;
 	}
+    
 
-    /* =========================
+	/* =========================
 	HERO
 ========================= */
 
@@ -87,67 +130,66 @@
 		border-radius: 0.4rem;
 		background-color: #ffb724;
 	}
-
-    form {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-        
-    }
-    input {
-        width: 500px;
-        height: 40px;
-        border-radius: 10px;
-        border: 1px solid #e2e2e2;
-        font: 1rem;
-        padding-left: 1rem;
-    }
-    input::placeholder {
-    color: gray;
-    font-size: 14px;
-    padding-left: 1rem;
-    opacity: 40%;
-  }
-    .submit {
-        background-color: #ffb724;
-        border: 1px solid #e2e2e2;
-        width: 30vh;
-        height: 8vh;
-        border-radius: 10px;
-        font-size: 1rem;
-    }
-    
-        .submit:hover {
-            cursor: pointer;
-            text-decoration: underline;
-            }
-    .forgot_password {
-        font-size: 1rem;
+    .message-section{
+        font-family: Helvetica;
         text-align: center;
     }
-    .forgot_password:hover {
-            cursor: pointer;
-            text-decoration: underline;
-            }
-
-/* Responsive */
-/* mobile */
-@media (max-width: 767px) {
-    .form {
-        width: 80vh;
-    }
-    input {
-        width: 100%;
-        height: 40px;
-    }
-	.video-infos{
+    .error{
+        padding: 1rem;
+        border-radius: 5px;
+        background-color: rgb(223, 130, 130);
+}
+    .success{
+        padding: 1rem;
+        border-radius: 5px;
+        background-color: rgb(129, 222, 132);
+}
+	form {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		gap: 30px;
 	}
-    .hero h1{
-        font-size: 3rem;
-    }
-}
+	input {
+		width: 500px;
+		height: 40px;
+		border-radius: 10px;
+		border: 1px solid #e2e2e2;
+		font: 1rem;
+		padding-left: 1rem;
+	}
+	input::placeholder {
+		color: gray;
+		font-size: 14px;
+		padding-left: 1rem;
+		opacity: 40%;
+	}
+	.submit {
+		background-color: #ffb724;
+		border: 1px solid #e2e2e2;
+		width: 30vh;
+		height: 8vh;
+		border-radius: 10px;
+		font-size: 1rem;
+	}
+
+	.submit:hover {
+		cursor: pointer;
+		text-decoration: underline;
+	}
+
+	/* Responsive */
+	/* mobile */
+	@media (max-width: 767px) {
+		.form {
+			width: 80vh;
+		}
+		input {
+			width: 100%;
+			height: 40px;
+		}
+		.hero h1 {
+			font-size: 3rem;
+		}
+	}
 </style>

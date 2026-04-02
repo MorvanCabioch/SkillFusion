@@ -1,263 +1,314 @@
 // Import du modèle User Sequelize
-import { User } from '../../models/user.model.js';
+import { User } from "../../models/user.model.js";
+import argon2 from "argon2";
+import Joi from "joi";
 
-// Fonction pour inscrire un utilisateur
+// FONCTION INSCRIPTION
+// on définis les régles pour les champs à rentrer
+export const userRegistrationSchema = Joi.object({
+  username: Joi.string().max(100).required().messages({
+    // Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
+    "string.empty": "Le pseudo est obligatoire", // Gère si username non renseigné (username = "")
+    "string.max": "Le pseudo ne doit pas dépasser 100 caractères", // Lui dis qu'il y'a une limite max de caractères
+    "any.required": "Le pseudo est obligatoire", // Gère si username non fournis dans la requete eviter bug ou forcer la requete a la main avec des outils tiers
+  }),
+  password: Joi.string().min(8).max(30).required().messages({
+    // Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
+    "string.empty": "Le mot de passe est obligatoire", // Gère si password non renseigné (password = "")
+    "string.min": "Le mot de passe doit contenir au moins 8 caractères", // Lui dis qu'il y'a une limite min de caractères
+    "string.max": "Le mot de passe ne doit pas dépasser 30 caractères", // Lui dis qu'il y'a une limite max de caractères
+    "any.required": "Le mot de passe est obligatoire", // Gère si password non fournis dans la requete eviter bug ou forcer la requete a la main avec des outils tiers
+  }),
+
+  mail: Joi.string().email().required().messages({
+    // Messages permet de traduire les message d'erreurs de base en Anglais de Joi en Français
+    "string.empty": "L'email est obligatoire", // Gère si username non renseigné (email = "")
+    "string.email": "L'email n'est pas valide", // Verifie que le format de la string est ben un mail
+    "any.required": "L'email est obligatoire", // Gère si email non fournis dans la requete eviter bug ou forcer la requete a la main avec des outils tiers
+  }),
+});
+// On récupère le schema de joi et le req.body et on gère les erreurs de champs
+export function validateRegister(req, res, next) {
+  // On créé une constante qui récupére les errors les values prevenant de joi.
+  const { error, value } = userRegistrationSchema.validate(req.body, {
+    abortEarly: false, // Sert a ne pas s'arreter la premiere erreur côté joi
+    stripUnknown: true, // Sert a gérer si des champs pas définis dans le schema et les enleves
+  });
+  // Si il y 'a une erreur renvoyer une erreur 400
+  if (error) {
+    return res.status(400).json({
+      error: "Données invalides", // message global d'erreur
+      details: error.details.map((detail) => detail.message), // liste des messages d'erreur générés par Joi
+    });
+  } else {
+    // Si les données sont valides, on remplace req.body par les données nettoyées/validées
+    req.body = value;
+
+    // On passe au middleware ou controller suivant
+    next();
+  }
+}
+
 export async function register(req, res) {
-	try {
-		// Récupération des données envoyées dans le body
-		const { username, mail, password, image, role } = req.body;
+  try {
+    // On récupère les infos qu'on veux de req.body
+    const { username, mail, password } = req.body;
 
-		// Vérification des champs obligatoires
-		if (!username || !mail || !password) {
-			return res.status(400).json({
-				error: 'username, mail et password sont obligatoires'
-			});
-		}
+    // Vérification si un utilisateur existe déjà avec cet username
+    const existingUser = await User.findOne({
+      where: { username },
+    });
 
-		// Vérification si un utilisateur existe déjà avec cet email
-		const existingUser = await User.findOne({
-			where: { mail }
-		});
+    if (existingUser) {
+      return res.status(409).json({
+        error: "Pseudo déjà utilisé",
+      });
+    }
+    // Vérification si un utilisateur existe déjà avec cet email
+    const existingMail = await User.findOne({
+      where: { mail },
+    });
 
-		if (existingUser) {
-			return res.status(409).json({
-				error: 'Utilisateur déjà existant'
-			});
-		}
+    if (existingMail) {
+      return res.status(409).json({
+        error: "Mail déjà utilisé",
+      });
+    }
+    // On hash le password avec argon2
+    const hashedPassword = await argon2.hash(password);
+    // On créer l'utilisateur dans notre bdd
+    const newUser = await User.create({
+      username,
+      mail,
+      password: hashedPassword,
+    });
+    // Réponse de succès
 
-		// Création du nouvel utilisateur en base de données
-		const newUser = await User.create({
-			username,
-			mail,
-			password,
-			image: image || "#", // valeur par défaut si non fournie
-			role: role || "user" // rôle par défaut
-		});
-
-		// Réponse de succès
-		res.status(201).json({
-			message: 'Utilisateur inscrit avec succès',
-			data: newUser
-		});
-
-	} catch (error) {
-		// Gestion des erreurs serveur
-		console.error(error);
-		res.status(500).json({
-			error: "Erreur serveur lors de l'inscription"
-		});
-	}
+    // Sert retourne les infos mais pas le mot de passe
+    const safeUser = {
+      id: newUser.id,
+      username: newUser.username,
+      mail: newUser.mail,
+      image: newUser.image,
+    };
+    return res.status(201).json({
+      message: "Utilisateur inscrit avec succès",
+      data: safeUser,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      error: "Erreur serveur lors de l'inscription",
+    });
+  }
 }
 
 // Fonction pour connecter un utilisateur
 export async function login(req, res) {
-	try {
-		// Récupération des données envoyées
-		const { mail, password } = req.body;
+  try {
+    // Récupération des données envoyées
+    const { mail, password } = req.body;
 
-		// Vérification des champs obligatoires
-		if (!mail || !password) {
-			return res.status(400).json({
-				error: 'mail et password sont obligatoires'
-			});
-		}
+    // Vérification des champs obligatoires
+    if (!mail || !password) {
+      return res.status(400).json({
+        error: "mail et password sont obligatoires",
+      });
+    }
 
-		// Recherche de l'utilisateur en base
-		const user = await User.findOne({
-			where: { mail }
-		});
+    // Recherche de l'utilisateur en base
+    const user = await User.findOne({
+      where: { mail },
+    });
 
-        
-		// Si l'utilisateur n'existe pas
-		if (!user) {
-			return res.status(401).json({
-				error: 'Utilisateur ou mot de passe incorrect'
-			});
-		}
+    // Si l'utilisateur n'existe pas
+    if (!user) {
+      return res.status(401).json({
+        error: "Utilisateur ou mot de passe incorrect",
+      });
+    }
 
-		// Vérification simple du mot de passe 
-		if (user.password !== password) {
-			return res.status(401).json({
-				error: 'Utilisateur ou mot de passe incorrect'
-			});
-		}
+    // Vérification simple du mot de passe
+    if (user.password !== password) {
+      return res.status(401).json({
+        error: "Utilisateur ou mot de passe incorrect",
+      });
+    }
 
-		// Réponse de succès
-		res.status(200).json({
-			message: 'Connexion réussie',
-			data: user
-		});
-
-	} catch (error) {
-		// Gestion des erreurs serveur
-		console.error(error);
-		res.status(500).json({
-			error: 'Erreur serveur lors de la connexion'
-		});
-	}
+    // Réponse de succès
+    res.status(200).json({
+      message: "Connexion réussie",
+      data: user,
+    });
+  } catch (error) {
+    // Gestion des erreurs serveur
+    console.error(error);
+    res.status(500).json({
+      error: "Erreur serveur lors de la connexion",
+    });
+  }
 }
 
 // Fonction pour récupérer les informations d'un utilisateur par son id
 export async function getUserById(req, res) {
-	try {
-		// Récupération de l'id depuis les paramètres
-		const id = Number(req.params.id);
+  try {
+    // Récupération de l'id depuis les paramètres
+    const id = Number(req.params.id);
 
-		// Vérification simple
-		if (!id) {
-			return res.status(400).json({
-				error: "Id invalide"
-			});
-		}
+    // Vérification simple
+    if (!id) {
+      return res.status(400).json({
+        error: "Id invalide",
+      });
+    }
 
-		// Recherche de l'utilisateur en base
-		const user = await User.findByPk(id);
+    // Recherche de l'utilisateur en base
+    const user = await User.findByPk(id);
 
-		// Si l'utilisateur n'existe pas
-		if (!user) {
-			return res.status(404).json({
-				error: 'Utilisateur introuvable'
-			});
-		}
+    // Si l'utilisateur n'existe pas
+    if (!user) {
+      return res.status(404).json({
+        error: "Utilisateur introuvable",
+      });
+    }
 
-		// On enlève les données sensibles / inutiles
-		const { password, role, ...safeUser } = user.dataValues;
+    // On enlève les données sensibles / inutiles
+    const { password, role, ...safeUser } = user.dataValues;
 
-		// Retour des données utilisateur
-		res.status(200).json(safeUser);
-
-	} catch (error) {
-		// Gestion des erreurs serveur
-		console.error(error);
-		res.status(500).json({
-			error: 'Erreur serveur lors de la récupération du profil'
-		});
-	}
+    // Retour des données utilisateur
+    res.status(200).json(safeUser);
+  } catch (error) {
+    // Gestion des erreurs serveur
+    console.error(error);
+    res.status(500).json({
+      error: "Erreur serveur lors de la récupération du profil",
+    });
+  }
 }
 
 // Fonction pour changer le mot de passe d'un utilisateur
 export async function updatePassword(req, res) {
-	try {
-		// récupère l'id dans l'url
-		const id = Number(req.params.id);
+  try {
+    // récupère l'id dans l'url
+    const id = Number(req.params.id);
 
-		// récupère les mots de passe envoyés par le front
-		const { currentPassword, newPassword } = req.body;
+    // récupère les mots de passe envoyés par le front
+    const { currentPassword, newPassword } = req.body;
 
-		// vérifie que l'id est valide
-		if (!id) {
-			return res.status(400).json({
-				error: 'Id invalide'
-			});
-		}
+    // vérifie que l'id est valide
+    if (!id) {
+      return res.status(400).json({
+        error: "Id invalide",
+      });
+    }
 
-		// vérifie que les champs sont remplis
-		if (!currentPassword || !newPassword) {
-			return res.status(400).json({
-				error: 'Ancien mot de passe et nouveau mot de passe obligatoires'
-			});
-		}
+    // vérifie que les champs sont remplis
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({
+        error: "Ancien mot de passe et nouveau mot de passe obligatoires",
+      });
+    }
 
-		// cherche l'utilisateur
-		const user = await User.findByPk(id);
+    // cherche l'utilisateur
+    const user = await User.findByPk(id);
 
-		// si user introuvable
-		if (!user) {
-			return res.status(404).json({
-				error: 'Utilisateur introuvable'
-			});
-		}
+    // si user introuvable
+    if (!user) {
+      return res.status(404).json({
+        error: "Utilisateur introuvable",
+      });
+    }
 
-		// vérifie l'ancien mot de passe
-		// ici on compare en clair car votre auth actuelle est simple
-		if (user.password !== currentPassword) {
-			return res.status(401).json({
-				error: 'Mot de passe actuel incorrect'
-			});
-		}
+    // vérifie l'ancien mot de passe
+    // ici on compare en clair car votre auth actuelle est simple
+    if (user.password !== currentPassword) {
+      return res.status(401).json({
+        error: "Mot de passe actuel incorrect",
+      });
+    }
 
-		// empêche de remettre exactement le même mot de passe
-		if (currentPassword === newPassword) {
-			return res.status(400).json({
-				error: 'Le nouveau mot de passe doit être différent de l’ancien'
-			});
-		}
+    // empêche de remettre exactement le même mot de passe
+    if (currentPassword === newPassword) {
+      return res.status(400).json({
+        error: "Le nouveau mot de passe doit être différent de l’ancien",
+      });
+    }
 
-		// met à jour le mot de passe
-		user.password = newPassword;
+    // met à jour le mot de passe
+    user.password = newPassword;
 
-		// sauvegarde en base
-		await user.save();
+    // sauvegarde en base
+    await user.save();
 
-		// réponse succès
-		return res.status(200).json({
-			message: 'Mot de passe mis à jour avec succès'
-		});
-	} catch (error) {
-		console.error(error);
-		return res.status(500).json({
-			error: 'Erreur serveur lors du changement de mot de passe'
-		});
-	}
+    // réponse succès
+    return res.status(200).json({
+      message: "Mot de passe mis à jour avec succès",
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      error: "Erreur serveur lors du changement de mot de passe",
+    });
+  }
 }
 
 // Fonction pour modifier le profil utilisateur
 export async function updateUser(req, res) {
-	try {
-		// récupère l'id dans l'url
-		const id = Number(req.params.id);
+  try {
+    // récupère l'id dans l'url
+    const id = Number(req.params.id);
 
-		// récupère les données envoyées par le front
-		const { username, image } = req.body;
+    // récupère les données envoyées par le front
+    const { username, image } = req.body;
 
-		// vérifie que l'id est valide
-		if (!id) {
-			return res.status(400).json({
-				error: 'Id invalide'
-			});
-		}
+    // vérifie que l'id est valide
+    if (!id) {
+      return res.status(400).json({
+        error: "Id invalide",
+      });
+    }
 
-		// vérifie qu'au moins une donnée est envoyée
-		if (!username && !image) {
-			return res.status(400).json({
-				error: 'Aucune donnée à modifier'
-			});
-		}
+    // vérifie qu'au moins une donnée est envoyée
+    if (!username && !image) {
+      return res.status(400).json({
+        error: "Aucune donnée à modifier",
+      });
+    }
 
-		// cherche l'utilisateur
-		const user = await User.findByPk(id);
+    // cherche l'utilisateur
+    const user = await User.findByPk(id);
 
-		// si l'utilisateur n'existe pas
-		if (!user) {
-			return res.status(404).json({
-				error: 'Utilisateur introuvable'
-			});
-		}
+    // si l'utilisateur n'existe pas
+    if (!user) {
+      return res.status(404).json({
+        error: "Utilisateur introuvable",
+      });
+    }
 
-		// met à jour les champs si envoyés
-		if (username) {
-			user.username = username;
-		}
+    // met à jour les champs si envoyés
+    if (username) {
+      user.username = username;
+    }
 
-		if (image) {
-			user.image = image;
-		}
+    if (image) {
+      user.image = image;
+    }
 
-		// sauvegarde en base
-		await user.save();
+    // sauvegarde en base
+    await user.save();
 
-		// retire les données sensibles / inutiles
-		const { password, role, ...safeUser } = user.dataValues;
+    // retire les données sensibles / inutiles
+    const { password, role, ...safeUser } = user.dataValues;
 
-		// renvoie le user mis à jour
-		return res.status(200).json({
-			message: 'Profil mis à jour avec succès',
-			data: safeUser
-		});
-	} catch (error) {
-		console.error(error);
-		return res.status(500).json({
-			error: 'Erreur serveur lors de la mise à jour du profil'
-		});
-	}
+    // renvoie le user mis à jour
+    return res.status(200).json({
+      message: "Profil mis à jour avec succès",
+      data: safeUser,
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      error: "Erreur serveur lors de la mise à jour du profil",
+    });
+  }
 }
