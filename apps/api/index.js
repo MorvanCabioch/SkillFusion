@@ -11,6 +11,7 @@ import cors from "cors";
 import authRouter from './app/routers/authRouter.js';
 import categoryRouter from './app/routers/categoryRouter.js';
 import lessonRouter from './app/routers/lessonRouter.js';
+import usersRouter from "./app/routers/usersRouter.js"
 import { xss } from "express-xss-sanitizer";
 
 // On met ici on met en place l'application back
@@ -38,6 +39,7 @@ app.get("/", (req, res) => {
 app.use('/auth', authRouter);
 app.use('/categories', categoryRouter);
 app.use('/lessons', lessonRouter);
+app.use('/', usersRouter)
 
 // Middleware 404
 app.use((req, res) => {

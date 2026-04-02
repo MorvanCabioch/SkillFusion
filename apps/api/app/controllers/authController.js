@@ -1,4 +1,7 @@
 // Import du modèle User Sequelize
+import { User } from '../../models/user.model.js';
+import { Lesson } from '../../models/lesson.model.js';
+import { Category } from '../../models/category.model.js';
 import { User } from "../../models/user.model.js";
 import argon2 from "argon2";
 import Joi from "joi";
@@ -334,5 +337,30 @@ export async function updateUser(req, res) {
 		return res.status(500).json({
 			error: 'Erreur serveur lors de la mise à jour du profil'
 		});
+	}
+}
+
+// Fonction pour récupéré la liste des video créé par le user  connecté. 
+export async function getVideosByCreator(req, res){
+
+	try {
+		const userId = Number(req.params.id);
+		if (!userId) {
+			return res.status(400).json({ error: "Id utilisateur invalide" });
+		}
+
+		const lessons = await Lesson.findAll({
+			where: { creator_id: userId },
+			include: [{ model: Category, as: 'category', attributes: ['name'] }]
+		});
+
+		if (!lessons || lessons.length === 0) {
+			return res.status(404).json({ message: "Vous n'avez pas encore créé de cours" });
+		}
+
+		return res.status(200).json(lessons);
+	} catch (error) {
+		console.error(error);
+		return res.status(500).json({ error: "Erreur serveur lors de la récupération des cours" });
 	}
 }

@@ -57,7 +57,8 @@
         const vimeoResponse = await fetch("https://api.vimeo.com/me/videos", {
             method: 'POST',
             headers: {
-                'Authorization': `Bearer ${vimeoToken}`,
+                'Authorization': `Bearer ${vimeoToken}`
+                ,
                 'Content-Type': 'application/json',
                 'Accept': 'application/vnd.vimeo.*+json;version=3.4',
             },

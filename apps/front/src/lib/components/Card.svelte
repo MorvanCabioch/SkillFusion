@@ -6,6 +6,25 @@
 		2: 'Intermédiaire',
 		3: 'Avancé'
 	};
+
+	// Mapping catégorie -> image
+	const categoryImages = {
+		'menuiserie': '/src/lib/assets/menuiserie.jpg',
+		'peinture': '/src/lib/assets/peinture.jpg',
+		'decoration': '/src/lib/assets/decoration.jpg',
+		'jardinage': '/src/lib/assets/jardinage.jpg',
+		'mecanique': '/src/lib/assets/mecanique.jpg',
+		'plomberie': '/src/lib/assets/plomberie.jpg',
+	};
+
+	// Image par défaut si la catégorie n'existe pas
+	const defaultImage = '/src/lib/assets/logo.svg';
+
+	function getCategoryImage(categoryName) {
+		if (!categoryName) return defaultImage;
+		const key = categoryName.toLowerCase();
+		return categoryImages[key] || defaultImage;
+	}
 </script>
 
 <article class="card-container">
@@ -14,7 +33,7 @@
 	Pour l'instant placeholder
 	========================= -->
 	<div class="card-img-placeholder">
-		<span>Image</span>
+		<img src={getCategoryImage(lesson.category?.name)} alt={lesson.category?.name || 'catégorie'} style="max-width:100%; max-height:100%; object-fit:cover;" />
 	</div>
 
 	<!-- =========================
