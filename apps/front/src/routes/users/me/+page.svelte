@@ -91,7 +91,7 @@
 		{:else}
 			<div class="actions">
 				<a href="/create-lesson" class="primary-action">Créer un cours</a>
-
+				<a href="/users/me/my-lessons" class="secondary-action">Mes cours</a>
 				<button type="button" class="secondary-action" onclick={() => (isEditing = true)}>
 					Modifier le profil
 				</button>
