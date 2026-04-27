@@ -6,13 +6,15 @@ import "dotenv/config";
 import express from "express";
 // On importe cors
 import cors from "cors";
+// Import de XSS pour éviter les injections dans les champs textes
+import { xss } from "express-xss-sanitizer";
 
 // On importe les routers
 import authRouter from './app/routers/authRouter.js';
 import categoryRouter from './app/routers/categoryRouter.js';
 import lessonRouter from './app/routers/lessonRouter.js';
 import usersRouter from "./app/routers/usersRouter.js"
-import { xss } from "express-xss-sanitizer";
+
 
 // On met ici on met en place l'application back
 

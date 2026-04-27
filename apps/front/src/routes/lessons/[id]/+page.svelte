@@ -67,6 +67,7 @@ onMount(async function getLessonInfo() {
 		<!-- Vidéo player-->
 		<section class="video-player">
             {#if (lesson.video_link)}
+			{console.log('Video link:', lesson.video_link)}
 			<VimeoPlayer id={lesson.video_link}/>
             {/if}
 		</section>

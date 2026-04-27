@@ -9,7 +9,6 @@
     let errorMessage = $state('');
 
 // Variable de récupération de filtres à utiliser dans le get lessons
-    let connectedUser = $state();
     let lessons = $state({});
 
 

@@ -1,8 +1,8 @@
 <script>
 	import { onMount } from 'svelte';
-	import UserEditForm from './UserEditForm.svelte';
-	import UserCard from './UserCard.svelte';
-	import PasswordForm from './PasswordForm.svelte';
+	import UserEditForm from '../../../lib/components/UserEditForm.svelte';
+	import UserCard from '../../../lib/components/UserCard.svelte';
+	import PasswordForm from '../../../lib/components/PasswordForm.svelte';
 
 	let user = $state(null);
 	let loading = $state(true);

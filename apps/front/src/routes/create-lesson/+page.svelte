@@ -4,17 +4,19 @@
 	// initialisation de variables sans valeur
 
 	// Variables du select
-	let selected = $state();
 	let categories = $state([]);
 	// Variable pour la création du cours
-	let id;
-	let title = $state();
-	let description = $state();
-	let category = $state();
-	let difficulty = $state();
+	let lesson = $state({
+		title: "",
+		description: "",
+		category_id: "",
+		difficulty: "",
+		video_link: "",
+	});
+
 	let videoFile = $state();
-	let creator_id = $state();
 	let vimeoToken = import.meta.env.VITE_VIMEO_TOKEN;
+	console.log(vimeoToken)
 
 	onMount(async () => {
 		// Récupération des catégories pour le select catégorie
@@ -26,7 +28,7 @@
 		const storedUser = localStorage.getItem('user');
 		if (storedUser) {
 			const user = JSON.parse(storedUser);
-			creator_id = user.id;
+			lesson.creator_id = user.id;
 		}
 	});
 
@@ -37,7 +39,7 @@
 
 	async function handleSubmit(event) {
 		event.preventDefault();
-		// alert pour signifier de charger un fichier video
+		// alert informant qu'il n'y a pas de fichier vidéo de charger dans le formulaire
 		if (!videoFile) {
 			alert('Veuillez sélectionner un fichier vidéo.');
 			return;
@@ -47,11 +49,8 @@
 			// utilisation de la méthode POST de viméo
 			// Création de la page qui hebergera la video sur vimeo
 
-			let lessonData = {
-				title: title,
-				description: description,
-				difficulty: difficulty
-			};
+			console.log(lesson)
+
 
 			const vimeoResponse = await fetch('https://api.vimeo.com/me/videos', {
 				method: 'POST',
@@ -65,8 +64,8 @@
 						approach: 'post',
 						redirect: 'manual'
 					},
-					name: `${lessonData.title}`,
-					description: `${lessonData.description}`,
+					name: `${lesson.title}`,
+					description: `${lesson.description}`,
 					privacy: { view: 'anybody' }
 				})
 			});
@@ -74,7 +73,7 @@
 			// Erreur Vimeo de creation de la page d'hebergement de la video
 			if (!vimeoResponse.ok) {
 				throw new Error(
-					`Erreur lors de la création du placeholder Vimeo : ${vimeoResponse.statusText}`
+					`Erreur lors de la création de la page d'hébergement de la vidéo Vimeo : ${vimeoResponse.statusText}`
 				);
 			}
 
@@ -97,18 +96,11 @@
 				throw new Error(`Erreur lors de l'upload Vimeo : ${uploadResponse.statusText}`);
 			}
 
-			// Récupération de l'URL de la vidéo complète
-			const videoLink = createData.link;
+			// Assignation de l'URL envoyé par Viméo à l'attribut videoLink de l'objet lesson
+			lesson.video_link = createData.link;
 
-			// Construction de l'objet à envoyé à notre api Back
-			lessonData = {
-				title: title,
-				description: description,
-				difficulty: difficulty,
-				category_id: selected.id,
-				video_link: videoLink,
-				creator_id: creator_id // Id de l'utilisateur connecté
-			};
+			console.log(lesson)
+
 
 			const jwt = localStorage.getItem('token');
 
@@ -116,18 +108,18 @@
 				throw new Error('Vous devez être connecté');
 			}
 
-			// Envoyer l'objet lesson à noter api
+			// Envoyer l'objet lesson à notre api
 			const lessonResponse = await fetch('http://localhost:3000/lessons', {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json',
 					Authorization: `Bearer ${jwt}`
 				},
-				body: JSON.stringify(lessonData)
+				body: JSON.stringify(lesson)
 			});
 			console.log(lessonResponse);
 
-			// Gestion en cas d'erreur API interne
+			// Gestion en cas d'erreur API back
 
 			if (lessonResponse.ok) {
 				const newLesson = await lessonResponse.json();
@@ -156,29 +148,29 @@
 					<!-- Titre -->
 					<div>
 						<label for="title">Titre</label>
-						<input bind:value={title} id="title" type="text" required="true" />
+						<input bind:value={lesson.title} id="title" type="text" required="true" />
 					</div>
 					<!-- categorie -->
 					<div>
 						<label for="cat">Catégorie</label>
-						<select bind:value={selected} id="cat" required="true">
-							{#each categories as category}
-								<option value={category}>{category.name}</option>
-							{/each}
-						</select>
-						{console.log('selected', selected)}
+					<select bind:value={lesson.category_id} id="cat" required="true">
+						<option value="">Sélectionner une catégorie</option>
+						{#each categories as category}
+							<option value={category.id}>{category.name}</option>
+						{/each}
+					</select>
 					</div>
 					<!-- Difficulté -->
 					<div>
 						<label for="difficulty">Difficulté</label>
-						<input bind:value={difficulty} id="difficulty" type="text" required="true" />
+						<input bind:value={lesson.difficulty} id="difficulty" type="text" required="true" />
 					</div>
 				</div>
 				<div class="part-two">
 					<!-- Description -->
 					<div>
 						<label for="desc">Description</label>
-						<textarea id="desc" bind:value={description} required="true"></textarea>
+						<textarea id="desc" bind:value={lesson.description} required="true"></textarea>
 					</div>
 					<!-- Vidéo -->
 					<div>

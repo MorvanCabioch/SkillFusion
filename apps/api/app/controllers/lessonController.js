@@ -62,6 +62,7 @@ export async function createLesson(req, res) {
 	try {
 		// On récupère les données envoyées dans le body
 		const { title, image, description, difficulty, video_link, creator_id, category_id } = req.body;
+		console.log('Données reçues pour la création du cours :', req.body);
 
 		// Vérification simple des champs obligatoires
 		if (!title || !description || !difficulty || !video_link) {

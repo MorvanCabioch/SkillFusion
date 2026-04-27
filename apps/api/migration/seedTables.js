@@ -42,11 +42,11 @@ async function seedDatabase () {
         video_link:"https://vimeo.com/1176916731",
         creator_id:user1.id,
         category_id: category1.id},
-        {title:"Caresser un pinceau",
+        {title:"Serrer une pince",
         image:"#",
-        description:"Toucher le pinceau pour savoir si il est plutôt doux ou plutôt rèche",
+        description:"Tourner la molette pour serrer la pince à la largeur voulu",
         difficulty:"1",
-        video_link:"https://vimeo.com/1177333672",
+        video_link:"https://vimeo.com/1179940238",
         creator_id: user2.id,
         category_id: category2.id}
     ])
